@@ -1,0 +1,112 @@
+{
+  "schema_name": "audit-selection.v1",
+  "contract_version": 1,
+  "required_fields": [
+    "schema_version",
+    "created_at",
+    "source_id",
+    "source_version",
+    "source_sha256",
+    "status",
+    "audit_selection_id",
+    "selected_case_id",
+    "audit_policy_id",
+    "population_id",
+    "sampling_frame_sha256",
+    "stratum",
+    "random_seed",
+    "inclusion_probability",
+    "selection_reason",
+    "candidate_identity_blinded",
+    "ai_recommendation_hidden",
+    "selected_at"
+  ],
+  "identity_fields": [
+    "audit_selection_id",
+    "selected_case_id"
+  ],
+  "fields": {
+    "ai_recommendation_hidden": {
+      "type": "boolean",
+      "const": true
+    },
+    "audit_policy_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "audit_selection_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "candidate_identity_blinded": {
+      "type": "boolean",
+      "const": true
+    },
+    "created_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
+    },
+    "inclusion_probability": {
+      "type": "number"
+    },
+    "limitations": {
+      "type": "array",
+      "items": "string"
+    },
+    "population_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "random_seed": {
+      "type": "integer"
+    },
+    "sampling_frame_sha256": {
+      "type": "string",
+      "pattern": "^(unknown|[0-9a-f]{64})$"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "audit-selection.v1"
+    },
+    "selected_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
+    },
+    "selected_case_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "selection_reason": {
+      "type": "string",
+      "enum": [
+        "random",
+        "risk"
+      ]
+    },
+    "source_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^(unknown|[0-9a-f]{64})$"
+    },
+    "source_version": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "stratum": {
+      "type": "string"
+    },
+    "warnings": {
+      "type": "array",
+      "items": "string"
+    }
+  },
+  "allow_extra_fields": false,
+  "rules": [
+    "SF-JUDGE-027"
+  ]
+}

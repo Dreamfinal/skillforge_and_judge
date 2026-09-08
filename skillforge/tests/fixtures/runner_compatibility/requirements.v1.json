@@ -1,0 +1,28 @@
+{
+  "schema_name": "skillforge-runner-compatibility-requirements.v1",
+  "status": "semantic_requirements_only",
+  "provider_contract_status": "pending_versioned_polling_contract",
+  "wire_field_names_defined": false,
+  "legacy_contract": "TM-SF-EXPORT-CONTRACT@0.1.0-design-only",
+  "scenarios": [
+    {"id": "legacy_sequential_baseline", "area": "compatibility", "requirement": "Legacy sequential evidence remains ingestible after the polling contract is introduced."},
+    {"id": "concurrent_jobs_same_runner_scope", "area": "identity", "requirement": "Concurrent jobs sharing a runner session or batch do not share closure or work identity."},
+    {"id": "forked_downstream_branches", "area": "identity", "requirement": "The 05-to-06 and 07-to-08 branches may progress independently without cross-closing each other."},
+    {"id": "stage_retry_vs_unit_revision", "area": "identity", "requirement": "Stage retries and unit revisions remain distinct concepts and do not inflate independent work counts."},
+    {"id": "partial_out_of_order_evidence", "area": "ingestion", "requirement": "Partial evidence may arrive out of order and remains pending or partial until sufficient binding evidence exists."},
+    {"id": "duplicate_durable_event", "area": "ingestion", "requirement": "A repeated durable event is idempotent and does not create a duplicate attempt, unit, or receipt."},
+    {"id": "missing_event_gap", "area": "ingestion", "requirement": "A detected event or evidence gap remains explicit and is never fabricated from later final artifacts."},
+    {"id": "restart_recovery", "area": "ingestion", "requirement": "Restart recovery resumes from durable evidence without duplicating previously accepted logical work."},
+    {"id": "fusion_join_binding", "area": "identity", "requirement": "Final fusion binds only provider-authorized job, market or locale, and revision lineage."},
+    {"id": "similar_name_not_identity", "area": "identity", "requirement": "Similar filenames, titles, or article names are never sufficient identity evidence."},
+    {"id": "output_exists_qc_pending", "area": "quality", "requirement": "Output existence with pending QC is not a successful closure or PASS."},
+    {"id": "output_exists_qc_failed", "area": "quality", "requirement": "Output existence with failed QC remains failed and is not normalized to PASS."},
+    {"id": "elapsed_active_waiting", "area": "timing", "requirement": "Elapsed, active, and waiting time remain distinct when the provider can support those semantics."},
+    {"id": "parallel_elapsed_not_additive", "area": "timing", "requirement": "Parallel elapsed time is not derived by summing overlapping active durations."},
+    {"id": "execution_mode_comparability", "area": "comparison", "requirement": "Sequential and polling results are stratified or marked non-comparable unless test conditions justify comparison."},
+    {"id": "cross_market_locale_revision_attempt_isolation", "area": "selection", "requirement": "Evidence selection never merges canonical units across market or locale, revision, or attempt boundaries."},
+    {"id": "superseding_snapshot", "area": "ingestion", "requirement": "A newer snapshot supersedes an older view without counting both as independent work."},
+    {"id": "judge_pending_failed_missing", "area": "judge", "requirement": "Judge selection and metrics keep pending, failed, missing, and insufficient-evidence states distinct from completed success."},
+    {"id": "bounded_retry", "area": "ingestion", "requirement": "Retries are bounded and exhausted operational failures do not mutate native quality verdicts."}
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "schema_name": "case-record.v1",
+  "contract_version": 1,
+  "required_fields": [
+    "schema_version",
+    "created_at",
+    "source_id",
+    "source_version",
+    "source_sha256",
+    "status",
+    "case_id",
+    "pipeline_run_id",
+    "station_id",
+    "stage_attempt_id",
+    "unit_id",
+    "producer_skill_version",
+    "producer_skill_sha256",
+    "producer_overlay_version",
+    "producer_overlay_sha256",
+    "qc_skill_version",
+    "qc_skill_sha256",
+    "rubric_version",
+    "rubric_sha256",
+    "runtime_profile",
+    "pipeline_profile",
+    "artifact_refs",
+    "outcome",
+    "version_confidence"
+  ],
+  "identity_fields": [
+    "case_id",
+    "pipeline_run_id",
+    "station_id",
+    "stage_attempt_id",
+    "unit_id"
+  ],
+  "fields": {
+    "artifact_refs": {
+      "type": "array"
+    },
+    "case_id": {
+      "type": "string",
+      "pattern": "^case_id__[0-9a-f]{64}$"
+    },
+    "created_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
+    },
+    "limitations": {
+      "type": "array",
+      "items": "string"
+    },
+    "outcome": {
+      "type": "string"
+    },
+    "pipeline_profile": {
+      "type": "string"
+    },
+    "pipeline_run_id": {
+      "type": "string",
+      "pattern": "^pipeline_run_id__[0-9a-f]{64}$"
+    },
+    "producer_overlay_sha256": {
+      "type": "string",
+      "pattern": "^(unknown|[0-9a-f]{64})$"
+    },
+    "producer_overlay_version": {
+      "type": "string"
+    },
+    "producer_skill_sha256": {
+      "type": "string",
+      "pattern": "^(unknown|[0-9a-f]{64})$"
+    },
+    "producer_skill_version": {
+      "type": "string"
+    },
+    "qc_skill_sha256": {
+      "type": "string",
+      "pattern": "^(unknown|[0-9a-f]{64})$"
+    },
+    "qc_skill_version": {
+      "type": "string"
+    },
+    "rubric_sha256": {
+      "type": "string",
+      "pattern": "^(unknown|[0-9a-f]{64})$"
+    },
+    "rubric_version": {
+      "type": "string"
+    },
+    "runtime_profile": {
+      "type": "string"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "case-record.v1"
+    },
+    "source_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^(unknown|[0-9a-f]{64})$"
+    },
+    "source_version": {
+      "type": "string"
+    },
+    "stage_attempt_id": {
+      "type": "string",
+      "pattern": "^stage_attempt_id__[0-9a-f]{64}$"
+    },
+    "station_id": {
+      "type": "string",
+      "pattern": "^(0[1-9]|high_council|system|undetermined)$"
+    },
+    "status": {
+      "type": "string"
+    },
+    "unit_id": {
+      "type": "string",
+      "pattern": "^unit_id__[0-9a-f]{64}$"
+    },
+    "version_confidence": {
+      "type": "string",
+      "enum": [
+        "high",
+        "partial",
+        "low",
+        "unknown"
+      ]
+    },
+    "warnings": {
+      "type": "array",
+      "items": "string"
+    }
+  },
+  "allow_extra_fields": false,
+  "rules": [
+    "SF-DESIGN-P8",
+    "SF-DESIGN-9"
+  ]
+}

@@ -1,0 +1,741 @@
+{
+  "schema_version": "skillforge-invariant-evidence-registry.v1",
+  "generated_from": {
+    "invariants": "skillforge/docs/invariants.md",
+    "rule_registry": "skillforge/docs/rule_registry.json"
+  },
+  "status_semantics": {
+    "PASS": "Automated validator/test path exists and the exercised behavior closes the stated obligation at the current contract scope.",
+    "PARTIAL": "Automation exists for a real subset of the obligation, but one or more required behaviors/gates remain unimplemented or unverified.",
+    "NOT_IMPLEMENTED": "No obligation-specific automation is accepted as evidence; evidence_paths must be empty."
+  },
+  "status_counts": {
+    "NOT_IMPLEMENTED": 37,
+    "PARTIAL": 41,
+    "PASS": 14
+  },
+  "entries": [
+    {
+      "id": "INV-ARENA-001",
+      "status": "NOT_IMPLEMENTED",
+      "evidence_paths": [],
+      "note": "No obligation-specific automated validator/test exists yet; future Arena/replay/tournament runtime is required."
+    },
+    {
+      "id": "INV-ARENA-002",
+      "status": "PARTIAL",
+      "evidence_paths": [
+        "skillforge/schemas/validator.py",
+        "skillforge/tests/test_schemas.py"
+      ],
+      "note": "candidate.v1 forbids permanent Skill writes and self-scoring, but no overlay forbidden-diff validator covers rubric/threshold/owner-policy/business-rule mutation."
+    },
+    {
+      "id": "INV-ARENA-003",
+      "status": "PASS",
+      "evidence_paths": [
+        "skillforge/schemas/validator.py",
+        "skillforge/tests/test_schemas.py"
+      ],
+      "note": "season-manifest.v1 requires incumbent_in_title_match=true and the schema suite rejects the explicit no-incumbent-title fixture."
+    },
+    {
+      "id": "INV-ARENA-004",
+      "status": "PARTIAL",
+      "evidence_paths": [
+        "skillforge/schemas/validator.py",
+        "skillforge/tests/test_schemas.py"
+      ],
+      "note": "match-result forbids Judge coin transfer and promotion-policy requires hard-gate precedence, but the required adversarial comparator fixture is absent."
+    },
+    {
+      "id": "INV-ARENA-005",
+      "status": "NOT_IMPLEMENTED",
+      "evidence_paths": [],
+      "note": "No obligation-specific automated validator/test exists yet; future Arena/replay/tournament runtime is required."
+    },
+    {
+      "id": "INV-ARENA-006",
+      "status": "PARTIAL",
+      "evidence_paths": [
+        "skillforge/schemas/validator.py",
+        "skillforge/tests/test_schemas.py"
+      ],
+      "note": "promotion-policy requires allow_no_promotion=true, but no tournament all-challengers-worse execution fixture exists."
+    },
+    {
+      "id": "INV-ARENA-007",
+      "status": "NOT_IMPLEMENTED",
+      "evidence_paths": [],
+      "note": "No obligation-specific automated validator/test exists yet; future Arena/replay/tournament runtime is required."
+    },
+    {
+      "id": "INV-ARENA-008",
+      "status": "NOT_IMPLEMENTED",
+      "evidence_paths": [],
+      "note": "No obligation-specific automated validator/test exists yet; future Arena/replay/tournament runtime is required."
+    },
+    {
+      "id": "INV-CHAMPION-001",
+      "status": "NOT_IMPLEMENTED",
+      "evidence_paths": [],
+      "note": "No obligation-specific automated validator/test exists yet; future champion registry/promotion runtime is required."
+    },
+    {
+      "id": "INV-CHAMPION-002",
+      "status": "PARTIAL",
+      "evidence_paths": [
+        "skillforge/schemas/validator.py",
+        "skillforge/tests/test_schemas.py"
+      ],
+      "note": "champion/promotion/control schemas require manual activation and disallow auto promotion, but explicit Promote/Rollback command separation plus audit runtime is absent."
+    },
+    {
+      "id": "INV-CHAMPION-003",
+      "status": "PARTIAL",
+      "evidence_paths": [
+        "skillforge/schemas/validator.py",
+        "skillforge/tests/test_schemas.py"
+      ],
+      "note": "champion/promotion schemas require previous champion/rollback target, but transaction-time previous-target and hash rejection fixtures are absent."
+    },
+    {
+      "id": "INV-CHAMPION-004",
+      "status": "PARTIAL",
+      "evidence_paths": [
+        "skillforge/schemas/validator.py",
+        "skillforge/tests/test_schemas.py"
+      ],
+      "note": "candidate/champion schemas forbid permanent Skill rewrite, but no protected Station Skill before/after hash audit exists."
+    },
+    {
+      "id": "INV-CHAMPION-005",
+      "status": "NOT_IMPLEMENTED",
+      "evidence_paths": [],
+      "note": "No obligation-specific automated validator/test exists yet; future champion registry/promotion runtime is required."
+    },
+    {
+      "id": "INV-CORE-001",
+      "status": "NOT_IMPLEMENTED",
+      "evidence_paths": [],
+      "note": "No obligation-specific automated validator/test exists yet; future runtime evidence is required."
+    },
+    {
+      "id": "INV-CORE-002",
+      "status": "PARTIAL",
+      "evidence_paths": [
+        "skillforge/schemas/validator.py",
+        "skillforge/tests/test_schemas.py"
+      ],
+      "note": "capture-policy schema/negative fixture forbids model_call, but no no-LLM spy plus protected-path mutation audit exists yet."
+    },
+    {
+      "id": "INV-CORE-003",
+      "status": "NOT_IMPLEMENTED",
+      "evidence_paths": [],
+      "note": "No obligation-specific automated validator/test exists yet; future runtime evidence is required."
+    },
+    {
+      "id": "INV-CORE-004",
+      "status": "NOT_IMPLEMENTED",
+      "evidence_paths": [],
+      "note": "No obligation-specific automated validator/test exists yet; future runtime evidence is required."
+    },
+    {
+      "id": "INV-CORE-005",
+      "status": "NOT_IMPLEMENTED",
+      "evidence_paths": [],
+      "note": "No obligation-specific automated validator/test exists yet; future runtime evidence is required."
+    },
+    {
+      "id": "INV-DATA-001",
+      "status": "PARTIAL",
+      "evidence_paths": [
+        "skillforge/identifiers.py",
+        "skillforge/tests/test_identifiers.py"
+      ],
+      "note": "Work-unit identity is deterministic and component-based, but the required multi-file-unit fixture proving file-count independence is not implemented."
+    },
+    {
+      "id": "INV-DATA-002",
+      "status": "PASS",
+      "evidence_paths": [
+        "skillforge/tests/test_object_store.py"
+      ],
+      "note": "SF-P3-T01 object-store tests corrupt canonical bytes and verify fail-closed ObjectIntegrityError; tampered bytes cannot validate the original content address."
+    },
+    {
+      "id": "INV-DATA-003",
+      "status": "NOT_IMPLEMENTED",
+      "evidence_paths": [],
+      "note": "No obligation-specific automated validator/test exists yet; future evidence/capture/object-store runtime is required."
+    },
+    {
+      "id": "INV-DATA-004",
+      "status": "PARTIAL",
+      "evidence_paths": [
+        "skillforge/schemas/validator.py",
+        "skillforge/tests/test_schemas.py"
+      ],
+      "note": "arena-pack schema carries balanced_categories, but sampling quota behavior across fail/borderline/clean/exceptional cases is not implemented."
+    },
+    {
+      "id": "INV-DATA-005",
+      "status": "PARTIAL",
+      "evidence_paths": [
+        "skillforge/schemas/validator.py",
+        "skillforge/tests/test_schemas.py"
+      ],
+      "note": "arena-pack/split schema mechanics exist, but no Match View leakage scanner proves removal of historical outputs/verdicts/golden/hidden evidence."
+    },
+    {
+      "id": "INV-DATA-006",
+      "status": "PARTIAL",
+      "evidence_paths": [
+        "skillforge/identifiers.py",
+        "skillforge/tests/test_runner_compatibility_requirements.py"
+      ],
+      "note": "Runner compatibility tests distinguish stage attempts under one pipeline run/unit identity, but no closed Run Group retry/revision resolver fixture exists."
+    },
+    {
+      "id": "INV-DATA-007",
+      "status": "NOT_IMPLEMENTED",
+      "evidence_paths": [],
+      "note": "No obligation-specific automated validator/test exists yet; future evidence/capture/object-store runtime is required."
+    },
+    {
+      "id": "INV-DATA-008",
+      "status": "PARTIAL",
+      "evidence_paths": [
+        "skillforge/identifiers.py",
+        "skillforge/tests/test_runner_compatibility_requirements.py"
+      ],
+      "note": "Semantic runner compatibility fixtures cover identity distinctions while explicitly declaring the successor wire contract pending; unbound/idempotence/supersedes/missing-payload acceptance is not closed."
+    },
+    {
+      "id": "INV-DATA-009",
+      "status": "NOT_IMPLEMENTED",
+      "evidence_paths": [],
+      "note": "No obligation-specific automated validator/test exists yet; future evidence/capture/object-store runtime is required."
+    },
+    {
+      "id": "INV-DATA-010",
+      "status": "NOT_IMPLEMENTED",
+      "evidence_paths": [],
+      "note": "No obligation-specific automated validator/test exists yet; future evidence/capture/object-store runtime is required."
+    },
+    {
+      "id": "INV-DATA-011",
+      "status": "NOT_IMPLEMENTED",
+      "evidence_paths": [],
+      "note": "No obligation-specific automated validator/test exists yet; future evidence/capture/object-store runtime is required."
+    },
+    {
+      "id": "INV-JUDGE-001",
+      "status": "PASS",
+      "evidence_paths": [
+        "skillforge/judges/constitution_compiler.py",
+        "skillforge/tests/test_judge_constitution_compiler.py"
+      ],
+      "note": "Constitution compiler tests reject semantic criterion-ID mismatch and reject ai_proposed labels being promoted to ground truth."
+    },
+    {
+      "id": "INV-JUDGE-002",
+      "status": "NOT_IMPLEMENTED",
+      "evidence_paths": [],
+      "note": "No obligation-specific automated validator/test exists yet; future Judge runtime/certification/vault evidence is required."
+    },
+    {
+      "id": "INV-JUDGE-003",
+      "status": "PARTIAL",
+      "evidence_paths": [
+        "skillforge/schemas/validator.py",
+        "skillforge/tests/test_schemas.py"
+      ],
+      "note": "audit schemas enforce a first-pass lock and no AI suggestion before lock, but role-specific High Council/lineage access controls are not implemented."
+    },
+    {
+      "id": "INV-JUDGE-004",
+      "status": "NOT_IMPLEMENTED",
+      "evidence_paths": [],
+      "note": "No obligation-specific automated validator/test exists yet; future Judge runtime/certification/vault evidence is required."
+    },
+    {
+      "id": "INV-JUDGE-005",
+      "status": "PARTIAL",
+      "evidence_paths": [
+        "skillforge/schemas/validator.py",
+        "skillforge/tests/test_schemas.py"
+      ],
+      "note": "attribution.v1 models inherited/integration causes and producer_defect/qc_escape separately, but independent adjudication and penalty deduplication are not implemented."
+    },
+    {
+      "id": "INV-JUDGE-006",
+      "status": "PARTIAL",
+      "evidence_paths": [
+        "skillforge/judges/judge_release.py",
+        "skillforge/tests/test_judge_capability_map.py",
+        "skillforge/tests/test_judge_release.py"
+      ],
+      "note": "SF-J3-T00 now automates capability coverage gaps and the bounded article Pilot, while T04 covers active/outdated release-registry mechanics; immutable decision amendment and symmetric rerun behavior required by SF-JUDGE-023 remain unimplemented."
+    },
+    {
+      "id": "INV-JUDGE-007",
+      "status": "PASS",
+      "evidence_paths": [
+        "skillforge/judges/constitution_compiler.py",
+        "skillforge/tests/test_judge_constitution_compiler.py"
+      ],
+      "note": "Compiler tests reject unapproved reference overrides, AI extraction as authority, and unresolved conflicts being activated."
+    },
+    {
+      "id": "INV-JUDGE-008",
+      "status": "PARTIAL",
+      "evidence_paths": [
+        "skillforge/schemas/validator.py",
+        "skillforge/tests/test_schemas.py"
+      ],
+      "note": "reference-label/verification/perturbation schemas distinguish verified evidence from model proof, but unchanged controls and network-failure-vs-defect behavior are not implemented."
+    },
+    {
+      "id": "INV-JUDGE-009",
+      "status": "PARTIAL",
+      "evidence_paths": [
+        "skillforge/schemas/validator.py",
+        "skillforge/tests/test_schemas.py"
+      ],
+      "note": "exposure/reference-label schemas include exposure lifecycle fields and negative fixtures, but story-family descendants and persistent cross-release/session exposure enforcement are absent."
+    },
+    {
+      "id": "INV-JUDGE-010",
+      "status": "PARTIAL",
+      "evidence_paths": [
+        "skillforge/schemas/validator.py",
+        "skillforge/tests/test_boss_feedback.py",
+        "skillforge/tests/test_schemas.py"
+      ],
+      "note": "Boss feedback runtime now enforces blind first-pass lock before AI reveal and explicit confirmation provenance; representative random/risk sampling, rate estimation, and renewal coverage remain incomplete."
+    },
+    {
+      "id": "INV-JUDGE-011",
+      "status": "PARTIAL",
+      "evidence_paths": [
+        "skillforge/schemas/validator.py",
+        "skillforge/tests/test_schemas.py"
+      ],
+      "note": "promotion-policy enforces hard-gate precedence, quality-before-efficiency, and no auto activation, but proxy-regression and human-workload non-regression evidence is absent."
+    },
+    {
+      "id": "INV-JUDGE-012",
+      "status": "NOT_IMPLEMENTED",
+      "evidence_paths": [],
+      "note": "No obligation-specific automated validator/test exists yet; future Judge runtime/certification/vault evidence is required."
+    },
+    {
+      "id": "SF-ARENA-007",
+      "status": "NOT_IMPLEMENTED",
+      "evidence_paths": [],
+      "note": "No obligation-specific automated Arena validator/runtime test exists yet."
+    },
+    {
+      "id": "SF-ARENA-008",
+      "status": "NOT_IMPLEMENTED",
+      "evidence_paths": [],
+      "note": "No obligation-specific automated Arena validator/runtime test exists yet."
+    },
+    {
+      "id": "SF-CTRL-001",
+      "status": "NOT_IMPLEMENTED",
+      "evidence_paths": [],
+      "note": "No obligation-specific automated Control Center validator/runtime test exists yet."
+    },
+    {
+      "id": "SF-CTRL-002",
+      "status": "NOT_IMPLEMENTED",
+      "evidence_paths": [],
+      "note": "No obligation-specific automated Control Center validator/runtime test exists yet."
+    },
+    {
+      "id": "SF-CTRL-003",
+      "status": "NOT_IMPLEMENTED",
+      "evidence_paths": [],
+      "note": "No obligation-specific automated Control Center validator/runtime test exists yet."
+    },
+    {
+      "id": "SF-CTRL-004",
+      "status": "NOT_IMPLEMENTED",
+      "evidence_paths": [],
+      "note": "No obligation-specific automated Control Center validator/runtime test exists yet."
+    },
+    {
+      "id": "SF-CTRL-005",
+      "status": "PARTIAL",
+      "evidence_paths": [
+        "skillforge/schemas/validator.py",
+        "skillforge/tests/test_schemas.py"
+      ],
+      "note": "control-action.v1 carries authority/version/request hash/result/audit fields and forbids auto_promote, but validated audited command execution is not implemented."
+    },
+    {
+      "id": "SF-CTRL-006",
+      "status": "PASS",
+      "evidence_paths": [
+        "skillforge/schemas/validator.py",
+        "skillforge/tests/test_boss_feedback.py"
+      ],
+      "note": "BossFeedbackReviewSession fail-closes AI recommendation reveal until an immutable first-pass verdict/abstention lock exists; schema validation rejects forged blind-lock provenance."
+    },
+    {
+      "id": "SF-CTRL-007",
+      "status": "PASS",
+      "evidence_paths": [
+        "skillforge/tests/test_boss_feedback.py"
+      ],
+      "note": "BossFeedbackInbox defaults omitted scope to case_specific; calibration_candidate, policy_candidate, and attribution_correction require explicit selection and do not auto-confirm or activate policy."
+    },
+    {
+      "id": "SF-CTRL-008",
+      "status": "PARTIAL",
+      "evidence_paths": [
+        "skillforge/schemas/validator.py",
+        "skillforge/tests/test_schemas.py"
+      ],
+      "note": "control-action.v1 records dry_run and confirmed flags, but no estimate/budget/confirmation action workflow is implemented."
+    },
+    {
+      "id": "SF-CTRL-009",
+      "status": "NOT_IMPLEMENTED",
+      "evidence_paths": [],
+      "note": "No obligation-specific automated Control Center validator/runtime test exists yet."
+    },
+    {
+      "id": "SF-CTRL-010",
+      "status": "NOT_IMPLEMENTED",
+      "evidence_paths": [],
+      "note": "No obligation-specific automated Control Center validator/runtime test exists yet."
+    },
+    {
+      "id": "SF-DATA-007",
+      "status": "NOT_IMPLEMENTED",
+      "evidence_paths": [],
+      "note": "No obligation-specific automated provider/data validator closes this design rule yet."
+    },
+    {
+      "id": "SF-DATA-008",
+      "status": "PARTIAL",
+      "evidence_paths": [
+        "skillforge/identifiers.py",
+        "skillforge/tests/test_runner_compatibility_requirements.py"
+      ],
+      "note": "Provider/consumer semantic requirements are fixture-tested, but the versioned polling successor contract and full consumer acceptance remain pending."
+    },
+    {
+      "id": "SF-DOC-001",
+      "status": "PASS",
+      "evidence_paths": [
+        "skillforge/docs/check_plan_routing.py"
+      ],
+      "note": "Routing validator rejects duplicate document IDs/ownership and duplicate task definitions, enforcing canonical ownership uniqueness for registered active documents."
+    },
+    {
+      "id": "SF-DOC-002",
+      "status": "NOT_IMPLEMENTED",
+      "evidence_paths": [],
+      "note": "No obligation-specific automated documentation-governance validator/test exists yet."
+    },
+    {
+      "id": "SF-DOC-003",
+      "status": "NOT_IMPLEMENTED",
+      "evidence_paths": [],
+      "note": "No obligation-specific automated documentation-governance validator/test exists yet."
+    },
+    {
+      "id": "SF-DOC-004",
+      "status": "PASS",
+      "evidence_paths": [
+        "skillforge/docs/check_plan_routing.py"
+      ],
+      "note": "Routing validator detects stale local/header/registry dependencies and includes an in-memory stale-registry negative self-test."
+    },
+    {
+      "id": "SF-DOC-005",
+      "status": "PARTIAL",
+      "evidence_paths": [
+        "skillforge/docs/check_plan_routing.py"
+      ],
+      "note": "Routing validator fails on stale active document dependencies, but there is no universal task-close command that mechanically blocks every stale-document closeout."
+    },
+    {
+      "id": "SF-DOC-006",
+      "status": "PARTIAL",
+      "evidence_paths": [
+        "skillforge/judges/constitution_compiler.py",
+        "skillforge/tests/test_judge_constitution_compiler.py"
+      ],
+      "note": "Company News compiler verifies source manifest/native S06 hashes, but no generic Local-QC source-registry validator covers every station/rule source."
+    },
+    {
+      "id": "SF-DOC-007",
+      "status": "PARTIAL",
+      "evidence_paths": [
+        "skillforge/docs/check_plan_routing.py"
+      ],
+      "note": "Routing validator checks required AGENTS entry-point routing and context budget, but README/AGENTS deep-rule-content governance is not fully automated."
+    },
+    {
+      "id": "SF-JUDGE-001",
+      "status": "NOT_IMPLEMENTED",
+      "evidence_paths": [],
+      "note": "No obligation-specific automated validator/test closes this Judge rule yet."
+    },
+    {
+      "id": "SF-JUDGE-002",
+      "status": "NOT_IMPLEMENTED",
+      "evidence_paths": [],
+      "note": "No obligation-specific automated validator/test closes this Judge rule yet."
+    },
+    {
+      "id": "SF-JUDGE-003",
+      "status": "PARTIAL",
+      "evidence_paths": [
+        "skillforge/schemas/validator.py",
+        "skillforge/tests/test_schemas.py"
+      ],
+      "note": "promotion/match schemas encode hard-gate precedence, but no High Council runtime proves local hard gates cannot be overridden."
+    },
+    {
+      "id": "SF-JUDGE-004",
+      "status": "PARTIAL",
+      "evidence_paths": [
+        "skillforge/schemas/validator.py",
+        "skillforge/tests/test_schemas.py"
+      ],
+      "note": "season-manifest.v1 constrains producer_and_judge_coevolve=false, but no Season runtime/freeze test closes the rule."
+    },
+    {
+      "id": "SF-JUDGE-005",
+      "status": "PARTIAL",
+      "evidence_paths": [
+        "skillforge/judges/judge_release.py",
+        "skillforge/tests/test_judge_release.py"
+      ],
+      "note": "T03/T04 automation seals immutable Judge Release bytes and keeps later source/pointer state external; no Season runtime yet proves the selected release remains frozen throughout an active Season."
+    },
+    {
+      "id": "SF-JUDGE-006",
+      "status": "NOT_IMPLEMENTED",
+      "evidence_paths": [],
+      "note": "No obligation-specific automated validator/test closes this Judge rule yet."
+    },
+    {
+      "id": "SF-JUDGE-007",
+      "status": "PASS",
+      "evidence_paths": [
+        "skillforge/schemas/validator.py",
+        "skillforge/tests/test_schemas.py"
+      ],
+      "note": "attribution.v1 requires detector/origin/expected-catcher identity fields as distinct schema fields and the shared schema suite validates/rejects fixtures."
+    },
+    {
+      "id": "SF-JUDGE-008",
+      "status": "PARTIAL",
+      "evidence_paths": [
+        "skillforge/schemas/validator.py",
+        "skillforge/tests/test_schemas.py"
+      ],
+      "note": "attribution.v1 represents low/undetermined confidence, but no Tribunal action test proves low confidence cannot trigger automatic punishment."
+    },
+    {
+      "id": "SF-JUDGE-009",
+      "status": "PASS",
+      "evidence_paths": [
+        "skillforge/schemas/validator.py",
+        "skillforge/tests/test_schemas.py"
+      ],
+      "note": "attribution.v1 represents producer_defect and qc_escape as separate required booleans and is covered by the shared schema validator suite."
+    },
+    {
+      "id": "SF-JUDGE-010",
+      "status": "PARTIAL",
+      "evidence_paths": [
+        "skillforge/judges/constitution_compiler.py",
+        "skillforge/tests/test_judge_constitution_compiler.py"
+      ],
+      "note": "Constitution release compiler leaves artifacts PROPOSED/NOT_ACTIVE with no fabricated approved_by; Boss approval command/authority mechanics are not implemented."
+    },
+    {
+      "id": "SF-JUDGE-011",
+      "status": "PASS",
+      "evidence_paths": [
+        "skillforge/tests/test_boss_feedback.py"
+      ],
+      "note": "Boss feedback defaults to case_specific in the deterministic inbox; broader calibration/policy/attribution scopes are explicit and a policy_candidate remains pending rather than changing policy automatically."
+    },
+    {
+      "id": "SF-JUDGE-012",
+      "status": "PASS",
+      "evidence_paths": [
+        "skillforge/judges/judge_release.py",
+        "skillforge/tests/test_judge_release.py"
+      ],
+      "note": "Verified T04 automation checks every frozen source binding, fails changed/missing/unreadable/incomplete sources to OUTDATED, appends external source-compatibility events without rewriting sealed release bytes, and blocks new Producer Seasons on drift."
+    },
+    {
+      "id": "SF-JUDGE-013",
+      "status": "NOT_IMPLEMENTED",
+      "evidence_paths": [],
+      "note": "No obligation-specific automated validator/test closes this Judge rule yet."
+    },
+    {
+      "id": "SF-JUDGE-014",
+      "status": "NOT_IMPLEMENTED",
+      "evidence_paths": [],
+      "note": "No obligation-specific automated validator/test closes this Judge rule yet."
+    },
+    {
+      "id": "SF-JUDGE-015",
+      "status": "NOT_IMPLEMENTED",
+      "evidence_paths": [],
+      "note": "No obligation-specific automated validator/test closes this Judge rule yet."
+    },
+    {
+      "id": "SF-JUDGE-016",
+      "status": "PASS",
+      "evidence_paths": [
+        "skillforge/judges/constitution_compiler.py",
+        "skillforge/tests/test_judge_constitution_compiler.py"
+      ],
+      "note": "Compiler tests exercise semantic source mapping/provenance, source-hash verification, semantic-ID rejection, and ai_proposed-not-ground-truth behavior required by the invariant."
+    },
+    {
+      "id": "SF-JUDGE-017",
+      "status": "PARTIAL",
+      "evidence_paths": [
+        "skillforge/schemas/validator.py",
+        "skillforge/tests/test_schemas.py"
+      ],
+      "note": "match-result.v1 provides structured outcome/hard-gate/evidence fields and bounded outcome enums, but deterministic Judge aggregation/runtime is not implemented."
+    },
+    {
+      "id": "SF-JUDGE-018",
+      "status": "PARTIAL",
+      "evidence_paths": [
+        "skillforge/schemas/validator.py",
+        "skillforge/tests/test_schemas.py"
+      ],
+      "note": "audit-result fixtures enforce first-pass blind lock before AI suggestion, but role-specific view construction and forbidden-read enforcement are absent."
+    },
+    {
+      "id": "SF-JUDGE-019",
+      "status": "PARTIAL",
+      "evidence_paths": [
+        "skillforge/judges/judge_release.py",
+        "skillforge/tests/test_judge_release.py"
+      ],
+      "note": "T03/T04 release and pointer mechanics keep certification independent/frozen and reject uncertified or unapproved pointer selection, but scope-bound certificate acceptance and Title Match blocking are not implemented."
+    },
+    {
+      "id": "SF-JUDGE-020",
+      "status": "PARTIAL",
+      "evidence_paths": [
+        "skillforge/schemas/validator.py",
+        "skillforge/tests/test_schemas.py"
+      ],
+      "note": "reference-label and verification schemas encode non-model verification/eligibility, but independent adjudication runtime is absent."
+    },
+    {
+      "id": "SF-JUDGE-021",
+      "status": "PARTIAL",
+      "evidence_paths": [
+        "skillforge/schemas/validator.py",
+        "skillforge/tests/test_schemas.py"
+      ],
+      "note": "attribution.v1 encodes introduced/inherited/integration/undetermined causes and separate QC escape, but causal runtime and penalty dedup are absent."
+    },
+    {
+      "id": "SF-JUDGE-022",
+      "status": "PARTIAL",
+      "evidence_paths": [
+        "skillforge/tests/test_judge_capability_map.py"
+      ],
+      "note": "SF-J3-T00 automates capability-to-source coverage, bounded S06 article-regression scope, and fail-closed image/package gaps; SF-J6-T04 production-recommendation coverage enforcement remains unimplemented."
+    },
+    {
+      "id": "SF-JUDGE-023",
+      "status": "PARTIAL",
+      "evidence_paths": [
+        "skillforge/schemas/validator.py",
+        "skillforge/tests/test_schemas.py"
+      ],
+      "note": "annotation.v1 supports versioned annotations and previous_annotation_id, but append-only appeals and symmetric rerun/amendment runtime are not implemented."
+    },
+    {
+      "id": "SF-JUDGE-024",
+      "status": "PASS",
+      "evidence_paths": [
+        "skillforge/judges/constitution_compiler.py",
+        "skillforge/tests/test_judge_constitution_compiler.py"
+      ],
+      "note": "Compiler tests enforce standards admission/authority boundaries, native-gate precedence, AI-extraction non-authority, and unresolved-conflict blocking."
+    },
+    {
+      "id": "SF-JUDGE-025",
+      "status": "PARTIAL",
+      "evidence_paths": [
+        "skillforge/schemas/validator.py",
+        "skillforge/tests/test_schemas.py"
+      ],
+      "note": "reference-label/verification/perturbation schemas and negative fixtures protect certification eligibility, but full controlled-perturbation execution and unchanged controls are absent."
+    },
+    {
+      "id": "SF-JUDGE-026",
+      "status": "PARTIAL",
+      "evidence_paths": [
+        "skillforge/schemas/validator.py",
+        "skillforge/tests/test_schemas.py"
+      ],
+      "note": "exposure/label/provenance schemas model exposure and reject hidden-after-exposure fixtures, but family-linked descendants and persistent enforcement are absent."
+    },
+    {
+      "id": "SF-JUDGE-027",
+      "status": "PARTIAL",
+      "evidence_paths": [
+        "skillforge/schemas/validator.py",
+        "skillforge/tests/test_boss_feedback.py",
+        "skillforge/tests/test_schemas.py"
+      ],
+      "note": "Boss feedback runtime enforces blind first-pass lock, post-lock AI provenance, and explicit owner confirmation; independent sampled audit coverage, rate estimation, and renewal mechanics remain T06 work."
+    },
+    {
+      "id": "SF-JUDGE-028",
+      "status": "PARTIAL",
+      "evidence_paths": [
+        "skillforge/schemas/validator.py",
+        "skillforge/tests/test_schemas.py"
+      ],
+      "note": "promotion-policy enforces hard-gate precedence, quality-before-efficiency, and no automatic activation, but no proxy-only promotion/non-regression workload test closes this rule."
+    },
+    {
+      "id": "SF-JUDGE-029",
+      "status": "NOT_IMPLEMENTED",
+      "evidence_paths": [],
+      "note": "No obligation-specific automated validator/test closes this Judge rule yet."
+    },
+    {
+      "id": "SF-JUDGE-030",
+      "status": "NOT_IMPLEMENTED",
+      "evidence_paths": [],
+      "note": "No obligation-specific automated validator/test closes this Judge rule yet."
+    }
+  ],
+  "reconciled_evidence": {
+    "task": "SF-J1-T04",
+    "result": "COMPLETE_VERIFIED_BY_CONDUCTOR",
+    "report": "skillforge/reports/judge-j1-t04-source-drift-detector.md",
+    "post_wave_sha256": {
+      "skillforge/judges/judge_release.py": "db4d17edad1c83291780222462f1fe063efeeeb4ecbdbd50bb8325ff9bb6ef4c",
+      "skillforge/tests/test_judge_release.py": "a2aee488d549b7635c3c92344d8c16346ffb3b28789d6b2c30eb71717e2bff32"
+    },
+    "verification": "Targeted T04 22/22, compiler 20/20, full integration 100/100, source manifest 11/11 and native S06 hash match."
+  }
+}

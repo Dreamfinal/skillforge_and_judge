@@ -1,0 +1,64 @@
+{
+  "schema_version": "skillforge-rule-registry.v1",
+  "updated": "2026-09-08",
+  "owners": {
+    "SF-JUDGE-*": "SF-JUDGE-DESIGN",
+    "SF-CTRL-*": "SF-CONTROL-CENTER-DESIGN",
+    "SF-DOC-*": "SF-DOC-CONTRACT",
+    "INV-*": "SF-INVARIANTS",
+    "SF-DATA-*": "SF-DESIGN",
+    "SF-ARENA-*": "SF-DESIGN"
+  },
+  "rules": [
+    {
+      "range": "SF-JUDGE-001..SF-JUDGE-030",
+      "owner": "SF-JUDGE-DESIGN",
+      "status": "active"
+    },
+    {
+      "range": "SF-CTRL-001..SF-CTRL-010",
+      "owner": "SF-CONTROL-CENTER-DESIGN",
+      "status": "active"
+    },
+    {
+      "range": "SF-DOC-001..SF-DOC-007",
+      "owner": "SF-DOC-CONTRACT",
+      "status": "active"
+    },
+    {
+      "range": "INV-CORE-001..INV-CORE-005",
+      "owner": "SF-INVARIANTS",
+      "status": "active"
+    },
+    {
+      "range": "INV-DATA-001..INV-DATA-011",
+      "owner": "SF-INVARIANTS",
+      "status": "active"
+    },
+    {
+      "range": "INV-ARENA-001..INV-ARENA-008",
+      "owner": "SF-INVARIANTS",
+      "status": "active"
+    },
+    {
+      "range": "INV-CHAMPION-001..INV-CHAMPION-005",
+      "owner": "SF-INVARIANTS",
+      "status": "active"
+    },
+    {
+      "range": "INV-JUDGE-001..INV-JUDGE-012",
+      "owner": "SF-INVARIANTS",
+      "status": "active"
+    },
+    {
+      "range": "SF-DATA-007..SF-DATA-008",
+      "owner": "SF-DESIGN",
+      "status": "active"
+    },
+    {
+      "range": "SF-ARENA-007..SF-ARENA-008",
+      "owner": "SF-DESIGN",
+      "status": "active"
+    }
+  ]
+}

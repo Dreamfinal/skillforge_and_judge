@@ -1,0 +1,96 @@
+{
+  "schema_name": "calibration-release.v1",
+  "contract_version": 1,
+  "required_fields": [
+    "schema_version",
+    "created_at",
+    "source_id",
+    "source_version",
+    "source_sha256",
+    "status",
+    "calibration_release_id",
+    "constitution_id",
+    "calibration_version",
+    "calibration_sha256",
+    "label_ids",
+    "exposure_manifest_sha256",
+    "approval_status",
+    "immutable_release"
+  ],
+  "identity_fields": [
+    "calibration_release_id",
+    "constitution_id"
+  ],
+  "fields": {
+    "approval_status": {
+      "type": "string",
+      "enum": [
+        "DRAFT",
+        "PROPOSED",
+        "APPROVED",
+        "RETIRED"
+      ]
+    },
+    "calibration_release_id": {
+      "type": "string",
+      "pattern": "^calibration_release_id__[0-9a-f]{64}$"
+    },
+    "calibration_sha256": {
+      "type": "string",
+      "pattern": "^(unknown|[0-9a-f]{64})$"
+    },
+    "calibration_version": {
+      "type": "string"
+    },
+    "constitution_id": {
+      "type": "string",
+      "pattern": "^constitution_id__[0-9a-f]{64}$"
+    },
+    "created_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
+    },
+    "exposure_manifest_sha256": {
+      "type": "string",
+      "pattern": "^(unknown|[0-9a-f]{64})$"
+    },
+    "immutable_release": {
+      "type": "boolean",
+      "const": true
+    },
+    "label_ids": {
+      "type": "array"
+    },
+    "limitations": {
+      "type": "array",
+      "items": "string"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "calibration-release.v1"
+    },
+    "source_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^(unknown|[0-9a-f]{64})$"
+    },
+    "source_version": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "warnings": {
+      "type": "array",
+      "items": "string"
+    }
+  },
+  "allow_extra_fields": false,
+  "rules": [
+    "SF-JUDGE-016",
+    "SF-JUDGE-026"
+  ]
+}

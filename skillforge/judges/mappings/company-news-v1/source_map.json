@@ -1,0 +1,89 @@
+{
+  "schema_version": "skillforge.judge-source-reconciliation.v1",
+  "task_id": "SF-J1-T00",
+  "judge_family": "high-council/company-news",
+  "status": "proposal_pending_owner_approval",
+  "activation": {
+    "active_judge": false,
+    "active_calibration": false,
+    "threshold_or_policy_activated": false
+  },
+  "sources": {
+    "manifest": {"path": "skillforge/judges/source/company-news-v1/source_manifest.json", "snapshot": "company-news-v1", "sha256": "f512597e5d0ff0c9682d37cf12472fef7c8a2d163d1e0d50e6e83db23ac3d412"},
+    "scorecard_v3": {"path": "skillforge/judges/source/company-news-v1/original/News_Writing_Scorecard_AI_Ready_v3.xlsx", "version": "v3", "sha256": "6494aceff31bad51139eb6cb724980fa7e03bc27167ad190e97feb2325c8d005"},
+    "calibration_notes": {"path": "skillforge/judges/source/company-news-v1/calibration_notes.md", "snapshot": "company-news-v1", "sha256": "d510ec5a058e178b67f875be080fce2d4fbd61e1bf10b0afac24feb96ff06af0"},
+    "scoring_workflow": {"path": "skillforge/judges/source/company-news-v1/scoring_workflow.md", "snapshot": "company-news-v1", "sha256": "bf606f1accb426faca98062e09e86cdb25e1bea806ace9e0b19f4b2170958250"},
+    "native_s06": {"path": "06-translator/docs/agent-tool/03 Editor QC/มาตราฐานการตรวจงานแปล.md", "version": "unversioned-native-current", "sha256": "b1156af8e406064fb08f60e11c6a2bff690159185900f73515b8a9e3f691eae3"}
+  },
+  "criterion_map": [
+    {"criterion_id":"A1","semantic_name":"Added Value & Verification","max_score":10,"source":"scorecard_v3","source_cells":"Scoring Spec!B2:P2"},
+    {"criterion_id":"A2","semantic_name":"Evidence Sufficiency & Traceability","max_score":12,"source":"scorecard_v3","source_cells":"Scoring Spec!B3:P3"},
+    {"criterion_id":"A3","semantic_name":"Source Independence, Fairness & Conflict","max_score":8,"source":"scorecard_v3","source_cells":"Scoring Spec!B4:P4"},
+    {"criterion_id":"A4","semantic_name":"Quantitative & Causal Discipline","max_score":10,"source":"scorecard_v3","source_cells":"Scoring Spec!B5:P5"},
+    {"criterion_id":"A5","semantic_name":"Why / How / Mechanism","max_score":10,"source":"scorecard_v3","source_cells":"Scoring Spec!B6:P6"},
+    {"criterion_id":"A6","semantic_name":"Significance & Public Value","max_score":10,"source":"scorecard_v3","source_cells":"Scoring Spec!B7:P7"},    {"criterion_id":"B1","semantic_name":"Headline, Lead & Reader Pull","max_score":6,"source":"scorecard_v3","source_cells":"Scoring Spec!B8:P8"},
+    {"criterion_id":"B2","semantic_name":"Clarity & Complexity Handling","max_score":6,"source":"scorecard_v3","source_cells":"Scoring Spec!B9:P9"},
+    {"criterion_id":"B3","semantic_name":"Precision, Attribution & Tone","max_score":5,"source":"scorecard_v3","source_cells":"Scoring Spec!B10:P10"},
+    {"criterion_id":"B4","semantic_name":"Concision","max_score":4,"source":"scorecard_v3","source_cells":"Scoring Spec!B11:P11"},
+    {"criterion_id":"B5","semantic_name":"Flow, Scope & Thesis Coherence","max_score":6,"source":"scorecard_v3","source_cells":"Scoring Spec!B12:P12"},
+    {"criterion_id":"B6","semantic_name":"Rhythm & Readability","max_score":3,"source":"scorecard_v3","source_cells":"Scoring Spec!B13:P13"},
+    {"criterion_id":"B7","semantic_name":"Concrete Detail & Human Consequence","max_score":4,"source":"scorecard_v3","source_cells":"Scoring Spec!B14:P14"},
+    {"criterion_id":"B8","semantic_name":"Genre-Fit Structure & Timing","max_score":4,"source":"scorecard_v3","source_cells":"Scoring Spec!B15:P15"},
+    {"criterion_id":"B9","semantic_name":"Appropriate Closure","max_score":2,"source":"scorecard_v3","source_cells":"Scoring Spec!B16:P16"}
+  ],
+  "gatekeeper_map": [
+    {"gate_id":"G1","source":"scorecard_v3","source_cells":"Gatekeepers & Scale!A2:D2","effect":"score_cap_69","status":"source_rule_not_new_policy"},
+    {"gate_id":"G2","source":"scorecard_v3","source_cells":"Gatekeepers & Scale!A3:D3","effect":"score_cap_59","status":"source_rule_not_new_policy"},
+    {"gate_id":"G3","source":"scorecard_v3","source_cells":"Gatekeepers & Scale!A4:D4","effect":"score_cap_69_after_source_scoring","status":"source_rule_not_new_policy"},
+    {"gate_id":"G4","source":"scorecard_v3","source_cells":"Gatekeepers & Scale!A5:D5","effect":"score_cap_79","status":"source_rule_not_new_policy"},
+    {"gate_id":"G5","source":"scorecard_v3","source_cells":"Gatekeepers & Scale!A6:D6","effect":"score_cap_69","status":"source_rule_not_new_policy"},
+    {"gate_id":"G6","source":"scorecard_v3","source_cells":"Gatekeepers & Scale!A7:D7","effect":"score_cap_79_or_G2_if_core_fact_wrong","status":"source_rule_not_new_policy"},
+    {"gate_id":"G7","source":"scorecard_v3","source_cells":"Gatekeepers & Scale!A8:D8","effect":"score_cap_69","status":"source_rule_not_new_policy"}
+  ],  "semantic_conflicts": [
+    {
+      "conflict_id": "company-news-v1-a5-so-what",
+      "calibration_claim": {"source":"calibration_notes","section":"Baseline case: thestandard.co/global-youth-unemployment-ai-jobs/ / Specific Calibration","criterion_id":"A5","semantic_name":"So What"},
+      "scorecard_current_a5": {"source":"scorecard_v3","source_cells":"Scoring Spec!B6:E6","criterion_id":"A5","semantic_name":"Why / How / Mechanism"},
+      "scorecard_current_a6": {"source":"scorecard_v3","source_cells":"Scoring Spec!B7:E7","criterion_id":"A6","semantic_name":"Significance & Public Value","semantic_anchor":"So What"},
+      "proposed_semantic_target": "A6",
+      "resolution_status": "unresolved_pending_owner_approval",
+      "excluded_from_active_calibration": true,
+      "reason": "ID-only mapping would bind an older/ambiguous A5 label to the wrong v3 semantic criterion."
+    }
+  ],
+  "genre_applicability": {
+    "story_profile_source": {"source":"scorecard_v3","source_cells":"Story Profile!A2:B9","story_type_cell":"Story Profile!B2"},
+    "b7_source": {"source":"scorecard_v3","source_cells":"Scoring Spec!B14:P14","criterion_id":"B7","semantic_name":"Concrete Detail & Human Consequence"},
+    "calibration_source_sections": ["Baseline case: wcb_20260805_news6_TH.md / Specific Calibration", "Baseline case: thestandard.co/global-youth-unemployment-ai-jobs/ / Specific Calibration"],
+    "review_status": "pending_owner_approval_for_calibration_use",
+    "active_override": false,
+    "finding": "B7 must remain genre-conditioned. Calibration examples may guide case review but cannot impose a universal human-scene requirement or override the v3 B7 anchors/P14 note."
+  },
+  "workflow_semantics": {
+    "source": "scoring_workflow",
+    "section": "Routine",
+    "scoring_order": ["Story Profile", "A1-A6", "B1-B9", "G1-G7", "report"],
+    "standing_low_60s_guidance_status": "proposal_only_pending_approval"
+  },  "broker_review_boundary": {
+    "source": "scoring_workflow",
+    "section": "Broker Review Scoring Rule",
+    "status": "inactive_for_company_news_reconciliation",
+    "can_override_company_news": false,
+    "can_override_native_s06": false,
+    "note": "Workflow text is historical source evidence only; Broker Review requires its separately approved family/release before live use."
+  },
+  "native_s06_boundary": {
+    "source": "native_s06",
+    "sections": ["1. การตรวจ 3 รอบ", "3. ระบบให้คะแนน", "4. Critical fail"],
+    "authority": "local/station-06_fitness_for_handoff",
+    "company_news_authority": "high-council/company-news_fitness_for_publication",
+    "override_allowed": false,
+    "note": "Company-news mappings do not replace Station 06 native QC rules, score threshold, or critical-fail semantics."
+  },
+  "coverage_gaps": [
+    "A5 So What calibration version-to-v3 target is unresolved until owner approval.",
+    "Calibration prose does not establish a globally approved B7 genre override.",
+    "Standing low-to-mid-60s guidance has no separate approved policy release in this slice.",
+    "No compiler exists yet to enforce semantic-name/ID compatibility."
+  ]
+}

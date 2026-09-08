@@ -1,0 +1,82 @@
+{
+  "schema_version": "skillforge.judge-label-provenance-reconciliation.v1",
+  "task_id": "SF-J1-T00",
+  "status": "proposal_pending_owner_approval",
+  "source": {"path":"skillforge/judges/source/company-news-v1/calibration_notes.md","sha256":"d510ec5a058e178b67f875be080fce2d4fbd61e1bf10b0afac24feb96ff06af0"},
+  "classification": {
+    "owner_confirmed": "Explicit owner/user judgment recorded by the immutable source note; case-specific unless separately promoted by approved policy.",
+    "adjudicated": "Independent adjudication with traceable adjudicator/evidence; none observed in this source slice.",
+    "ai_proposed": "Assistant-generated score, range, or synthesized calibration guidance; never ground truth without approval/adjudication."
+  },
+  "entries": [
+    {
+      "label_id": "wcb-20260805-news6-th-owner-total",
+      "note_section": "Baseline case: wcb_20260805_news6_TH.md",
+      "case_path": "skillforge/judges/source/company-news-v1/calibration_cases/wcb_20260805_news6_TH.md",
+      "case_sha256": "34feb488578d6aa81d74b21f5c5ded0fc277c97447af2f9a0dbede918d7e8639",
+      "label_origin": "owner_confirmed",
+      "label_type": "total_score",
+      "value": 63,
+      "active_ground_truth": false,
+      "scope": "case_specific"
+    },
+    {
+      "label_id": "wcb-20260805-news6-th-assistant-first",
+      "note_section": "Baseline case: wcb_20260805_news6_TH.md",
+      "label_origin": "ai_proposed",
+      "label_type": "total_score",
+      "value": 67.2,
+      "active_ground_truth": false
+    },    {
+      "label_id": "wcb-20260805-news6-th-calibrated-range",
+      "note_section": "Baseline case: wcb_20260805_news6_TH.md",
+      "label_origin": "ai_proposed",
+      "label_type": "expected_total_range",
+      "value": [63, 65],
+      "active_ground_truth": false,
+      "approval_status": "not_observed"
+    },
+    {
+      "label_id": "thestandard-youth-ai-owner-challenge",
+      "note_section": "Baseline case: thestandard.co/global-youth-unemployment-ai-jobs/",
+      "label_origin": "owner_confirmed",
+      "label_type": "criterion_feedback_event",
+      "value": ["A2", "A5", "B7"],
+      "active_ground_truth": false,
+      "scope": "challenge_recorded_only_no_exact_owner_levels"
+    },
+    {
+      "label_id": "thestandard-youth-ai-assistant-first",
+      "note_section": "Baseline case: thestandard.co/global-youth-unemployment-ai-jobs/",
+      "label_origin": "ai_proposed",
+      "label_type": "total_score",
+      "value": 45.2,
+      "active_ground_truth": false
+    },
+    {
+      "label_id": "thestandard-youth-ai-calibrated-range",
+      "note_section": "Baseline case: thestandard.co/global-youth-unemployment-ai-jobs/",
+      "label_origin": "ai_proposed",      "label_type": "expected_total_range",
+      "value": [50, 52],
+      "active_ground_truth": false,
+      "approval_status": "not_observed"
+    },
+    {
+      "label_id": "thestandard-youth-ai-specific-calibration",
+      "note_section": "Baseline case: thestandard.co/global-youth-unemployment-ai-jobs/ / Specific Calibration",
+      "label_origin": "ai_proposed",
+      "label_type": "criterion_guidance",
+      "value": {"A2":"around_level_4","A5":"so_what_around_level_3","B7":"around_level_3"},
+      "active_ground_truth": false,
+      "semantic_mapping_status": {"A2":"compatible_by_name","A5":"unresolved_semantic_conflict","B7":"genre_conditioned_pending_approval"}
+    }
+  ],
+  "adjudicated_entries_observed": 0,
+  "coverage_gaps": [
+    "No independent adjudicated labels are present in the reviewed notes.",
+    "The thestandard URL is not explicitly linked to any allowed calibration-case filename by the reviewed source package, so immutable case identity remains unresolved.",
+    "No explicit owner approval is recorded for assistant first scores, calibrated ranges, or synthesized criterion-level guidance.",
+    "The A5 So What guidance cannot become active until semantic reconciliation is owner-approved."
+  ],
+  "eligibility_rule": "ai_proposed entries are development proposals only and must not be used as hidden ground truth or authority."
+}

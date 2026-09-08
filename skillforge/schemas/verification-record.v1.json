@@ -1,0 +1,139 @@
+{
+  "schema_name": "verification-record.v1",
+  "contract_version": 1,
+  "required_fields": [
+    "schema_version",
+    "created_at",
+    "source_id",
+    "source_version",
+    "source_sha256",
+    "status",
+    "verification_id",
+    "label_id",
+    "label_version",
+    "artifact_sha256",
+    "criterion_scope",
+    "synthetic",
+    "verification_method",
+    "verification_status",
+    "outcome_code",
+    "content_defect",
+    "verifier_id",
+    "verifier_version",
+    "verifier_sha256",
+    "evidence_refs",
+    "dependency_hashes",
+    "model_provenance",
+    "independence_class"
+  ],
+  "identity_fields": [
+    "verification_id",
+    "label_id"
+  ],
+  "fields": {
+    "created_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
+    },
+    "dependency_hashes": {
+      "type": "array"
+    },
+    "evidence_refs": {
+      "type": "array"
+    },
+    "independence_class": {
+      "type": "string",
+      "enum": [
+        "deterministic",
+        "human_adjudicated",
+        "external_system",
+        "model_assisted",
+        "unknown"
+      ]
+    },
+    "label_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "label_version": {
+      "type": "integer"
+    },
+    "artifact_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "criterion_scope": {
+      "type": "array"
+    },
+    "synthetic": {
+      "type": "boolean"
+    },
+    "limitations": {
+      "type": "array",
+      "items": "string"
+    },
+    "model_provenance": {
+      "type": "array"
+    },
+    "outcome_code": {
+      "type": "string"
+    },
+    "content_defect": {
+      "type": "boolean"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "verification-record.v1"
+    },
+    "source_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^(unknown|[0-9a-f]{64})$"
+    },
+    "source_version": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "verification_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "verification_method": {
+      "type": "string"
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": [
+        "proposed",
+        "verified",
+        "failed",
+        "rejected",
+        "undetermined"
+      ]
+    },
+    "verifier_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "verifier_sha256": {
+      "type": "string",
+      "pattern": "^(unknown|[0-9a-f]{64})$"
+    },
+    "verifier_version": {
+      "type": "string"
+    },
+    "warnings": {
+      "type": "array",
+      "items": "string"
+    }
+  },
+  "allow_extra_fields": false,
+  "rules": [
+    "SF-JUDGE-025"
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "schema_name": "control-action.v1",
+  "contract_version": 1,
+  "required_fields": [
+    "schema_version",
+    "created_at",
+    "source_id",
+    "source_version",
+    "source_sha256",
+    "status",
+    "control_action_id",
+    "action",
+    "actor",
+    "authority",
+    "expected_version",
+    "request_sha256",
+    "result_status",
+    "audit_event_id",
+    "dry_run",
+    "confirmed",
+    "auto_promote"
+  ],
+  "identity_fields": [
+    "control_action_id"
+  ],
+  "fields": {
+    "action": {
+      "type": "string"
+    },
+    "actor": {
+      "type": "string"
+    },
+    "audit_event_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "authority": {
+      "type": "string"
+    },
+    "auto_promote": {
+      "type": "boolean",
+      "const": false
+    },
+    "confirmed": {
+      "type": "boolean"
+    },
+    "control_action_id": {
+      "type": "string",
+      "pattern": "^control_action_id__[0-9a-f]{64}$"
+    },
+    "created_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
+    },
+    "dry_run": {
+      "type": "boolean"
+    },
+    "expected_version": {
+      "type": "string"
+    },
+    "limitations": {
+      "type": "array",
+      "items": "string"
+    },
+    "request_sha256": {
+      "type": "string",
+      "pattern": "^(unknown|[0-9a-f]{64})$"
+    },
+    "result_status": {
+      "type": "string",
+      "enum": [
+        "REQUESTED",
+        "VALIDATED",
+        "COMMITTED",
+        "REJECTED",
+        "ROLLED_BACK"
+      ]
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "control-action.v1"
+    },
+    "source_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^(unknown|[0-9a-f]{64})$"
+    },
+    "source_version": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "warnings": {
+      "type": "array",
+      "items": "string"
+    }
+  },
+  "allow_extra_fields": false,
+  "rules": [
+    "SF-CTRL-005",
+    "SF-CTRL-008"
+  ]
+}

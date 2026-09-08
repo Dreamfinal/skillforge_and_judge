@@ -1,0 +1,589 @@
+{
+  "schema_version": "skillforge-document-registry.v1",
+  "updated": "2026-09-08",
+  "documents": [
+    {
+      "document_id": "SF-DESIGN",
+      "path": "skillforge/design_spec.md",
+      "version": "0.5.0",
+      "type": "canonical",
+      "owns": [
+        "skillforge.architecture",
+        "skillforge.invariants",
+        "skillforge.production_boundary"
+      ],
+      "depends_on": [
+        "TM-SF-EXPORT-CONTRACT@0.1.0"
+      ],
+      "reviewed_at": "2026-09-07"
+    },
+    {
+      "document_id": "SF-JUDGE-DESIGN",
+      "path": "skillforge/judges/design_spec.md",
+      "version": "0.4.0",
+      "type": "canonical",
+      "owns": [
+        "judge.architecture",
+        "judge.authority",
+        "judge.attribution",
+        "judge.calibration"
+      ],
+      "depends_on": [
+        "SF-DESIGN@0.5.0"
+      ],
+      "reviewed_at": "2026-09-07"
+    },
+    {
+      "document_id": "SF-CONTROL-CENTER-DESIGN",
+      "path": "skillforge/control_center/design_spec.md",
+      "version": "0.2.1",
+      "type": "canonical",
+      "owns": [
+        "control_center.architecture",
+        "control_center.actions",
+        "control_center.user_roles"
+      ],
+      "depends_on": [
+        "SF-DESIGN@0.5.0",
+        "SF-JUDGE-DESIGN@0.4.0"
+      ],
+      "reviewed_at": "2026-09-07"
+    },
+    {
+      "document_id": "SF-DOC-CONTRACT",
+      "path": "skillforge/docs/document_contract.md",
+      "version": "0.1.4",
+      "type": "canonical",
+      "owns": [
+        "documentation.ownership",
+        "documentation.versioning",
+        "documentation.stale_detection"
+      ],
+      "depends_on": [
+        "SF-DESIGN@0.5.0"
+      ],
+      "reviewed_at": "2026-09-07"
+    },
+    {
+      "document_id": "SF-INVARIANTS",
+      "path": "skillforge/docs/invariants.md",
+      "version": "0.4.0",
+      "type": "canonical",
+      "owns": [
+        "implementation.invariants",
+        "test_obligations"
+      ],
+      "depends_on": [
+        "SF-DESIGN@0.5.0",
+        "SF-JUDGE-DESIGN@0.4.0",
+        "SF-CONTROL-CENTER-DESIGN@0.2.1",
+        "SF-DOC-CONTRACT@0.1.4"
+      ],
+      "reviewed_at": "2026-09-07"
+    },
+    {
+      "document_id": "SF-PLAN",
+      "path": "skillforge/plan.md",
+      "version": "0.5.2",
+      "type": "canonical",
+      "owns": [
+        "implementation.plan.routing",
+        "implementation.plan.execution_order"
+      ],
+      "depends_on": [
+        "SF-DESIGN@0.5.0",
+        "SF-JUDGE-DESIGN@0.4.0",
+        "SF-CONTROL-CENTER-DESIGN@0.2.1",
+        "SF-DOC-CONTRACT@0.1.4",
+        "TM-SF-EXPORT-CONTRACT@0.1.0"
+      ],
+      "reviewed_at": "2026-09-08"
+    },
+    {
+      "document_id": "SF-CURRENT-STATE",
+      "path": "skillforge/current_state.md",
+      "version": "0.5.7",
+      "type": "canonical",
+      "owns": [
+        "implementation.current_snapshot",
+        "implementation.resume_pointer"
+      ],
+      "depends_on": [
+        "SF-PLAN@0.5.2"
+      ],
+      "reviewed_at": "2026-09-08"
+    },
+    {
+      "document_id": "SF-HUMAN-GUIDE",
+      "path": "skillforge/README.md",
+      "version": "0.3.4",
+      "type": "entry_point",
+      "owns": [
+        "human.quickstart"
+      ],
+      "depends_on": [
+        "SF-DESIGN@0.5.0",
+        "SF-JUDGE-DESIGN@0.4.0",
+        "SF-CONTROL-CENTER-DESIGN@0.2.1",
+        "SF-PLAN@0.5.2",
+        "SF-CURRENT-STATE@0.5.7"
+      ],
+      "reviewed_at": "2026-09-08"
+    },
+    {
+      "document_id": "SF-JUDGE-HUMAN-GUIDE",
+      "path": "skillforge/judges/README.md",
+      "version": "0.3.4",
+      "type": "entry_point",
+      "owns": [
+        "judge.human_quickstart"
+      ],
+      "depends_on": [
+        "SF-JUDGE-DESIGN@0.4.0",
+        "SF-CURRENT-STATE@0.5.7"
+      ],
+      "reviewed_at": "2026-09-08"
+    },
+    {
+      "document_id": "TM-SF-EXPORT-CONTRACT",
+      "path": "teremetry/docs/skillforge-export-contract.md",
+      "version": "0.1.0",
+      "type": "canonical",
+      "owns": [
+        "exchange.wire_contract",
+        "exchange.identity_authority"
+      ],
+      "depends_on": [],
+      "reviewed_at": "2026-09-07"
+    },
+    {
+      "document_id": "SF-PLAN-PHASE-00",
+      "path": "skillforge/plan/phase-00.md",
+      "version": "0.3.4",
+      "type": "canonical",
+      "owns": [
+        "implementation.plan.phase-00.tasks_and_gates"
+      ],
+      "depends_on": [
+        "SF-PLAN@0.5.2"
+      ],
+      "reviewed_at": "2026-09-08"
+    },
+    {
+      "document_id": "SF-PLAN-PHASE-01",
+      "path": "skillforge/plan/phase-01.md",
+      "version": "0.4.2",
+      "type": "canonical",
+      "owns": [
+        "implementation.plan.phase-01.tasks_and_gates"
+      ],
+      "depends_on": [
+        "SF-PLAN@0.5.2"
+      ],
+      "reviewed_at": "2026-09-08"
+    },
+    {
+      "document_id": "SF-PLAN-PHASE-02",
+      "path": "skillforge/plan/phase-02.md",
+      "version": "0.6.0",
+      "type": "canonical",
+      "owns": [
+        "implementation.plan.phase-02.tasks_and_gates"
+      ],
+      "depends_on": [
+        "SF-PLAN@0.5.2"
+      ],
+      "reviewed_at": "2026-09-08"
+    },
+    {
+      "document_id": "SF-PLAN-PHASE-03",
+      "path": "skillforge/plan/phase-03.md",
+      "version": "0.4.0",
+      "type": "canonical",
+      "owns": [
+        "implementation.plan.phase-03.tasks_and_gates"
+      ],
+      "depends_on": [
+        "SF-PLAN@0.5.2"
+      ],
+      "reviewed_at": "2026-09-08"
+    },
+    {
+      "document_id": "SF-PLAN-PHASE-04",
+      "path": "skillforge/plan/phase-04.md",
+      "version": "0.5.0",
+      "type": "canonical",
+      "owns": [
+        "implementation.plan.phase-04.tasks_and_gates"
+      ],
+      "depends_on": [
+        "SF-PLAN@0.5.2"
+      ],
+      "reviewed_at": "2026-09-08"
+    },
+    {
+      "document_id": "SF-PLAN-PHASE-05",
+      "path": "skillforge/plan/phase-05.md",
+      "version": "0.4.0",
+      "type": "canonical",
+      "owns": [
+        "implementation.plan.phase-05.tasks_and_gates"
+      ],
+      "depends_on": [
+        "SF-PLAN@0.5.2"
+      ],
+      "reviewed_at": "2026-09-08"
+    },
+    {
+      "document_id": "SF-PLAN-PHASE-06",
+      "path": "skillforge/plan/phase-06.md",
+      "version": "0.3.4",
+      "type": "canonical",
+      "owns": [
+        "implementation.plan.phase-06.tasks_and_gates"
+      ],
+      "depends_on": [
+        "SF-PLAN@0.5.2"
+      ],
+      "reviewed_at": "2026-09-08"
+    },
+    {
+      "document_id": "SF-PLAN-PHASE-07",
+      "path": "skillforge/plan/phase-07.md",
+      "version": "0.3.4",
+      "type": "canonical",
+      "owns": [
+        "implementation.plan.phase-07.tasks_and_gates"
+      ],
+      "depends_on": [
+        "SF-PLAN@0.5.2"
+      ],
+      "reviewed_at": "2026-09-08"
+    },
+    {
+      "document_id": "SF-PLAN-PHASE-08",
+      "path": "skillforge/plan/phase-08.md",
+      "version": "0.3.4",
+      "type": "canonical",
+      "owns": [
+        "implementation.plan.phase-08.tasks_and_gates"
+      ],
+      "depends_on": [
+        "SF-PLAN@0.5.2"
+      ],
+      "reviewed_at": "2026-09-08"
+    },
+    {
+      "document_id": "SF-PLAN-PHASE-09",
+      "path": "skillforge/plan/phase-09.md",
+      "version": "0.3.4",
+      "type": "canonical",
+      "owns": [
+        "implementation.plan.phase-09.tasks_and_gates"
+      ],
+      "depends_on": [
+        "SF-PLAN@0.5.2"
+      ],
+      "reviewed_at": "2026-09-08"
+    },
+    {
+      "document_id": "SF-PLAN-PHASE-10",
+      "path": "skillforge/plan/phase-10.md",
+      "version": "0.3.4",
+      "type": "canonical",
+      "owns": [
+        "implementation.plan.phase-10.tasks_and_gates"
+      ],
+      "depends_on": [
+        "SF-PLAN@0.5.2"
+      ],
+      "reviewed_at": "2026-09-08"
+    },
+    {
+      "document_id": "SF-PLAN-PHASE-11",
+      "path": "skillforge/plan/phase-11.md",
+      "version": "0.3.4",
+      "type": "canonical",
+      "owns": [
+        "implementation.plan.phase-11.tasks_and_gates"
+      ],
+      "depends_on": [
+        "SF-PLAN@0.5.2"
+      ],
+      "reviewed_at": "2026-09-08"
+    },
+    {
+      "document_id": "SF-PLAN-PHASE-12",
+      "path": "skillforge/plan/phase-12.md",
+      "version": "0.4.1",
+      "type": "canonical",
+      "owns": [
+        "implementation.plan.phase-12.tasks_and_gates"
+      ],
+      "depends_on": [
+        "SF-PLAN@0.5.2"
+      ],
+      "reviewed_at": "2026-09-08"
+    },
+    {
+      "document_id": "SF-PLAN-PHASE-13",
+      "path": "skillforge/plan/phase-13.md",
+      "version": "0.3.4",
+      "type": "canonical",
+      "owns": [
+        "implementation.plan.phase-13.tasks_and_gates"
+      ],
+      "depends_on": [
+        "SF-PLAN@0.5.2"
+      ],
+      "reviewed_at": "2026-09-08"
+    },
+    {
+      "document_id": "SF-PLAN-PHASE-14",
+      "path": "skillforge/plan/phase-14.md",
+      "version": "0.3.4",
+      "type": "canonical",
+      "owns": [
+        "implementation.plan.phase-14.tasks_and_gates"
+      ],
+      "depends_on": [
+        "SF-PLAN@0.5.2"
+      ],
+      "reviewed_at": "2026-09-08"
+    },
+    {
+      "document_id": "SF-PLAN-JUDGE-00",
+      "path": "skillforge/plan/judge-00.md",
+      "version": "0.3.4",
+      "type": "canonical",
+      "owns": [
+        "implementation.plan.judge-00.tasks_and_gates"
+      ],
+      "depends_on": [
+        "SF-PLAN@0.5.2"
+      ],
+      "reviewed_at": "2026-09-08"
+    },
+    {
+      "document_id": "SF-PLAN-JUDGE-01",
+      "path": "skillforge/plan/judge-01.md",
+      "version": "0.4.1",
+      "type": "canonical",
+      "owns": [
+        "implementation.plan.judge-01.tasks_and_gates"
+      ],
+      "depends_on": [
+        "SF-PLAN@0.5.2"
+      ],
+      "reviewed_at": "2026-09-08"
+    },
+    {
+      "document_id": "SF-PLAN-JUDGE-02",
+      "path": "skillforge/plan/judge-02.md",
+      "version": "0.3.4",
+      "type": "canonical",
+      "owns": [
+        "implementation.plan.judge-02.tasks_and_gates"
+      ],
+      "depends_on": [
+        "SF-PLAN@0.5.2"
+      ],
+      "reviewed_at": "2026-09-08"
+    },
+    {
+      "document_id": "SF-PLAN-JUDGE-03",
+      "path": "skillforge/plan/judge-03.md",
+      "version": "0.4.0",
+      "type": "canonical",
+      "owns": [
+        "implementation.plan.judge-03.tasks_and_gates"
+      ],
+      "depends_on": [
+        "SF-PLAN@0.5.2"
+      ],
+      "reviewed_at": "2026-09-08"
+    },
+    {
+      "document_id": "SF-PLAN-JUDGE-04",
+      "path": "skillforge/plan/judge-04.md",
+      "version": "0.3.4",
+      "type": "canonical",
+      "owns": [
+        "implementation.plan.judge-04.tasks_and_gates"
+      ],
+      "depends_on": [
+        "SF-PLAN@0.5.2"
+      ],
+      "reviewed_at": "2026-09-08"
+    },
+    {
+      "document_id": "SF-PLAN-JUDGE-05",
+      "path": "skillforge/plan/judge-05.md",
+      "version": "0.7.0",
+      "type": "canonical",
+      "owns": [
+        "implementation.plan.judge-05.tasks_and_gates"
+      ],
+      "depends_on": [
+        "SF-PLAN@0.5.2"
+      ],
+      "reviewed_at": "2026-09-08"
+    },
+    {
+      "document_id": "SF-PLAN-JUDGE-06",
+      "path": "skillforge/plan/judge-06.md",
+      "version": "0.5.0",
+      "type": "canonical",
+      "owns": [
+        "implementation.plan.judge-06.tasks_and_gates"
+      ],
+      "depends_on": [
+        "SF-PLAN@0.5.2"
+      ],
+      "reviewed_at": "2026-09-08"
+    },
+    {
+      "document_id": "SF-PLAN-JUDGE-07",
+      "path": "skillforge/plan/judge-07.md",
+      "version": "0.4.1",
+      "type": "canonical",
+      "owns": [
+        "implementation.plan.judge-07.tasks_and_gates"
+      ],
+      "depends_on": [
+        "SF-PLAN@0.5.2"
+      ],
+      "reviewed_at": "2026-09-08"
+    },
+    {
+      "document_id": "SF-PLAN-CONTROL-00",
+      "path": "skillforge/plan/control-00.md",
+      "version": "0.3.4",
+      "type": "canonical",
+      "owns": [
+        "implementation.plan.control-00.tasks_and_gates"
+      ],
+      "depends_on": [
+        "SF-PLAN@0.5.2"
+      ],
+      "reviewed_at": "2026-09-08"
+    },
+    {
+      "document_id": "SF-PLAN-CONTROL-01",
+      "path": "skillforge/plan/control-01.md",
+      "version": "0.4.1",
+      "type": "canonical",
+      "owns": [
+        "implementation.plan.control-01.tasks_and_gates"
+      ],
+      "depends_on": [
+        "SF-PLAN@0.5.2"
+      ],
+      "reviewed_at": "2026-09-08"
+    },
+    {
+      "document_id": "SF-PLAN-CONTROL-02",
+      "path": "skillforge/plan/control-02.md",
+      "version": "0.4.1",
+      "type": "canonical",
+      "owns": [
+        "implementation.plan.control-02.tasks_and_gates"
+      ],
+      "depends_on": [
+        "SF-PLAN@0.5.2"
+      ],
+      "reviewed_at": "2026-09-08"
+    },
+    {
+      "document_id": "SF-PLAN-CONTROL-03",
+      "path": "skillforge/plan/control-03.md",
+      "version": "0.4.1",
+      "type": "canonical",
+      "owns": [
+        "implementation.plan.control-03.tasks_and_gates"
+      ],
+      "depends_on": [
+        "SF-PLAN@0.5.2"
+      ],
+      "reviewed_at": "2026-09-08"
+    },
+    {
+      "document_id": "SF-PLAN-CONTROL-04",
+      "path": "skillforge/plan/control-04.md",
+      "version": "0.3.4",
+      "type": "canonical",
+      "owns": [
+        "implementation.plan.control-04.tasks_and_gates"
+      ],
+      "depends_on": [
+        "SF-PLAN@0.5.2"
+      ],
+      "reviewed_at": "2026-09-08"
+    },
+    {
+      "document_id": "SF-PLAN-CONTROL-05",
+      "path": "skillforge/plan/control-05.md",
+      "version": "0.3.4",
+      "type": "canonical",
+      "owns": [
+        "implementation.plan.control-05.tasks_and_gates"
+      ],
+      "depends_on": [
+        "SF-PLAN@0.5.2"
+      ],
+      "reviewed_at": "2026-09-08"
+    },
+    {
+      "document_id": "SF-PLAN-DOCS-00",
+      "path": "skillforge/plan/docs-00.md",
+      "version": "0.3.4",
+      "type": "canonical",
+      "owns": [
+        "implementation.plan.docs-00.tasks_and_gates"
+      ],
+      "depends_on": [
+        "SF-PLAN@0.5.2"
+      ],
+      "reviewed_at": "2026-09-08"
+    },
+    {
+      "document_id": "SF-PLAN-DOCS-01",
+      "path": "skillforge/plan/docs-01.md",
+      "version": "0.3.4",
+      "type": "canonical",
+      "owns": [
+        "implementation.plan.docs-01.tasks_and_gates"
+      ],
+      "depends_on": [
+        "SF-PLAN@0.5.2"
+      ],
+      "reviewed_at": "2026-09-08"
+    },
+    {
+      "document_id": "SF-PLAN-DOCS-02",
+      "path": "skillforge/plan/docs-02.md",
+      "version": "0.3.4",
+      "type": "canonical",
+      "owns": [
+        "implementation.plan.docs-02.tasks_and_gates"
+      ],
+      "depends_on": [
+        "SF-PLAN@0.5.2"
+      ],
+      "reviewed_at": "2026-09-08"
+    },
+    {
+      "document_id": "SF-PLAN-REFERENCE",
+      "path": "skillforge/plan/reference.md",
+      "version": "0.5.1",
+      "type": "canonical",
+      "owns": [
+        "implementation.plan.shared_reference"
+      ],
+      "depends_on": [
+        "SF-PLAN@0.5.2"
+      ],
+      "reviewed_at": "2026-09-08"
+    }
+  ]
+}

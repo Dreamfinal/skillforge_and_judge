@@ -1,0 +1,68 @@
+{
+  "schema_version": "skillforge-judge-source-manifest.v1",
+  "judge_family": "company-news",
+  "status": "imported_source_not_active_judge",
+  "imported_at": "2026-09-05",
+  "source_archive": {
+    "original_name": "กรรมการ ข่าว.zip",
+    "size_bytes": 1657877,
+    "sha256": "da6471243715b071b215ec0d3c83cabb1e2bdbd504c515f6dd8f729dad877e29"
+  },
+  "files": [
+    {
+      "path": "calibration_cases/wcb_20260805_news6_TH.md",
+      "size_bytes": 14457,
+      "sha256": "34feb488578d6aa81d74b21f5c5ded0fc277c97447af2f9a0dbede918d7e8639"
+    },
+    {
+      "path": "calibration_cases/wcb_20260814_news4_TH.md",
+      "size_bytes": 10484,
+      "sha256": "abc2d51a29affedb15a488c39b9cf0f26aaf36c78714d2e949652d96a552164f"
+    },
+    {
+      "path": "calibration_cases/wcb_20260821_news1_AE.md",
+      "size_bytes": 14668,
+      "sha256": "e9cd0a80ec07d27026db7a98fb78b2d1b2392a0ecff48361728f8a5a5938f042"
+    },
+    {
+      "path": "calibration_notes.md",
+      "size_bytes": 3910,
+      "sha256": "d510ec5a058e178b67f875be080fce2d4fbd61e1bf10b0afac24feb96ff06af0"
+    },
+    {
+      "path": "original/baseline_article_01.docx",
+      "size_bytes": 19914,
+      "sha256": "e2e31b748430dea75a779aa15760188c35036ffad0c4779c411a43abaa51d3ec"
+    },
+    {
+      "path": "original/codex_persona_notes.md",
+      "size_bytes": 1171,
+      "sha256": "b9ef0a1f60c7f94670e3027102f2720c95632c6ce4af82f9832ff3c7e0b2e283"
+    },
+    {
+      "path": "original/News_Writing_Scorecard_AI_Ready_v3.xlsx",
+      "size_bytes": 19345,
+      "sha256": "6494aceff31bad51139eb6cb724980fa7e03bc27167ad190e97feb2325c8d005"
+    },
+    {
+      "path": "original/source_AGENTS.md",
+      "size_bytes": 1019,
+      "sha256": "2500d8871694751fbed31d7bb1b427aba9d9024132fdc5c4a2fd5919f424e69c"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 2566,
+      "sha256": "90ea9e95b8a3061a7dcefbeacb97b1db5040a69d065965d33f752ace7c1a4cb5"
+    },
+    {
+      "path": "scoring_workflow.md",
+      "size_bytes": 2385,
+      "sha256": "bf606f1accb426faca98062e09e86cdb25e1bea806ace9e0b19f4b2170958250"
+    },
+    {
+      "path": "source_bundle.zip",
+      "size_bytes": 50910,
+      "sha256": "38a18ffcff04f56a5af5fd4835560d7cef57022df4be169b4c5c59349376aafc"
+    }
+  ]
+}

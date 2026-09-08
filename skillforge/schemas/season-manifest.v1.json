@@ -1,0 +1,114 @@
+{
+  "schema_name": "season-manifest.v1",
+  "contract_version": 1,
+  "required_fields": [
+    "schema_version",
+    "created_at",
+    "source_id",
+    "source_version",
+    "source_sha256",
+    "status",
+    "season_id",
+    "station_id",
+    "role",
+    "incumbent_champion_id",
+    "candidate_ids",
+    "arena_pack_ids",
+    "judge_release_ids",
+    "runtime_profile_sha256",
+    "dataset_sha256",
+    "random_seed",
+    "incumbent_in_title_match",
+    "producer_and_judge_coevolve",
+    "hidden_labels_exposed"
+  ],
+  "identity_fields": [
+    "season_id",
+    "station_id"
+  ],
+  "fields": {
+    "arena_pack_ids": {
+      "type": "array"
+    },
+    "candidate_ids": {
+      "type": "array"
+    },
+    "created_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
+    },
+    "dataset_sha256": {
+      "type": "string",
+      "pattern": "^(unknown|[0-9a-f]{64})$"
+    },
+    "hidden_labels_exposed": {
+      "type": "boolean",
+      "const": false
+    },
+    "incumbent_champion_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "incumbent_in_title_match": {
+      "type": "boolean",
+      "const": true
+    },
+    "judge_release_ids": {
+      "type": "array"
+    },
+    "limitations": {
+      "type": "array",
+      "items": "string"
+    },
+    "producer_and_judge_coevolve": {
+      "type": "boolean",
+      "const": false
+    },
+    "random_seed": {
+      "type": "integer"
+    },
+    "role": {
+      "type": "string"
+    },
+    "runtime_profile_sha256": {
+      "type": "string",
+      "pattern": "^(unknown|[0-9a-f]{64})$"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "season-manifest.v1"
+    },
+    "season_id": {
+      "type": "string",
+      "pattern": "^season_id__[0-9a-f]{64}$"
+    },
+    "source_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^(unknown|[0-9a-f]{64})$"
+    },
+    "source_version": {
+      "type": "string"
+    },
+    "station_id": {
+      "type": "string",
+      "pattern": "^(0[1-9]|high_council|system|undetermined)$"
+    },
+    "status": {
+      "type": "string"
+    },
+    "warnings": {
+      "type": "array",
+      "items": "string"
+    }
+  },
+  "allow_extra_fields": false,
+  "rules": [
+    "SF-DESIGN-P6",
+    "SF-DESIGN-P9",
+    "SF-DESIGN-P13"
+  ]
+}

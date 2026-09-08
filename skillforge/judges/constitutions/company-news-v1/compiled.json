@@ -1,0 +1,1053 @@
+{
+  "active": false,
+  "calibration_boundary": {
+    "active": false,
+    "advisory_example_authority": "non_authoritative_pending_owner_approval",
+    "advisory_example_sources": [
+      "Baseline case: wcb_20260805_news6_TH.md / Specific Calibration",
+      "Baseline case: thestandard.co/global-youth-unemployment-ai-jobs/ / Specific Calibration"
+    ],
+    "ai_proposed_ground_truth_allowed": false,
+    "genre_override_active": false,
+    "genre_review_status": "pending_owner_approval_for_calibration_use",
+    "label_provenance_sha256": "5325439bad9ab818eaf63d1ae30f85752af98056897f74f846bb51d97c1555bb",
+    "semantic_conflicts": [
+      {
+        "calibration_claim": {
+          "criterion_id": "A5",
+          "section": "Baseline case: thestandard.co/global-youth-unemployment-ai-jobs/ / Specific Calibration",
+          "semantic_name": "So What",
+          "source": "calibration_notes"
+        },
+        "conflict_id": "company-news-v1-a5-so-what",
+        "excluded_from_active_calibration": true,
+        "proposed_semantic_target": "A6",
+        "reason": "ID-only mapping would bind an older/ambiguous A5 label to the wrong v3 semantic criterion.",
+        "resolution_status": "unresolved_pending_owner_approval",
+        "scorecard_current_a5": {
+          "criterion_id": "A5",
+          "semantic_name": "Why / How / Mechanism",
+          "source": "scorecard_v3",
+          "source_cells": "Scoring Spec!B6:E6"
+        },
+        "scorecard_current_a6": {
+          "criterion_id": "A6",
+          "semantic_anchor": "So What",
+          "semantic_name": "Significance & Public Value",
+          "source": "scorecard_v3",
+          "source_cells": "Scoring Spec!B7:E7"
+        }
+      }
+    ],
+    "standing_guidance_status": "proposal_only_pending_approval"
+  },
+  "compiler_version": "sf-j1-t02.v1",
+  "constitution_version": "company-news-v1-scorecard-v3",
+  "criteria_order": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "B8",
+    "B9"
+  ],
+  "family": "high-council/company-news",
+  "fitness_scope": "publication",
+  "genre_applicability": {
+    "fields": [
+      {
+        "description": "Straight News / Analysis / Investigative / Fact-check / Opinion / Market-Service / Feature",
+        "name": "Story Type",
+        "source_cell": "Story Profile!A2:B2"
+      },
+      {
+        "description": "บทความกำลังพิสูจน์ ตอบ หรือโต้แย้งอะไรเป็นหลัก",
+        "name": "Core Claim / Question",
+        "source_cell": "Story Profile!A3:B3"
+      },
+      {
+        "description": "Routine / High / Very High — ยิ่งกล่าวหาร้ายแรง ตัวเลขใหญ่ หรือมีคำแนะนำเสี่ยงสูง ยิ่งต้องใช้หลักฐานหนัก",
+        "name": "Evidence Burden",
+        "source_cell": "Story Profile!A4:B4"
+      },
+      {
+        "description": "ระบุ Primary / Independent / Interested / Affected / Criticized party",
+        "name": "Source Map",
+        "source_cell": "Story Profile!A5:B5"
+      },
+      {
+        "description": "ฝ่ายที่ถูกวิจารณ์ตอบแล้ว / ติดต่อแล้วไม่ตอบ / ไม่มีและมีเหตุผล / ไม่มีโดยไม่อธิบาย",
+        "name": "Right of Reply",
+        "source_cell": "Story Profile!A6:B6"
+      },
+      {
+        "description": "None / Moderate / High — มีฐานเปรียบเทียบ ตัวหาร มูลค่าปัจจุบัน เหตุสัมพันธ์ หรือการคาดการณ์หรือไม่",
+        "name": "Quantitative Risk",
+        "source_cell": "Story Profile!A7:B7"
+      },
+      {
+        "description": "Static fact / Time-sensitive / Forecast / Scenario",
+        "name": "Time / Forecast Status",
+        "source_cell": "Story Profile!A8:B8"
+      },
+      {
+        "description": "ข้อจำกัดของข้อมูลที่ได้รับ หรือสิ่งที่ตรวจสอบจากบทความไม่ได้",
+        "name": "Evaluator Note",
+        "source_cell": "Story Profile!A9:B9"
+      }
+    ],
+    "source_provenance": {
+      "source_cells": "Story Profile!A2:B9",
+      "source_id": "scorecard_v3",
+      "source_section": "Story Profile",
+      "source_sha256": "6494aceff31bad51139eb6cb724980fa7e03bc27167ad190e97feb2325c8d005",
+      "source_version": "v3"
+    },
+    "story_profile_required": true
+  },
+  "limitations": [
+    "A5 So What calibration mapping remains unresolved_pending_owner_approval and excluded.",
+    "B7 calibration prose is not a universal override.",
+    "Standing low-to-mid-60s guidance remains proposal-only pending approval.",
+    "Company News cannot override native Station 06 Fitness-for-Handoff hard gates.",
+    "No Judge activation or accuracy certification is implied by compilation."
+  ],
+  "native_s06_boundary": {
+    "authority": "local/station-06_fitness_for_handoff",
+    "company_news_authority": "high-council/company-news_fitness_for_publication",
+    "note": "Company-news mappings do not replace Station 06 native QC rules, score threshold, or critical-fail semantics.",
+    "override_allowed": false,
+    "sections": [
+      "1. การตรวจ 3 รอบ",
+      "3. ระบบให้คะแนน",
+      "4. Critical fail"
+    ],
+    "source": "native_s06",
+    "source_path": "06-translator/docs/agent-tool/03 Editor QC/มาตราฐานการตรวจงานแปล.md",
+    "source_sha256": "b1156af8e406064fb08f60e11c6a2bff690159185900f73515b8a9e3f691eae3"
+  },
+  "provenance": {
+    "calibration_notes_sha256": "d510ec5a058e178b67f875be080fce2d4fbd61e1bf10b0afac24feb96ff06af0",
+    "native_s06_sha256": "b1156af8e406064fb08f60e11c6a2bff690159185900f73515b8a9e3f691eae3",
+    "scorecard_sha256": "6494aceff31bad51139eb6cb724980fa7e03bc27167ad190e97feb2325c8d005",
+    "scorecard_version": "v3",
+    "scoring_workflow_sha256": "bf606f1accb426faca98062e09e86cdb25e1bea806ace9e0b19f4b2170958250",
+    "source_manifest_sha256": "f512597e5d0ff0c9682d37cf12472fef7c8a2d163d1e0d50e6e83db23ac3d412",
+    "source_manifest_verified_files": 11,
+    "source_map_sha256": "0bef887791d8086b95ca2f18dee49ab5a15bc606c34105746fe291ea87f9db75"
+  },
+  "schema_version": "skillforge.judge-constitution.compiled.v1",
+  "scoring": {
+    "gate_application": "strictest_source_cap_after_raw_total_no_double_punish",
+    "grade_scale": [
+      {
+        "grade": "Exceptional",
+        "meaning": "ข่าวคุณภาพสูงมาก วิธีทำข่าวแข็ง หลักฐานตรวจสอบได้ และงานเขียนทำหน้าที่ของ Genre เต็มที่",
+        "score": "90–100",
+        "source_cells": "Gatekeepers & Scale!A11:C11"
+      },
+      {
+        "grade": "Strong",
+        "meaning": "พร้อมเผยแพร่ แก้เพียงรายละเอียดเล็กน้อย",
+        "score": "80–89",
+        "source_cells": "Gatekeepers & Scale!A12:C12"
+      },
+      {
+        "grade": "Publishable",
+        "meaning": "เนื้อหาใช้ได้ แต่ยังมีจุดที่ควรแก้ก่อนเผยแพร่",
+        "score": "70–79",
+        "source_cells": "Gatekeepers & Scale!A13:C13"
+      },
+      {
+        "grade": "Weak",
+        "meaning": "มีแกนเรื่อง แต่ Reporting วิธีพิสูจน์ หรือการเล่ายังไม่แข็งแรง",
+        "score": "60–69",
+        "source_cells": "Gatekeepers & Scale!A14:C14"
+      },
+      {
+        "grade": "Poor",
+        "meaning": "ต้องแก้โครงสร้างหรือ Reporting อย่างมีนัยสำคัญ",
+        "score": "50–59",
+        "source_cells": "Gatekeepers & Scale!A15:C15"
+      },
+      {
+        "grade": "Rewrite",
+        "meaning": "ปัญหาอยู่ระดับพื้นฐาน ควรกลับไปตั้ง Story และวิธีพิสูจน์ใหม่",
+        "score": "<50",
+        "source_cells": "Gatekeepers & Scale!A16:C16"
+      }
+    ],
+    "order": [
+      "Story Profile",
+      "A1-A6",
+      "B1-B9",
+      "G1-G7",
+      "report"
+    ],
+    "raw_level_range": [
+      0,
+      5
+    ],
+    "raw_total_max": 100,
+    "rounding_rule": "ให้ Raw Level เป็น 0–5; Weighted Score = Raw Level / 5 × Max Score ปัดทศนิยม 2 ตำแหน่ง",
+    "source_provenance": {
+      "grade_cells": "Gatekeepers & Scale!A10:C16",
+      "source_id": "scorecard_v3",
+      "source_section": "Gatekeepers & Scale",
+      "source_sha256": "6494aceff31bad51139eb6cb724980fa7e03bc27167ad190e97feb2325c8d005",
+      "source_version": "v3",
+      "x_factor_cells": "Gatekeepers & Scale!A18:C21"
+    },
+    "x_factor": [
+      {
+        "id": "X0",
+        "meaning": "ไม่มี — ทำหน้าที่ได้ แต่เหมือนข่าวทั่วไป",
+        "rule": "ไม่รวมใน 100 คะแนน",
+        "source_cells": "Gatekeepers & Scale!A19:C19"
+      },
+      {
+        "id": "X1",
+        "meaning": "มีเล็กน้อย — มีมุม Quote รายละเอียด วิธีตรวจสอบ หรือ Insight ที่โดดเด่น",
+        "rule": "ไม่รวมใน 100 คะแนน",
+        "source_cells": "Gatekeepers & Scale!A20:C20"
+      },
+      {
+        "id": "X2",
+        "meaning": "Memorable — มี Thesis/Discovery/Verification/Scene/Quote/Insight ที่ทำให้เรื่องแตกต่าง",
+        "rule": "ห้ามใช้ชดเชย Evidence, Fairness หรือ Accuracy ที่อ่อน",
+        "source_cells": "Gatekeepers & Scale!A21:C21"
+      }
+    ]
+  },
+  "source_snapshot": "company-news-v1",
+  "standards_source_map": {
+    "criteria": [
+      {
+        "admission_status": "proposal_pending_owner_approval",
+        "applicability": {
+          "genre_conditioned_by_source_map": false,
+          "source_note": "ถ้า Weighted Score ต่ำกว่า 4/10 → G4: Final Score สูงสุด 79",
+          "story_profile_required": true
+        },
+        "authority_status": "source_consistent_compilation_proposal",
+        "behavioral_anchors": {
+          "0": "ไม่มีคุณค่าเพิ่ม คัดลอก หรือสรุปโดยไม่เกิดความเข้าใจใหม่",
+          "1": "เกือบทั้งหมดเป็นการเรียบเรียงข่าวเดิม",
+          "2": "ขยายความเล็กน้อย คุณค่าใหม่จำกัด",
+          "3": "มีการสังเคราะห์หรือบริบทที่มีประโยชน์ แต่แกนหลักยังพึ่งข้อมูลเดิม",
+          "4": "มีรายงานหรือการตรวจสอบใหม่แข็งแรง เพิ่มความเข้าใจเด่นชัด แม้ยังไม่ถึงขั้นข้อค้นพบใหญ่",
+          "5": "มีข้อค้นพบ/รายงานใหม่ หรือการตรวจสอบที่เปลี่ยนความเข้าใจอย่างชัดเจน และแสดงกระบวนการพิสูจน์ได้"
+        },
+        "conflict_exception_rule": "ถ้า Weighted Score ต่ำกว่า 4/10 → G4: Final Score สูงสุด 79",
+        "criterion_id": "A1",
+        "evidence_requirement": "ทุกคะแนนต้องยก Evidence เฉพาะจากบทความ พร้อมระบุบทบาทแหล่งข่าว: Primary / Independent / Interested / Affected / Criticized",
+        "examples": {
+          "borderline": [],
+          "fail": [],
+          "pass": [],
+          "source_status": "no_explicit_worked_pass_fail_borderline_examples_in_scorecard_row",
+          "worked": []
+        },
+        "max_score": 10,
+        "observable_checks": [
+          "สร้างคุณค่าใหม่ด้วยการรายงาน การตรวจสอบ การแก้ข้อกล่าวอ้าง หรือการเชื่อมบริบท มากกว่าการสรุปต้นทางหรือไม่"
+        ],
+        "scope": "high-council/company-news_fitness_for_publication",
+        "section": "A. Journalism Quality",
+        "semantic_name": "Added Value & Verification",
+        "source_provenance": {
+          "anchor_cells": "Scoring Spec!F2:K2",
+          "max_score_cell": "Scoring Spec!D2",
+          "observable_check_cell": "Scoring Spec!E2",
+          "semantic_cell": "Scoring Spec!C2",
+          "source_cells": "Scoring Spec!B2:P2",
+          "source_id": "scorecard_v3",
+          "source_section": "Scoring Spec",
+          "source_sha256": "6494aceff31bad51139eb6cb724980fa7e03bc27167ad190e97feb2325c8d005",
+          "source_version": "v3"
+        }
+      },
+      {
+        "admission_status": "proposal_pending_owner_approval",
+        "applicability": {
+          "genre_conditioned_by_source_map": false,
+          "source_note": "ถ้า Weighted Score ต่ำกว่า 6/12 → G1: Final Score สูงสุด 69",
+          "story_profile_required": true
+        },
+        "authority_status": "source_consistent_compilation_proposal",
+        "behavioral_anchors": {
+          "0": "ไม่มีหลักฐานรองรับ หลักฐานขัดข้อสรุป หรืออ้างแหล่งที่ตรวจสอบไม่ได้",
+          "1": "มีหลักฐานน้อย ส่วนใหญ่เป็นการกล่าวอ้าง",
+          "2": "หลักฐานกระจัดกระจาย หลาย Claim พึ่งแหล่งเดียวหรืออ้างต้นทางไม่ชัด",
+          "3": "Fact หลักมีที่มา แต่บางข้อสรุปยังพึ่ง secondary source หรือ inference ที่ตรวจย้อนยาก",
+          "4": "หลักฐานแข็งแรงเกือบทั้งหมด มีช่องว่างรองหรือการอ้างต้นทางไม่สมบูรณ์เพียงเล็กน้อย",
+          "5": "Claim สำคัญทุกข้อมีหลักฐานตรง ตรวจย้อนถึงแหล่งปฐมภูมิได้ มีการ corroborate และไม่มีข้อสรุปเกินหลักฐาน"
+        },
+        "conflict_exception_rule": "ถ้า Weighted Score ต่ำกว่า 6/12 → G1: Final Score สูงสุด 69",
+        "criterion_id": "A2",
+        "evidence_requirement": "ทุกคะแนนต้องยก Evidence เฉพาะจากบทความ พร้อมระบุบทบาทแหล่งข่าว: Primary / Independent / Interested / Affected / Criticized",
+        "examples": {
+          "borderline": [],
+          "fail": [],
+          "pass": [],
+          "source_status": "no_explicit_worked_pass_fail_borderline_examples_in_scorecard_row",
+          "worked": []
+        },
+        "max_score": 12,
+        "observable_checks": [
+          "Claim สำคัญมีหลักฐานเพียงพอ ตรวจย้อนถึงต้นทางได้ และแยก Fact/Claim/Inference/Forecast ชัดหรือไม่"
+        ],
+        "scope": "high-council/company-news_fitness_for_publication",
+        "section": "A. Journalism Quality",
+        "semantic_name": "Evidence Sufficiency & Traceability",
+        "source_provenance": {
+          "anchor_cells": "Scoring Spec!F3:K3",
+          "max_score_cell": "Scoring Spec!D3",
+          "observable_check_cell": "Scoring Spec!E3",
+          "semantic_cell": "Scoring Spec!C3",
+          "source_cells": "Scoring Spec!B3:P3",
+          "source_id": "scorecard_v3",
+          "source_section": "Scoring Spec",
+          "source_sha256": "6494aceff31bad51139eb6cb724980fa7e03bc27167ad190e97feb2325c8d005",
+          "source_version": "v3"
+        }
+      },
+      {
+        "admission_status": "proposal_pending_owner_approval",
+        "applicability": {
+          "genre_conditioned_by_source_map": false,
+          "source_note": "ข้อกล่าวหาร้ายแรงไม่มี right of reply → G5; conflict สำคัญไม่เปิดเผย → G7",
+          "story_profile_required": true
+        },
+        "authority_status": "source_consistent_compilation_proposal",
+        "behavioral_anchors": {
+          "0": "ปกปิดผลประโยชน์ ใช้ข้อกล่าวหาฝ่ายเดียวเป็นข้อเท็จจริง หรือไม่มีความเป็นธรรมอย่างมีนัยสำคัญ",
+          "1": "แทบทั้งหมดมาจากฝ่ายเดียว ไม่เปิดผลประโยชน์หรือไม่ทดสอบคำกล่าวอ้าง",
+          "2": "พึ่งแหล่งเดียวหรือแหล่งมีผลประโยชน์เป็นหลัก และขาดคำตอบในประเด็นสำคัญ",
+          "3": "มีทั้งแหล่งที่เกี่ยวข้องและแหล่งอิสระ แต่ยังขาดมุมหรือคำชี้แจงบางส่วน",
+          "4": "สมดุลและเป็นอิสระมาก มีช่องว่างรองเล็กน้อยที่ไม่กระทบแก่น",
+          "5": "ใช้แหล่งปฐมภูมิและแหล่งอิสระหลายด้าน เปิดบทบาท/ผลประโยชน์ชัด และมีคำตอบหรือหลักฐานการขอคำตอบจากฝ่ายที่ถูกวิจารณ์"
+        },
+        "conflict_exception_rule": "ข้อกล่าวหาร้ายแรงไม่มี right of reply → G5; conflict สำคัญไม่เปิดเผย → G7",
+        "criterion_id": "A3",
+        "evidence_requirement": "ทุกคะแนนต้องยก Evidence เฉพาะจากบทความ พร้อมระบุบทบาทแหล่งข่าว: Primary / Independent / Interested / Affected / Criticized",
+        "examples": {
+          "borderline": [],
+          "fail": [],
+          "pass": [],
+          "source_status": "no_explicit_worked_pass_fail_borderline_examples_in_scorecard_row",
+          "worked": []
+        },
+        "max_score": 8,
+        "observable_checks": [
+          "แหล่งข่าวเป็นอิสระเพียงใด เปิดผลประโยชน์ทับซ้อนหรือไม่ และให้สิทธิชี้แจงแก่ผู้ถูกวิจารณ์อย่างเป็นธรรมหรือไม่"
+        ],
+        "scope": "high-council/company-news_fitness_for_publication",
+        "section": "A. Journalism Quality",
+        "semantic_name": "Source Independence, Fairness & Conflict",
+        "source_provenance": {
+          "anchor_cells": "Scoring Spec!F4:K4",
+          "max_score_cell": "Scoring Spec!D4",
+          "observable_check_cell": "Scoring Spec!E4",
+          "semantic_cell": "Scoring Spec!C4",
+          "source_cells": "Scoring Spec!B4:P4",
+          "source_id": "scorecard_v3",
+          "source_section": "Scoring Spec",
+          "source_sha256": "6494aceff31bad51139eb6cb724980fa7e03bc27167ad190e97feb2325c8d005",
+          "source_version": "v3"
+        }
+      },
+      {
+        "admission_status": "proposal_pending_owner_approval",
+        "applicability": {
+          "genre_conditioned_by_source_map": false,
+          "source_note": "Claim หลักเกินหลักฐาน/ตัวเลขเทียบผิด → G3; Forecast ถูกทำเป็น Fact → G6/G7",
+          "story_profile_required": true
+        },
+        "authority_status": "source_consistent_compilation_proposal",
+        "behavioral_anchors": {
+          "0": "ตัวเลขหรือเหตุสัมพันธ์ผิดจนทำให้แก่นเรื่องคลาดเคลื่อน",
+          "1": "ใช้ตัวเลขผิดบริบท เปรียบเทียบคนละฐาน หรือเสนอ Forecast ราวกับเป็น Fact",
+          "2": "มีการเปรียบเทียบหรือเหตุสัมพันธ์ที่น่าสงสัย และไม่อธิบายสมมติฐานสำคัญ",
+          "3": "ตัวเลขหลักใช้ได้ แต่ยังขาดฐานเปรียบเทียบ วิธีคำนวณ หรือข้อจำกัดบางส่วน",
+          "4": "วินัยเชิงตัวเลขแข็งแรงมาก มีสมมติฐานรองที่อธิบายไม่เต็มเพียงเล็กน้อย",
+          "5": "ตัวเลขและการเปรียบเทียบตรวจสอบได้ ใช้ฐาน/ช่วงเวลา/เงื่อนไขเทียบกันได้ แยก correlation/causation และระบุสมมติฐานหรือความไม่แน่นอนครบ"
+        },
+        "conflict_exception_rule": "Claim หลักเกินหลักฐาน/ตัวเลขเทียบผิด → G3; Forecast ถูกทำเป็น Fact → G6/G7",
+        "criterion_id": "A4",
+        "evidence_requirement": "ทุกคะแนนต้องยก Evidence เฉพาะจากบทความ พร้อมระบุบทบาทแหล่งข่าว: Primary / Independent / Interested / Affected / Criticized",
+        "examples": {
+          "borderline": [],
+          "fail": [],
+          "pass": [],
+          "source_status": "no_explicit_worked_pass_fail_borderline_examples_in_scorecard_row",
+          "worked": []
+        },
+        "max_score": 10,
+        "observable_checks": [
+          "ใช้ตัวเลข ฐานเปรียบเทียบ ตัวหาร ช่วงเวลา เงื่อนไข และเหตุสัมพันธ์ถูกต้อง พร้อมแยก Forecast/Scenario จากข้อเท็จจริงหรือไม่"
+        ],
+        "scope": "high-council/company-news_fitness_for_publication",
+        "section": "A. Journalism Quality",
+        "semantic_name": "Quantitative & Causal Discipline",
+        "source_provenance": {
+          "anchor_cells": "Scoring Spec!F5:K5",
+          "max_score_cell": "Scoring Spec!D5",
+          "observable_check_cell": "Scoring Spec!E5",
+          "semantic_cell": "Scoring Spec!C5",
+          "source_cells": "Scoring Spec!B5:P5",
+          "source_id": "scorecard_v3",
+          "source_section": "Scoring Spec",
+          "source_sha256": "6494aceff31bad51139eb6cb724980fa7e03bc27167ad190e97feb2325c8d005",
+          "source_version": "v3"
+        }
+      },
+      {
+        "admission_status": "proposal_pending_owner_approval",
+        "applicability": {
+          "genre_conditioned_by_source_map": false,
+          "source_note": null,
+          "story_profile_required": true
+        },
+        "authority_status": "source_consistent_compilation_proposal",
+        "behavioral_anchors": {
+          "0": "ให้เหตุผลผิด เชื่อมเหตุและผลโดยไม่มีหลักฐาน หรือไม่มีการอธิบายเลย",
+          "1": "แทบไม่มีการอธิบาย Why/How",
+          "2": "บอกเหตุผลแบบผิวเผิน เน้นสิ่งที่เกิดมากกว่ากลไก",
+          "3": "อธิบายกลไกหลักได้ แต่ยังหยุดก่อนถึงแรงจูงใจหรือเงื่อนไขบางจุด",
+          "4": "อธิบาย Why/How ได้ลึกและถูกต้อง แต่ยังขาดมิติรองบางส่วน",
+          "5": "อธิบายสาเหตุ กลไก แรงจูงใจ ผลประโยชน์ และข้อจำกัดอย่างชัดเจนโดยมีหลักฐานรองรับ"
+        },
+        "conflict_exception_rule": null,
+        "criterion_id": "A5",
+        "evidence_requirement": "ทุกคะแนนต้องยก Evidence เฉพาะจากบทความ พร้อมระบุบทบาทแหล่งข่าว: Primary / Independent / Interested / Affected / Criticized",
+        "examples": {
+          "borderline": [],
+          "fail": [],
+          "pass": [],
+          "source_status": "no_explicit_worked_pass_fail_borderline_examples_in_scorecard_row",
+          "worked": []
+        },
+        "max_score": 10,
+        "observable_checks": [
+          "อธิบายว่าเหตุใดเรื่องนี้เกิดขึ้น เกิดขึ้นได้อย่างไร และมีกลไก แรงจูงใจ หรือผลประโยชน์อะไรอยู่เบื้องหลัง"
+        ],
+        "scope": "high-council/company-news_fitness_for_publication",
+        "section": "A. Journalism Quality",
+        "semantic_name": "Why / How / Mechanism",
+        "source_provenance": {
+          "anchor_cells": "Scoring Spec!F6:K6",
+          "max_score_cell": "Scoring Spec!D6",
+          "observable_check_cell": "Scoring Spec!E6",
+          "semantic_cell": "Scoring Spec!C6",
+          "source_cells": "Scoring Spec!B6:P6",
+          "source_id": "scorecard_v3",
+          "source_section": "Scoring Spec",
+          "source_sha256": "6494aceff31bad51139eb6cb724980fa7e03bc27167ad190e97feb2325c8d005",
+          "source_version": "v3"
+        }
+      },
+      {
+        "admission_status": "proposal_pending_owner_approval",
+        "applicability": {
+          "genre_conditioned_by_source_map": false,
+          "source_note": null,
+          "story_profile_required": true
+        },
+        "authority_status": "source_consistent_compilation_proposal",
+        "behavioral_anchors": {
+          "0": "ไม่มี Significance หรือชี้ผลกระทบผิด",
+          "1": "แทบไม่ตอบว่าทำไมคนอ่านควรสนใจ",
+          "2": "กล่าวถึงผลกระทบทั่วไปโดยไม่ทำให้เห็นความหมายจริง",
+          "3": "ตอบ So What ได้ แต่ยังกว้างหรือไม่เชื่อมผู้มีส่วนได้เสียทุกด้าน",
+          "4": "ผลกระทบและคุณค่าสาธารณะชัดเจนมาก ขาดมิติรองเพียงเล็กน้อย",
+          "5": "ชี้ผู้ได้รับผลกระทบ กลไกผลกระทบ ขนาดความสำคัญ และประโยชน์ต่อความเข้าใจ/การตัดสินใจอย่างครบถ้วน"
+        },
+        "conflict_exception_rule": null,
+        "criterion_id": "A6",
+        "evidence_requirement": "ทุกคะแนนต้องยก Evidence เฉพาะจากบทความ พร้อมระบุบทบาทแหล่งข่าว: Primary / Independent / Interested / Affected / Criticized",
+        "examples": {
+          "borderline": [],
+          "fail": [],
+          "pass": [],
+          "source_status": "no_explicit_worked_pass_fail_borderline_examples_in_scorecard_row",
+          "worked": []
+        },
+        "max_score": 10,
+        "observable_checks": [
+          "ชี้ว่าใครได้รับผลกระทบ อย่างไร ทำไมต้องสนใจ และข้อมูลนี้เปลี่ยนความเข้าใจหรือการตัดสินใจของสาธารณะอย่างไร"
+        ],
+        "scope": "high-council/company-news_fitness_for_publication",
+        "section": "A. Journalism Quality",
+        "semantic_name": "Significance & Public Value",
+        "source_provenance": {
+          "anchor_cells": "Scoring Spec!F7:K7",
+          "max_score_cell": "Scoring Spec!D7",
+          "observable_check_cell": "Scoring Spec!E7",
+          "semantic_cell": "Scoring Spec!C7",
+          "source_cells": "Scoring Spec!B7:P7",
+          "source_id": "scorecard_v3",
+          "source_section": "Scoring Spec",
+          "source_sha256": "6494aceff31bad51139eb6cb724980fa7e03bc27167ad190e97feb2325c8d005",
+          "source_version": "v3"
+        }
+      },
+      {
+        "admission_status": "proposal_pending_owner_approval",
+        "applicability": {
+          "genre_conditioned_by_source_map": false,
+          "source_note": "พาดหัวหรือลีดเกินหลักฐานอย่างมีนัยสำคัญ → G6",
+          "story_profile_required": true
+        },
+        "authority_status": "source_consistent_compilation_proposal",
+        "behavioral_anchors": {
+          "0": "พาดหัว/ลีดบิดแก่นเรื่อง หรือเปลี่ยนข้อกล่าวหา/Forecast เป็น Fact",
+          "1": "เปิดลอยหรือพาดหัวชวนเข้าใจผิดอย่างเห็นได้ชัด",
+          "2": "เปิดช้า กว้าง หรือใช้ถ้อยคำแรงกว่าหลักฐานเล็กน้อย",
+          "3": "ตรงกับเนื้อหาและเข้าเรื่องได้ แต่ยังธรรมดาหรือเกริ่นเล็กน้อย",
+          "4": "แม่นและมีแรงดึงมาก มีจุดที่ขัดได้อีกเพียงเล็กน้อย",
+          "5": "พาดหัวและลีดแม่น ไม่โอเวอร์ เปิดด้วย Fact/ภาพ/ตัวเลข/Quote ที่เป็นรูปธรรมและดึงเข้าประเด็นทันที"
+        },
+        "conflict_exception_rule": "พาดหัวหรือลีดเกินหลักฐานอย่างมีนัยสำคัญ → G6",
+        "criterion_id": "B1",
+        "evidence_requirement": "ทุกคะแนนต้องยก Evidence เฉพาะจากบทความ พร้อมระบุบทบาทแหล่งข่าว: Primary / Independent / Interested / Affected / Criticized",
+        "examples": {
+          "borderline": [],
+          "fail": [],
+          "pass": [],
+          "source_status": "no_explicit_worked_pass_fail_borderline_examples_in_scorecard_row",
+          "worked": []
+        },
+        "max_score": 6,
+        "observable_checks": [
+          "พาดหัว โปรย และลีดตรงกับหลักฐาน ระบุสถานะ Claim/Forecast ถูกต้อง และดึงผู้อ่านเข้าประเด็นหรือไม่"
+        ],
+        "scope": "high-council/company-news_fitness_for_publication",
+        "section": "B. Writing Quality",
+        "semantic_name": "Headline, Lead & Reader Pull",
+        "source_provenance": {
+          "anchor_cells": "Scoring Spec!F8:K8",
+          "max_score_cell": "Scoring Spec!D8",
+          "observable_check_cell": "Scoring Spec!E8",
+          "semantic_cell": "Scoring Spec!C8",
+          "source_cells": "Scoring Spec!B8:P8",
+          "source_id": "scorecard_v3",
+          "source_section": "Scoring Spec",
+          "source_sha256": "6494aceff31bad51139eb6cb724980fa7e03bc27167ad190e97feb2325c8d005",
+          "source_version": "v3"
+        }
+      },
+      {
+        "admission_status": "proposal_pending_owner_approval",
+        "applicability": {
+          "genre_conditioned_by_source_map": false,
+          "source_note": null,
+          "story_profile_required": true
+        },
+        "authority_status": "source_consistent_compilation_proposal",
+        "behavioral_anchors": {
+          "0": "โครงประโยคหรือคำอธิบายทำให้สาระสำคัญเข้าใจผิด",
+          "1": "ภาษายากมากหรือทำให้แนวคิดสำคัญคลาดเคลื่อน",
+          "2": "หลายช่วงซับซ้อน หรือย่อจน nuance สำคัญหาย",
+          "3": "อ่านเข้าใจได้ แต่บางช่วงต้องใช้ความรู้เดิมหรือย้อนอ่าน",
+          "4": "ชัดและแม่นเกือบทั้งหมด มีประโยคหรือศัพท์ที่ขัดได้อีกเล็กน้อย",
+          "5": "ประโยคชัด หนึ่งใจความหลักต่อประโยค เรื่องซับซ้อนเข้าใจได้ทันทีโดยยังแม่นยำครบ"
+        },
+        "conflict_exception_rule": null,
+        "criterion_id": "B2",
+        "evidence_requirement": "ทุกคะแนนต้องยก Evidence เฉพาะจากบทความ พร้อมระบุบทบาทแหล่งข่าว: Primary / Independent / Interested / Affected / Criticized",
+        "examples": {
+          "borderline": [],
+          "fail": [],
+          "pass": [],
+          "source_status": "no_explicit_worked_pass_fail_borderline_examples_in_scorecard_row",
+          "worked": []
+        },
+        "max_score": 6,
+        "observable_checks": [
+          "ประโยคตรง เข้าใจง่าย และย่อยเรื่องซับซ้อนโดยไม่ทำข้อมูลหรือ nuance สำคัญเพี้ยนหรือไม่"
+        ],
+        "scope": "high-council/company-news_fitness_for_publication",
+        "section": "B. Writing Quality",
+        "semantic_name": "Clarity & Complexity Handling",
+        "source_provenance": {
+          "anchor_cells": "Scoring Spec!F9:K9",
+          "max_score_cell": "Scoring Spec!D9",
+          "observable_check_cell": "Scoring Spec!E9",
+          "semantic_cell": "Scoring Spec!C9",
+          "source_cells": "Scoring Spec!B9:P9",
+          "source_id": "scorecard_v3",
+          "source_section": "Scoring Spec",
+          "source_sha256": "6494aceff31bad51139eb6cb724980fa7e03bc27167ad190e97feb2325c8d005",
+          "source_version": "v3"
+        }
+      },
+      {
+        "admission_status": "proposal_pending_owner_approval",
+        "applicability": {
+          "genre_conditioned_by_source_map": false,
+          "source_note": null,
+          "story_profile_required": true
+        },
+        "authority_status": "source_consistent_compilation_proposal",
+        "behavioral_anchors": {
+          "0": "ใช้คำบิดข้อเท็จจริง ปิดบังผู้กล่าว หรือสร้างความหมายผิด",
+          "1": "ภาษาโอเวอร์หรือเสียงผู้เขียนปนกับข้อเท็จจริงชัดเจน",
+          "2": "พึ่งคำขยาย นามธรรม หรือถ้อยคำชี้นำบ่อยจนความแม่นลด",
+          "3": "ภาษาใช้งานได้ แต่มีคำกว้าง passive หรือ attribution ไม่ชัดบางจุด",
+          "4": "แม่นเกือบทั้งหมด มี attribution หรือโทนคลาดเล็กน้อย",
+          "5": "คำและกริยาแม่น Attribution ชัด แยกเสียงผู้เขียน/แหล่งข่าว และไม่แต่งแรงเกินข้อเท็จจริง"
+        },
+        "conflict_exception_rule": null,
+        "criterion_id": "B3",
+        "evidence_requirement": "ทุกคะแนนต้องยก Evidence เฉพาะจากบทความ พร้อมระบุบทบาทแหล่งข่าว: Primary / Independent / Interested / Affected / Criticized",
+        "examples": {
+          "borderline": [],
+          "fail": [],
+          "pass": [],
+          "source_status": "no_explicit_worked_pass_fail_borderline_examples_in_scorecard_row",
+          "worked": []
+        },
+        "max_score": 5,
+        "observable_checks": [
+          "ใช้คำและกริยาแม่น ระบุว่าใครพูด/รู้อะไรจากไหน และรักษาน้ำหนักภาษาตามระดับหลักฐานหรือไม่"
+        ],
+        "scope": "high-council/company-news_fitness_for_publication",
+        "section": "B. Writing Quality",
+        "semantic_name": "Precision, Attribution & Tone",
+        "source_provenance": {
+          "anchor_cells": "Scoring Spec!F10:K10",
+          "max_score_cell": "Scoring Spec!D10",
+          "observable_check_cell": "Scoring Spec!E10",
+          "semantic_cell": "Scoring Spec!C10",
+          "source_cells": "Scoring Spec!B10:P10",
+          "source_id": "scorecard_v3",
+          "source_section": "Scoring Spec",
+          "source_sha256": "6494aceff31bad51139eb6cb724980fa7e03bc27167ad190e97feb2325c8d005",
+          "source_version": "v3"
+        }
+      },
+      {
+        "admission_status": "proposal_pending_owner_approval",
+        "applicability": {
+          "genre_conditioned_by_source_map": false,
+          "source_note": null,
+          "story_profile_required": true
+        },
+        "authority_status": "source_consistent_compilation_proposal",
+        "behavioral_anchors": {
+          "0": "ซ้ำวนหรือยืดเยื้อจนโครงเรื่องเสีย",
+          "1": "ฟุ่มเฟือยมาก เนื้อหาหลักถูกกลบ",
+          "2": "มีความซ้ำและคำขยะหลายจุด ทำให้บทความยืด",
+          "3": "มีคำหรือย่อหน้าเกินบ้างแต่ไม่รบกวนมาก",
+          "4": "กระชับมาก มีส่วนเกินเพียงเล็กน้อย",
+          "5": "แทบไม่มีคำฟุ่มเฟือยหรือความซ้ำ ทุกส่วนมีหน้าที่ต่อแกนเรื่อง"
+        },
+        "conflict_exception_rule": null,
+        "criterion_id": "B4",
+        "evidence_requirement": "ทุกคะแนนต้องยก Evidence เฉพาะจากบทความ พร้อมระบุบทบาทแหล่งข่าว: Primary / Independent / Interested / Affected / Criticized",
+        "examples": {
+          "borderline": [],
+          "fail": [],
+          "pass": [],
+          "source_status": "no_explicit_worked_pass_fail_borderline_examples_in_scorecard_row",
+          "worked": []
+        },
+        "max_score": 4,
+        "observable_checks": [
+          "ตัดคำขยะ คำราชการ การพูดซ้ำ และส่วนที่ไม่ช่วยพิสูจน์หรือขับเรื่องออกหรือไม่"
+        ],
+        "scope": "high-council/company-news_fitness_for_publication",
+        "section": "B. Writing Quality",
+        "semantic_name": "Concision",
+        "source_provenance": {
+          "anchor_cells": "Scoring Spec!F11:K11",
+          "max_score_cell": "Scoring Spec!D11",
+          "observable_check_cell": "Scoring Spec!E11",
+          "semantic_cell": "Scoring Spec!C11",
+          "source_cells": "Scoring Spec!B11:P11",
+          "source_id": "scorecard_v3",
+          "source_section": "Scoring Spec",
+          "source_sha256": "6494aceff31bad51139eb6cb724980fa7e03bc27167ad190e97feb2325c8d005",
+          "source_version": "v3"
+        }
+      },
+      {
+        "admission_status": "proposal_pending_owner_approval",
+        "applicability": {
+          "genre_conditioned_by_source_map": false,
+          "source_note": null,
+          "story_profile_required": true
+        },
+        "authority_status": "source_consistent_compilation_proposal",
+        "behavioral_anchors": {
+          "0": "ลำดับและขอบเขตสับสนจนไม่รู้ว่าบทความกำลังพิสูจน์อะไร",
+          "1": "ย่อหน้าส่วนใหญ่แยกขาดและแกนเรื่องพร่า",
+          "2": "หลายช่วงกระโดดประเด็น ขยายขอบเขต หรือพึ่ง subheading แทนการเชื่อม",
+          "3": "โครงเรื่องต่อเนื่อง แต่บางย่อหน้าเป็นก้อนข้อมูลหรือออกนอกแกนเล็กน้อย",
+          "4": "ไหลลื่นและคุมขอบเขตดีมาก มีรอยต่อสะดุดเล็กน้อย",
+          "5": "ทุกย่อหน้าส่งต่อเหตุผล/ภาพ/คำถามและช่วยพิสูจน์ Thesis เดียวอย่างเป็นธรรมชาติ"
+        },
+        "conflict_exception_rule": null,
+        "criterion_id": "B5",
+        "evidence_requirement": "ทุกคะแนนต้องยก Evidence เฉพาะจากบทความ พร้อมระบุบทบาทแหล่งข่าว: Primary / Independent / Interested / Affected / Criticized",
+        "examples": {
+          "borderline": [],
+          "fail": [],
+          "pass": [],
+          "source_status": "no_explicit_worked_pass_fail_borderline_examples_in_scorecard_row",
+          "worked": []
+        },
+        "max_score": 6,
+        "observable_checks": [
+          "ย่อหน้าเชื่อมกันและทุกส่วนช่วยพิสูจน์แกนเรื่องเดียว โดยไม่กระโดดขยายขอบเขตเกินหลักฐานหรือไม่"
+        ],
+        "scope": "high-council/company-news_fitness_for_publication",
+        "section": "B. Writing Quality",
+        "semantic_name": "Flow, Scope & Thesis Coherence",
+        "source_provenance": {
+          "anchor_cells": "Scoring Spec!F12:K12",
+          "max_score_cell": "Scoring Spec!D12",
+          "observable_check_cell": "Scoring Spec!E12",
+          "semantic_cell": "Scoring Spec!C12",
+          "source_cells": "Scoring Spec!B12:P12",
+          "source_id": "scorecard_v3",
+          "source_section": "Scoring Spec",
+          "source_sha256": "6494aceff31bad51139eb6cb724980fa7e03bc27167ad190e97feb2325c8d005",
+          "source_version": "v3"
+        }
+      },
+      {
+        "admission_status": "proposal_pending_owner_approval",
+        "applicability": {
+          "genre_conditioned_by_source_map": false,
+          "source_note": null,
+          "story_profile_required": true
+        },
+        "authority_status": "source_consistent_compilation_proposal",
+        "behavioral_anchors": {
+          "0": "จังหวะทำให้ความหมายสะดุดหรืออ่านยากอย่างต่อเนื่อง",
+          "1": "จังหวะอึดอัดหรือจำเจชัดเจน",
+          "2": "ความยาวหรือรูปแบบประโยคซ้ำกันบ่อย ทำให้อ่านราบเรียบ",
+          "3": "อ่านลื่นในระดับมาตรฐาน แต่จังหวะยังไม่โดดเด่น",
+          "4": "จังหวะดีเกือบทั้งหมด มีช่วงราบเรียบเล็กน้อย",
+          "5": "สลับประโยคสั้น–ยาวอย่างมีจังหวะ ใช้จังหวะช่วยเน้นและอธิบายอย่างเป็นธรรมชาติ"
+        },
+        "conflict_exception_rule": null,
+        "criterion_id": "B6",
+        "evidence_requirement": "ทุกคะแนนต้องยก Evidence เฉพาะจากบทความ พร้อมระบุบทบาทแหล่งข่าว: Primary / Independent / Interested / Affected / Criticized",
+        "examples": {
+          "borderline": [],
+          "fail": [],
+          "pass": [],
+          "source_status": "no_explicit_worked_pass_fail_borderline_examples_in_scorecard_row",
+          "worked": []
+        },
+        "max_score": 3,
+        "observable_checks": [
+          "มีจังหวะประโยคสั้น–ยาวที่เหมาะสม ไม่ใช้โครงประโยคทรงเดียวจนอ่านอึดอัดหรือไม่"
+        ],
+        "scope": "high-council/company-news_fitness_for_publication",
+        "section": "B. Writing Quality",
+        "semantic_name": "Rhythm & Readability",
+        "source_provenance": {
+          "anchor_cells": "Scoring Spec!F13:K13",
+          "max_score_cell": "Scoring Spec!D13",
+          "observable_check_cell": "Scoring Spec!E13",
+          "semantic_cell": "Scoring Spec!C13",
+          "source_cells": "Scoring Spec!B13:P13",
+          "source_id": "scorecard_v3",
+          "source_section": "Scoring Spec",
+          "source_sha256": "6494aceff31bad51139eb6cb724980fa7e03bc27167ad190e97feb2325c8d005",
+          "source_version": "v3"
+        }
+      },
+      {
+        "admission_status": "proposal_pending_owner_approval",
+        "applicability": {
+          "genre_conditioned_by_source_map": true,
+          "source_note": "ห้ามบังคับฉากมนุษย์ในข่าวสั้น/Fact-check หากรายละเอียดเชิงข้อมูลทำหน้าที่ครบ",
+          "story_profile_required": true
+        },
+        "authority_status": "source_consistent_compilation_proposal",
+        "behavioral_anchors": {
+          "0": "ใช้รายละเอียดผิด ชวนเข้าใจผิด หรือไม่มีเลย",
+          "1": "แทบไม่มีรายละเอียดที่จับต้องได้",
+          "2": "มีรายละเอียดน้อย ส่วนใหญ่เป็นนามธรรมหรือคำคุณศัพท์",
+          "3": "มีรายละเอียดรูปธรรมพอสมควร แม้ไม่มีฉากมนุษย์เมื่อ Genre ไม่จำเป็น",
+          "4": "รายละเอียดดีและเห็นภาพ เหมาะกับ Genre มีบางจุดที่ยังเจาะจงได้มากขึ้น",
+          "5": "ใช้รายละเอียดรูปธรรมที่เฉพาะเจาะจงและมีหน้าที่เชิงข่าว ทำให้เข้าใจผลต่อคน/ระบบโดยไม่ตกแต่งเกินจริง"
+        },
+        "conflict_exception_rule": "ห้ามบังคับฉากมนุษย์ในข่าวสั้น/Fact-check หากรายละเอียดเชิงข้อมูลทำหน้าที่ครบ",
+        "criterion_id": "B7",
+        "evidence_requirement": "ทุกคะแนนต้องยก Evidence เฉพาะจากบทความ พร้อมระบุบทบาทแหล่งข่าว: Primary / Independent / Interested / Affected / Criticized",
+        "examples": {
+          "borderline": [],
+          "fail": [],
+          "pass": [],
+          "source_status": "no_explicit_worked_pass_fail_borderline_examples_in_scorecard_row",
+          "worked": []
+        },
+        "max_score": 4,
+        "observable_checks": [
+          "ใช้ตัวเลข ภาพ Quote กรณี หรือผลกระทบต่อคนอย่างเฉพาะเจาะจงและเหมาะกับประเภทข่าวหรือไม่"
+        ],
+        "scope": "high-council/company-news_fitness_for_publication",
+        "section": "B. Writing Quality",
+        "semantic_name": "Concrete Detail & Human Consequence",
+        "source_provenance": {
+          "anchor_cells": "Scoring Spec!F14:K14",
+          "max_score_cell": "Scoring Spec!D14",
+          "observable_check_cell": "Scoring Spec!E14",
+          "semantic_cell": "Scoring Spec!C14",
+          "source_cells": "Scoring Spec!B14:P14",
+          "source_id": "scorecard_v3",
+          "source_section": "Scoring Spec",
+          "source_sha256": "6494aceff31bad51139eb6cb724980fa7e03bc27167ad190e97feb2325c8d005",
+          "source_version": "v3"
+        }
+      },
+      {
+        "admission_status": "proposal_pending_owner_approval",
+        "applicability": {
+          "genre_conditioned_by_source_map": false,
+          "source_note": "ให้ระบุ Genre ก่อน scoring; ไม่บังคับ Hook → Context แบบเดียวทุกงาน",
+          "story_profile_required": true
+        },
+        "authority_status": "source_consistent_compilation_proposal",
+        "behavioral_anchors": {
+          "0": "โครงสร้างทำให้แก่นเรื่องสับสนหรือขัดแย้งกัน",
+          "1": "ข้อมูลสำคัญถูกฝังและหน้าที่ของ Genre ไม่ชัด",
+          "2": "ลำดับข้อมูลสะเปะสะปะหรือใช้โครงสร้างผิดประเภทจนแรงดึงลด",
+          "3": "โครงสร้างใช้ได้ แต่ Insight/คำตอบ/So What อาจมาช้าหรือเร็วไป",
+          "4": "โครงสร้างแข็งแรงมาก มีข้อมูลบางชิ้นวางเร็วหรือช้าเล็กน้อย",
+          "5": "โครงสร้างทำหน้าที่ของ Genre อย่างเต็มที่ วางข้อมูลสำคัญถูกจังหวะและสร้างแรงอ่านต่อ"
+        },
+        "conflict_exception_rule": "ให้ระบุ Genre ก่อน scoring; ไม่บังคับ Hook → Context แบบเดียวทุกงาน",
+        "criterion_id": "B8",
+        "evidence_requirement": "ทุกคะแนนต้องยก Evidence เฉพาะจากบทความ พร้อมระบุบทบาทแหล่งข่าว: Primary / Independent / Interested / Affected / Criticized",
+        "examples": {
+          "borderline": [],
+          "fail": [],
+          "pass": [],
+          "source_status": "no_explicit_worked_pass_fail_borderline_examples_in_scorecard_row",
+          "worked": []
+        },
+        "max_score": 4,
+        "observable_checks": [
+          "โครงสร้างเหมาะกับ Genre และวาง Claim, Context, Evidence, Insight หรือคำตอบถูกจังหวะหรือไม่"
+        ],
+        "scope": "high-council/company-news_fitness_for_publication",
+        "section": "B. Writing Quality",
+        "semantic_name": "Genre-Fit Structure & Timing",
+        "source_provenance": {
+          "anchor_cells": "Scoring Spec!F15:K15",
+          "max_score_cell": "Scoring Spec!D15",
+          "observable_check_cell": "Scoring Spec!E15",
+          "semantic_cell": "Scoring Spec!C15",
+          "source_cells": "Scoring Spec!B15:P15",
+          "source_id": "scorecard_v3",
+          "source_section": "Scoring Spec",
+          "source_sha256": "6494aceff31bad51139eb6cb724980fa7e03bc27167ad190e97feb2325c8d005",
+          "source_version": "v3"
+        }
+      },
+      {
+        "admission_status": "proposal_pending_owner_approval",
+        "applicability": {
+          "genre_conditioned_by_source_map": false,
+          "source_note": "Fact-check/ข่าวสั้นไม่จำเป็นต้องมี Kicker วรรณกรรม แต่ต้องปิดคำตอบหรือ Caveat ให้ครบ",
+          "story_profile_required": true
+        },
+        "authority_status": "source_consistent_compilation_proposal",
+        "behavioral_anchors": {
+          "0": "ตอนจบทำให้ความหมายผิดหรือขัดกับเนื้อหา",
+          "1": "จบห้วน ทั่วไป หรือใช้คำถามเชิงละครที่ไม่เกิดจากหลักฐาน",
+          "2": "จบอ่อน สรุปซ้ำ หรือขาดข้อมูลปิดที่จำเป็น",
+          "3": "จบเรียบร้อยและทำหน้าที่พื้นฐาน",
+          "4": "ตอนจบแข็งแรงและเหมาะสม มีจุดขัดได้เล็กน้อย",
+          "5": "จบตรงภารกิจของ Genre ทิ้งข้อเท็จจริง Caveat ผลกระทบ หรือความหมายที่จำเป็นโดยไม่สรุปซ้ำ"
+        },
+        "conflict_exception_rule": "Fact-check/ข่าวสั้นไม่จำเป็นต้องมี Kicker วรรณกรรม แต่ต้องปิดคำตอบหรือ Caveat ให้ครบ",
+        "criterion_id": "B9",
+        "evidence_requirement": "ทุกคะแนนต้องยก Evidence เฉพาะจากบทความ พร้อมระบุบทบาทแหล่งข่าว: Primary / Independent / Interested / Affected / Criticized",
+        "examples": {
+          "borderline": [],
+          "fail": [],
+          "pass": [],
+          "source_status": "no_explicit_worked_pass_fail_borderline_examples_in_scorecard_row",
+          "worked": []
+        },
+        "max_score": 2,
+        "observable_checks": [
+          "จบเหมาะกับประเภทข่าว เช่น ข้อสรุปที่ตรวจได้ Caveat ขั้นต่อไป ผลกระทบ หรือ Kicker โดยไม่สรุปซ้ำหรือไม่"
+        ],
+        "scope": "high-council/company-news_fitness_for_publication",
+        "section": "B. Writing Quality",
+        "semantic_name": "Appropriate Closure",
+        "source_provenance": {
+          "anchor_cells": "Scoring Spec!F16:K16",
+          "max_score_cell": "Scoring Spec!D16",
+          "observable_check_cell": "Scoring Spec!E16",
+          "semantic_cell": "Scoring Spec!C16",
+          "source_cells": "Scoring Spec!B16:P16",
+          "source_id": "scorecard_v3",
+          "source_section": "Scoring Spec",
+          "source_sha256": "6494aceff31bad51139eb6cb724980fa7e03bc27167ad190e97feb2325c8d005",
+          "source_version": "v3"
+        }
+      }
+    ],
+    "gatekeepers": [
+      {
+        "admission_status": "proposal_pending_owner_approval",
+        "authority_status": "source_rule_not_new_policy",
+        "effect_code": "score_cap_69",
+        "gate_class": "score_cap_gatekeeper",
+        "gate_id": "G1",
+        "hard_fail": false,
+        "impact": "Final Score สูงสุด 69",
+        "publication_veto": false,
+        "rule": "Evidence ต่ำกว่าเกณฑ์",
+        "source_provenance": {
+          "source_cells": "Gatekeepers & Scale!A2:D2",
+          "source_id": "scorecard_v3",
+          "source_section": "Gatekeepers & Scale",
+          "source_sha256": "6494aceff31bad51139eb6cb724980fa7e03bc27167ad190e97feb2325c8d005",
+          "source_version": "v3"
+        },
+        "trigger": "A2 ต่ำกว่า 6/12"
+      },
+      {
+        "admission_status": "proposal_pending_owner_approval",
+        "authority_status": "source_rule_not_new_policy",
+        "effect_code": "score_cap_59",
+        "gate_class": "score_cap_gatekeeper",
+        "gate_id": "G2",
+        "hard_fail": false,
+        "impact": "Final Score สูงสุด 59",
+        "publication_veto": false,
+        "rule": "ข้อผิดพลาดทางข้อเท็จจริงสำคัญ",
+        "source_provenance": {
+          "source_cells": "Gatekeepers & Scale!A3:D3",
+          "source_id": "scorecard_v3",
+          "source_section": "Gatekeepers & Scale",
+          "source_sha256": "6494aceff31bad51139eb6cb724980fa7e03bc27167ad190e97feb2325c8d005",
+          "source_version": "v3"
+        },
+        "trigger": "มี factual error ที่กระทบแก่นเรื่องหรือทำให้ผู้อ่านเข้าใจผิด"
+      },
+      {
+        "admission_status": "proposal_pending_owner_approval",
+        "authority_status": "source_rule_not_new_policy",
+        "effect_code": "score_cap_69_after_source_scoring",
+        "gate_class": "score_cap_gatekeeper",
+        "gate_id": "G3",
+        "hard_fail": false,
+        "impact": "ปรับ A2/A4 ตามจริงแล้ว Final Score สูงสุด 69; ห้ามหักซ้ำเพิ่ม",
+        "publication_veto": false,
+        "rule": "Core Claim เกินหลักฐาน/ตัวเลขหลักเทียบผิด",
+        "source_provenance": {
+          "source_cells": "Gatekeepers & Scale!A4:D4",
+          "source_id": "scorecard_v3",
+          "source_section": "Gatekeepers & Scale",
+          "source_sha256": "6494aceff31bad51139eb6cb724980fa7e03bc27167ad190e97feb2325c8d005",
+          "source_version": "v3"
+        },
+        "trigger": "Thesis หลักพึ่งข้อสรุปเกิน Evidence หรือใช้ฐานเปรียบเทียบที่เทียบกันไม่ได้"
+      },
+      {
+        "admission_status": "proposal_pending_owner_approval",
+        "authority_status": "source_rule_not_new_policy",
+        "effect_code": "score_cap_79",
+        "gate_class": "score_cap_gatekeeper",
+        "gate_id": "G4",
+        "hard_fail": false,
+        "impact": "Final Score สูงสุด 79; การตรวจสอบข้อกล่าวอ้างนับเป็น Added Value",
+        "publication_veto": false,
+        "rule": "Added Value ต่ำกว่าเกณฑ์",
+        "source_provenance": {
+          "source_cells": "Gatekeepers & Scale!A5:D5",
+          "source_id": "scorecard_v3",
+          "source_section": "Gatekeepers & Scale",
+          "source_sha256": "6494aceff31bad51139eb6cb724980fa7e03bc27167ad190e97feb2325c8d005",
+          "source_version": "v3"
+        },
+        "trigger": "A1 ต่ำกว่า 4/10"
+      },
+      {
+        "admission_status": "proposal_pending_owner_approval",
+        "authority_status": "source_rule_not_new_policy",
+        "effect_code": "score_cap_69",
+        "gate_class": "score_cap_gatekeeper",
+        "gate_id": "G5",
+        "hard_fail": false,
+        "impact": "Final Score สูงสุด 69",
+        "publication_veto": false,
+        "rule": "ข้อกล่าวหาร้ายแรงไม่มี Right of Reply",
+        "source_provenance": {
+          "source_cells": "Gatekeepers & Scale!A6:D6",
+          "source_id": "scorecard_v3",
+          "source_section": "Gatekeepers & Scale",
+          "source_sha256": "6494aceff31bad51139eb6cb724980fa7e03bc27167ad190e97feb2325c8d005",
+          "source_version": "v3"
+        },
+        "trigger": "กล่าวหาบุคคล/องค์กรอย่างมีนัยสำคัญโดยไม่มีคำตอบ หลักฐานการติดต่อ หรือเหตุผลที่ตรวจสอบได้"
+      },
+      {
+        "admission_status": "proposal_pending_owner_approval",
+        "authority_status": "source_rule_not_new_policy",
+        "effect_code": "score_cap_79_or_G2_if_core_fact_wrong",
+        "gate_class": "score_cap_gatekeeper",
+        "gate_id": "G6",
+        "hard_fail": false,
+        "impact": "Final Score สูงสุด 79; ถ้าทำให้ข้อเท็จจริงหลักผิดให้ใช้ G2",
+        "publication_veto": false,
+        "rule": "พาดหัวหรือลีดเกินหลักฐาน",
+        "source_provenance": {
+          "source_cells": "Gatekeepers & Scale!A7:D7",
+          "source_id": "scorecard_v3",
+          "source_section": "Gatekeepers & Scale",
+          "source_sha256": "6494aceff31bad51139eb6cb724980fa7e03bc27167ad190e97feb2325c8d005",
+          "source_version": "v3"
+        },
+        "trigger": "เปลี่ยนข้อกล่าวหา Forecast หรือ Scenario เป็น Fact หรือทำให้แก่นเรื่องผิด"
+      },
+      {
+        "admission_status": "proposal_pending_owner_approval",
+        "authority_status": "source_rule_not_new_policy",
+        "effect_code": "score_cap_69",
+        "gate_class": "score_cap_gatekeeper",
+        "gate_id": "G7",
+        "hard_fail": false,
+        "impact": "Final Score สูงสุด 69",
+        "publication_veto": false,
+        "rule": "Conflict/ความไม่แน่นอนสำคัญไม่เปิดเผย",
+        "source_provenance": {
+          "source_cells": "Gatekeepers & Scale!A8:D8",
+          "source_id": "scorecard_v3",
+          "source_section": "Gatekeepers & Scale",
+          "source_sha256": "6494aceff31bad51139eb6cb724980fa7e03bc27167ad190e97feb2325c8d005",
+          "source_version": "v3"
+        },
+        "trigger": "ปกปิดผลประโยชน์ที่กระทบ Thesis หรือให้ Forecast/คำแนะนำความเสี่ยงสูงโดยไม่ระบุสมมติฐานและความไม่แน่นอน"
+      }
+    ],
+    "hard_gate_policy": {
+      "reason": "G1-G7 are score-cap gatekeepers; no new hard-fail threshold is inferred.",
+      "source_backed_publication_veto_compiled": false
+    },
+    "scope": "high-council/company-news_fitness_for_publication",
+    "source_map_status": "proposal_pending_owner_approval"
+  },
+  "status": "COMPILED_PROPOSAL_NOT_ACTIVE"
+}

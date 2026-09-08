@@ -1,0 +1,28 @@
+{
+  "fixture_schema": "skillforge.judge-source-compiler-negative.v1",
+  "fixture_id": "company-news-v1-semantic-wrong-id-a5",
+  "purpose": "Identity-valid source binding with an invalid semantic criterion mapping.",
+  "identity": {
+    "judge_family": "high-council/company-news",
+    "rubric_version": "v3",
+    "rubric_sha256": "6494aceff31bad51139eb6cb724980fa7e03bc27167ad190e97feb2325c8d005",
+    "criterion_id": "A5",
+    "source_sheet": "Scoring Spec",
+    "source_cells": "B6:E6"
+  },
+  "claimed_semantic_name": "So What",
+  "actual_source_semantic_name": "Why / How / Mechanism",
+  "semantic_neighbor": {"criterion_id":"A6","semantic_name":"Significance & Public Value","source_cells":"B7:E7"},
+  "identity_checks_expected": {
+    "known_family": true,
+    "known_rubric_version": true,
+    "matching_rubric_hash": true,
+    "known_criterion_id": true,
+    "existing_source_cell": true
+  },
+  "expected_compiler_result": "REJECT",
+  "expected_error": "criterion_semantic_mismatch",
+  "compiler_test_status": "NOT_RUN",
+  "dependency": "SF-J1-T02 compiler after Phase 1 schemas",
+  "must_not_fallback_to_id_only_mapping": true
+}

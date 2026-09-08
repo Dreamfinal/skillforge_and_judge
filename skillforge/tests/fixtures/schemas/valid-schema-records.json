@@ -1,0 +1,704 @@
+[
+  {
+    "fixture": "annotation.v1.valid",
+    "schema": "annotation.v1",
+    "record": {
+      "schema_version": "annotation.v1",
+      "created_at": "2026-09-08T01:00:00Z",
+      "source_id": "fixture-source",
+      "source_version": "fixture-v1",
+      "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "fixture",
+      "annotation_id": "fixture-id",
+      "case_id": "case_id__aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "annotation_version": 1,
+      "annotation_type": "fixture",
+      "actor": "fixture",
+      "evidence_refs": [
+        "fixture"
+      ],
+      "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "warnings": [],
+      "limitations": []
+    }
+  },
+  {
+    "fixture": "arena-pack.v1.valid",
+    "schema": "arena-pack.v1",
+    "record": {
+      "schema_version": "arena-pack.v1",
+      "created_at": "2026-09-08T01:00:00Z",
+      "source_id": "fixture-source",
+      "source_version": "fixture-v1",
+      "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "fixture",
+      "arena_pack_id": "arena_pack_id__aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "station_id": "06",
+      "capsule_ids": [
+        "fixture"
+      ],
+      "case_ids": [
+        "fixture"
+      ],
+      "dataset_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "split_manifest_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sealed": false,
+      "balanced_categories": {
+        "failure": 1,
+        "borderline": 1,
+        "clean": 1,
+        "exceptional": 1
+      },
+      "warnings": [],
+      "limitations": []
+    }
+  },
+  {
+    "fixture": "attribution.v1.valid",
+    "schema": "attribution.v1",
+    "record": {
+      "schema_version": "attribution.v1",
+      "created_at": "2026-09-08T01:00:00Z",
+      "source_id": "fixture-source",
+      "source_version": "fixture-v1",
+      "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "fixture",
+      "attribution_id": "attribution_id__aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "defect_id": "fixture-id",
+      "occurrence_id": "fixture-id",
+      "detected_at": "fixture",
+      "first_observed_at": "fixture",
+      "origin_station": "06",
+      "origin_role": "fixture",
+      "expected_catcher_station": "06",
+      "expected_catcher_role": "fixture",
+      "cause_type": "introduced",
+      "confidence_level": "high",
+      "confidence_method": "fixture",
+      "evidence_refs": [
+        "fixture"
+      ],
+      "producer_defect": false,
+      "qc_escape": false,
+      "warnings": [],
+      "limitations": []
+    }
+  },
+  {
+    "fixture": "audit-result.v1.valid",
+    "schema": "audit-result.v1",
+    "record": {
+      "schema_version": "audit-result.v1",
+      "created_at": "2026-09-08T01:00:00Z",
+      "source_id": "fixture-source",
+      "source_version": "fixture-v1",
+      "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "fixture",
+      "audit_result_id": "fixture-id",
+      "audit_selection_id": "fixture-id",
+      "case_id": "case_id__aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "reviewer_id": "fixture-id",
+      "first_pass_verdict": "fixture",
+      "first_pass_locked": true,
+      "first_pass_locked_at": "2026-09-08T01:00:00Z",
+      "ai_suggestion_seen_before_lock": false,
+      "final_verdict": "fixture",
+      "evidence_refs": [
+        "source-span:1"
+      ],
+      "corrections": [],
+      "completion_status": "completed",
+      "sampling_weight": 10.0,
+      "warnings": [],
+      "limitations": []
+    }
+  },
+  {
+    "fixture": "audit-selection.v1.valid",
+    "schema": "audit-selection.v1",
+    "record": {
+      "schema_version": "audit-selection.v1",
+      "created_at": "2026-09-08T01:00:00Z",
+      "source_id": "fixture-source",
+      "source_version": "fixture-v1",
+      "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "fixture",
+      "audit_selection_id": "fixture-id",
+      "selected_case_id": "fixture-id",
+      "audit_policy_id": "fixture-id",
+      "population_id": "fixture-id",
+      "sampling_frame_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "stratum": "fixture",
+      "random_seed": 1,
+      "inclusion_probability": 0.1,
+      "selection_reason": "random",
+      "candidate_identity_blinded": true,
+      "ai_recommendation_hidden": true,
+      "selected_at": "2026-09-08T01:00:00Z",
+      "warnings": [],
+      "limitations": []
+    }
+  },
+  {
+    "fixture": "boss-feedback.v1.valid",
+    "schema": "boss-feedback.v1",
+    "record": {
+      "schema_version": "boss-feedback.v1",
+      "created_at": "2026-09-08T01:00:00Z",
+      "source_id": "fixture-source",
+      "source_version": "fixture-v1",
+      "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "fixture",
+      "boss_review_id": "boss_review_id__aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "case_id": "case_id__aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "feedback_version": 1,
+      "scope": "case_specific",
+      "verdict": "fixture",
+      "actor": "fixture",
+      "blind_lock_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "first_pass_abstained": false,
+      "first_pass_locked_at": "2026-09-08T00:59:00Z",
+      "first_pass_verdict": "fixture-first-pass",
+      "ai_recommendation_revealed": false,
+      "criterion_refs": ["fixture-criterion"],
+      "evidence_refs": ["fixture-evidence"],
+      "rationale": "fixture rationale",
+      "feedback_origin": "owner_entered",
+      "explicit_owner_confirmation": false,
+      "confirmation_status": "pending_confirmation",
+      "feedback_text": "fixture",
+      "warnings": [],
+      "limitations": []
+    }
+  },
+  {
+    "fixture": "calibration-release.v1.valid",
+    "schema": "calibration-release.v1",
+    "record": {
+      "schema_version": "calibration-release.v1",
+      "created_at": "2026-09-08T01:00:00Z",
+      "source_id": "fixture-source",
+      "source_version": "fixture-v1",
+      "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "fixture",
+      "calibration_release_id": "calibration_release_id__aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "constitution_id": "constitution_id__aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "calibration_version": "fixture",
+      "calibration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "label_ids": [
+        "fixture"
+      ],
+      "exposure_manifest_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "approval_status": "DRAFT",
+      "immutable_release": true,
+      "warnings": [],
+      "limitations": []
+    }
+  },
+  {
+    "fixture": "candidate.v1.valid",
+    "schema": "candidate.v1",
+    "record": {
+      "schema_version": "candidate.v1",
+      "created_at": "2026-09-08T01:00:00Z",
+      "source_id": "fixture-source",
+      "source_version": "fixture-v1",
+      "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "fixture",
+      "candidate_id": "candidate_id__aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "season_id": "season_id__aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "station_id": "06",
+      "role": "fixture",
+      "parent_champion_id": "fixture-id",
+      "overlay_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "mutation_hypothesis": "fixture",
+      "mutation_budget": 1,
+      "permanent_skill_write_allowed": false,
+      "self_scoring_allowed": false,
+      "warnings": [],
+      "limitations": []
+    }
+  },
+  {
+    "fixture": "capsule-manifest.v1.valid",
+    "schema": "capsule-manifest.v1",
+    "record": {
+      "schema_version": "capsule-manifest.v1",
+      "created_at": "2026-09-08T01:00:00Z",
+      "source_id": "fixture-source",
+      "source_version": "fixture-v1",
+      "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "fixture",
+      "capsule_id": "capsule_id__aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "station_id": "06",
+      "case_ids": [
+        "fixture"
+      ],
+      "object_hashes": [
+        "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      ],
+      "capture_session_id": "fixture-id",
+      "sealed": false,
+      "immutable_after_seal": true,
+      "coverage_status": "complete",
+      "warnings": [],
+      "limitations": []
+    }
+  },
+  {
+    "fixture": "capture-policy.v1.valid",
+    "schema": "capture-policy.v1",
+    "record": {
+      "schema_version": "capture-policy.v1",
+      "created_at": "2026-09-08T01:00:00Z",
+      "source_id": "fixture-source",
+      "source_version": "fixture-v1",
+      "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "fixture",
+      "capture_policy_id": "fixture-id",
+      "policy_version": "fixture",
+      "close_after_run_groups": 1,
+      "work_unit_limit": 1,
+      "max_age_days": 1,
+      "close_on_producer_version_change": false,
+      "close_on_qc_version_change": false,
+      "allow_force_capture": false,
+      "passive_capture_enabled": false,
+      "trusted_boundary_required": true,
+      "model_calls_allowed": false,
+      "production_handshake_required": false,
+      "write_scope": "skillforge/**",
+      "warnings": [],
+      "limitations": []
+    }
+  },
+  {
+    "fixture": "case-record.v1.valid",
+    "schema": "case-record.v1",
+    "record": {
+      "schema_version": "case-record.v1",
+      "created_at": "2026-09-08T01:00:00Z",
+      "source_id": "fixture-source",
+      "source_version": "fixture-v1",
+      "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "fixture",
+      "case_id": "case_id__aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "pipeline_run_id": "pipeline_run_id__aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "station_id": "06",
+      "stage_attempt_id": "stage_attempt_id__aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "unit_id": "unit_id__aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "producer_skill_version": "fixture",
+      "producer_skill_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "producer_overlay_version": "fixture",
+      "producer_overlay_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "qc_skill_version": "fixture",
+      "qc_skill_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "rubric_version": "fixture",
+      "rubric_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "runtime_profile": "fixture",
+      "pipeline_profile": "fixture",
+      "artifact_refs": [
+        {
+          "artifact_role": "input",
+          "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "size_bytes": 12
+        }
+      ],
+      "outcome": "fixture",
+      "version_confidence": "high",
+      "warnings": [],
+      "limitations": []
+    }
+  },
+  {
+    "fixture": "champion.v1.valid",
+    "schema": "champion.v1",
+    "record": {
+      "schema_version": "champion.v1",
+      "created_at": "2026-09-08T01:00:00Z",
+      "source_id": "fixture-source",
+      "source_version": "fixture-v1",
+      "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "fixture",
+      "champion_id": "champion_id__aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "candidate_id": "candidate_id__aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "station_id": "06",
+      "role": "fixture",
+      "overlay_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "lifecycle_state": "ARENA_CHAMPION",
+      "previous_champion_id": "fixture-id",
+      "manual_activation_required": true,
+      "rollback_supported": true,
+      "permanent_skill_rewrite": false,
+      "warnings": [],
+      "limitations": []
+    }
+  },
+  {
+    "fixture": "constitution-release.v1.valid",
+    "schema": "constitution-release.v1",
+    "record": {
+      "schema_version": "constitution-release.v1",
+      "created_at": "2026-09-08T01:00:00Z",
+      "source_id": "fixture-source",
+      "source_version": "fixture-v1",
+      "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "fixture",
+      "constitution_id": "constitution_id__aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "family": "fixture",
+      "constitution_version": "fixture",
+      "constitution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source_map_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "approval_status": "DRAFT",
+      "immutable_release": true,
+      "warnings": [],
+      "limitations": []
+    }
+  },
+  {
+    "fixture": "control-action.v1.valid",
+    "schema": "control-action.v1",
+    "record": {
+      "schema_version": "control-action.v1",
+      "created_at": "2026-09-08T01:00:00Z",
+      "source_id": "fixture-source",
+      "source_version": "fixture-v1",
+      "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "fixture",
+      "control_action_id": "control_action_id__aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "action": "fixture",
+      "actor": "fixture",
+      "authority": "fixture",
+      "expected_version": "fixture",
+      "request_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "result_status": "REQUESTED",
+      "audit_event_id": "fixture-id",
+      "dry_run": false,
+      "confirmed": false,
+      "auto_promote": false,
+      "warnings": [],
+      "limitations": []
+    }
+  },
+  {
+    "fixture": "exposure-record.v1.valid",
+    "schema": "exposure-record.v1",
+    "record": {
+      "schema_version": "exposure-record.v1",
+      "created_at": "2026-09-08T01:00:00Z",
+      "source_id": "fixture-source",
+      "source_version": "fixture-v1",
+      "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "fixture",
+      "exposure_id": "fixture-id",
+      "story_family": "fixture",
+      "subject_id": "fixture-id",
+      "subject_type": "input",
+      "exposed_to": "fixture",
+      "event_type": "exposed",
+      "visibility_after": "development",
+      "release_or_generator_id": "fixture-id",
+      "session_id": "fixture-id",
+      "event_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "warnings": [],
+      "limitations": []
+    }
+  },
+  {
+    "fixture": "judge-release.v1.valid",
+    "schema": "judge-release.v1",
+    "record": {
+      "schema_version": "judge-release.v1",
+      "created_at": "2026-09-08T01:00:00Z",
+      "source_id": "fixture-source",
+      "source_version": "fixture-v1",
+      "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "fixture",
+      "judge_release_id": "judge_release_id__aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "constitution_id": "constitution_id__aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "calibration_release_id": "calibration_release_id__aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "constitution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "calibration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "runner_version": "fixture",
+      "runner_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "aggregator_version": "fixture",
+      "aggregator_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source_hashes": {
+        "native-rubric": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      },
+      "certification_report_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "certification_status": "DRAFT",
+      "activation_status": "INACTIVE",
+      "source_compatibility": "CURRENT",
+      "effective_at": "2026-09-08T01:00:00Z",
+      "frozen_bundle": true,
+      "warnings": [],
+      "limitations": []
+    }
+  },
+  {
+    "fixture": "match-result.v1.valid",
+    "schema": "match-result.v1",
+    "record": {
+      "schema_version": "match-result.v1",
+      "created_at": "2026-09-08T01:00:00Z",
+      "source_id": "fixture-source",
+      "source_version": "fixture-v1",
+      "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "fixture",
+      "match_result_id": "fixture-id",
+      "season_id": "season_id__aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "match_id": "fixture-id",
+      "candidate_a_id": "fixture-id",
+      "candidate_b_id": "fixture-id",
+      "judge_release_id": "judge_release_id__aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "outcome": "A_WIN",
+      "hard_gate_summary": [
+        "fixture"
+      ],
+      "evidence_refs": [
+        "fixture"
+      ],
+      "judge_transfers_coins": false,
+      "sealed": false,
+      "warnings": [],
+      "limitations": []
+    }
+  },
+  {
+    "fixture": "perturbation-provenance.v1.valid",
+    "schema": "perturbation-provenance.v1",
+    "record": {
+      "schema_version": "perturbation-provenance.v1",
+      "created_at": "2026-09-08T01:00:00Z",
+      "source_id": "fixture-source",
+      "source_version": "fixture-v1",
+      "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "fixture",
+      "perturbation_id": "fixture-id",
+      "story_family": "fixture",
+      "parent_artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "modified_artifact_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "exact_diff": {
+        "prefix_bytes": 24,
+        "suffix_bytes": 17,
+        "old_hex": "322e35",
+        "new_hex": "352e32"
+      },
+      "exact_diff_sha256": "660754026d53bc28840697171d9bb60f615f3c695caa016d69429688c137a937",
+      "scope": "criterion_specific",
+      "transformation": "fixture",
+      "seed": 1,
+      "targeted_criterion": "fixture",
+      "expected_local_effect": "fixture",
+      "verifier_result": "verified",
+      "synthetic": true,
+      "control_kind": "changed",
+      "warnings": [],
+      "limitations": []
+    }
+  },
+  {
+    "fixture": "promotion-policy.v1.valid",
+    "schema": "promotion-policy.v1",
+    "record": {
+      "schema_version": "promotion-policy.v1",
+      "created_at": "2026-09-08T01:00:00Z",
+      "source_id": "fixture-source",
+      "source_version": "fixture-v1",
+      "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "fixture",
+      "promotion_policy_id": "fixture-id",
+      "policy_version": "fixture",
+      "hard_gate_precedence": true,
+      "allow_no_promotion": true,
+      "require_incumbent_title_match": true,
+      "require_manual_promotion": true,
+      "require_rollback_target": true,
+      "quality_before_efficiency": true,
+      "auto_activation_allowed": false,
+      "warnings": [],
+      "limitations": []
+    }
+  },
+  {
+    "fixture": "reference-label.v1.valid",
+    "schema": "reference-label.v1",
+    "record": {
+      "schema_version": "reference-label.v1",
+      "created_at": "2026-09-08T01:00:00Z",
+      "source_id": "fixture-source",
+      "source_version": "fixture-v1",
+      "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "fixture",
+      "label_id": "fixture-id",
+      "label_version": 1,
+      "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "story_family": "fixture",
+      "criterion_scope": [
+        "S06.NUMBERS"
+      ],
+      "expected_result": "fixture",
+      "evidence_refs": [
+        "source-span:1"
+      ],
+      "verification_method": "model:proposal-only",
+      "verification_status": "proposed",
+      "label_origin": "ai_proposed",
+      "dependency_provenance": [
+        "model-a"
+      ],
+      "model_provenance": [
+        "model-a"
+      ],
+      "benchmark_eligibility": "development_only",
+      "synthetic": false,
+      "warnings": [],
+      "limitations": []
+    }
+  },
+  {
+    "fixture": "season-manifest.v1.valid",
+    "schema": "season-manifest.v1",
+    "record": {
+      "schema_version": "season-manifest.v1",
+      "created_at": "2026-09-08T01:00:00Z",
+      "source_id": "fixture-source",
+      "source_version": "fixture-v1",
+      "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "fixture",
+      "season_id": "season_id__aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "station_id": "06",
+      "role": "fixture",
+      "incumbent_champion_id": "fixture-id",
+      "candidate_ids": [
+        "fixture"
+      ],
+      "arena_pack_ids": [
+        "fixture"
+      ],
+      "judge_release_ids": [
+        "fixture"
+      ],
+      "runtime_profile_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "dataset_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "random_seed": 1,
+      "incumbent_in_title_match": true,
+      "producer_and_judge_coevolve": false,
+      "hidden_labels_exposed": false,
+      "warnings": [],
+      "limitations": []
+    }
+  },
+  {
+    "fixture": "verification-record.v1.valid",
+    "schema": "verification-record.v1",
+    "record": {
+      "schema_version": "verification-record.v1",
+      "created_at": "2026-09-08T01:00:00Z",
+      "source_id": "fixture-source",
+      "source_version": "fixture-v1",
+      "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "fixture",
+      "verification_id": "fixture-id",
+      "label_id": "fixture-id",
+      "label_version": 1,
+      "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "criterion_scope": [
+        "S06.NUMBERS"
+      ],
+      "synthetic": false,
+      "verification_method": "deterministic:number-span-equality",
+      "verification_status": "verified",
+      "outcome_code": "numeric_source_match",
+      "content_defect": false,
+      "verifier_id": "fixture-id",
+      "verifier_version": "fixture",
+      "verifier_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "evidence_refs": [
+        "source-span:1"
+      ],
+      "dependency_hashes": [
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "model_provenance": [],
+      "independence_class": "deterministic",
+      "warnings": [],
+      "limitations": []
+    }
+  },
+  {
+    "fixture": "reference-label.deterministic-verified.valid",
+    "schema": "reference-label.v1",
+    "record": {
+      "schema_version": "reference-label.v1",
+      "created_at": "2026-09-08T01:00:00Z",
+      "source_id": "fixture-source",
+      "source_version": "fixture-v1",
+      "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "fixture",
+      "label_id": "label-deterministic-1",
+      "label_version": 1,
+      "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "story_family": "fixture",
+      "criterion_scope": [
+        "S06.NUMBERS"
+      ],
+      "expected_result": "fixture",
+      "evidence_refs": [
+        "source-span:1"
+      ],
+      "verification_method": "deterministic:number-span-equality",
+      "verification_status": "verified",
+      "verifier_id": "fixture-verifier",
+      "verifier_version": "fixture-v1",
+      "verifier_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "label_origin": "deterministic_verified",
+      "dependency_provenance": [
+        "model-a"
+      ],
+      "model_provenance": [],
+      "benchmark_eligibility": "certification_eligible",
+      "synthetic": false,
+      "warnings": [],
+      "limitations": []
+    }
+  },
+  {
+    "fixture": "reference-label.ai-proposed-with-approval.valid",
+    "schema": "reference-label.v1",
+    "record": {
+      "schema_version": "reference-label.v1",
+      "created_at": "2026-09-08T01:00:00Z",
+      "source_id": "fixture-source",
+      "source_version": "fixture-v1",
+      "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "fixture",
+      "label_id": "fixture-id",
+      "label_version": 1,
+      "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "story_family": "fixture",
+      "criterion_scope": [
+        "S06.NUMBERS"
+      ],
+      "expected_result": "fixture",
+      "evidence_refs": [
+        "source-span:1"
+      ],
+      "verification_method": "model:proposal-only",
+      "verification_status": "proposed",
+      "label_origin": "ai_proposed",
+      "dependency_provenance": [
+        "model-a"
+      ],
+      "model_provenance": [
+        "model-a"
+      ],
+      "benchmark_eligibility": "development_only",
+      "synthetic": false,
+      "warnings": [],
+      "limitations": [],
+      "approved_by": "owner"
+    }
+  }
+]

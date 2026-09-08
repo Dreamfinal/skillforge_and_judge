@@ -1,0 +1,6 @@
+{
+  "capsule_id": "fixture-capsule-001",
+  "items": ["alpha", "beta"],
+  "schema_version": "fixture-manifest.v1",
+  "sealed": true
+}

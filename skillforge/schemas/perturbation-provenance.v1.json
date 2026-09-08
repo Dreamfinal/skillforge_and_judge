@@ -1,0 +1,125 @@
+{
+  "schema_name": "perturbation-provenance.v1",
+  "contract_version": 1,
+  "required_fields": [
+    "schema_version",
+    "created_at",
+    "source_id",
+    "source_version",
+    "source_sha256",
+    "status",
+    "perturbation_id",
+    "story_family",
+    "parent_artifact_sha256",
+    "modified_artifact_sha256",
+    "exact_diff",
+    "exact_diff_sha256",
+    "scope",
+    "transformation",
+    "seed",
+    "targeted_criterion",
+    "expected_local_effect",
+    "verifier_result",
+    "synthetic",
+    "control_kind"
+  ],
+  "identity_fields": [
+    "perturbation_id",
+    "story_family"
+  ],
+  "fields": {
+    "control_kind": {
+      "type": "string",
+      "enum": [
+        "changed",
+        "unchanged",
+        "meaning_preserving"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
+    },
+    "exact_diff": {
+      "type": "object"
+    },
+    "exact_diff_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "expected_local_effect": {
+      "type": "string"
+    },
+    "limitations": {
+      "type": "array",
+      "items": "string"
+    },
+    "modified_artifact_sha256": {
+      "type": "string",
+      "pattern": "^(unknown|[0-9a-f]{64})$"
+    },
+    "parent_artifact_sha256": {
+      "type": "string",
+      "pattern": "^(unknown|[0-9a-f]{64})$"
+    },
+    "perturbation_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "perturbation-provenance.v1"
+    },
+    "scope": {
+      "type": "string",
+      "const": "criterion_specific"
+    },
+    "seed": {
+      "type": "integer"
+    },
+    "source_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^(unknown|[0-9a-f]{64})$"
+    },
+    "source_version": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "story_family": {
+      "type": "string"
+    },
+    "synthetic": {
+      "type": "boolean",
+      "const": true
+    },
+    "targeted_criterion": {
+      "type": "string"
+    },
+    "transformation": {
+      "type": "string"
+    },
+    "verifier_result": {
+      "type": "string",
+      "enum": [
+        "verified",
+        "rejected",
+        "undetermined"
+      ]
+    },
+    "warnings": {
+      "type": "array",
+      "items": "string"
+    }
+  },
+  "allow_extra_fields": false,
+  "rules": [
+    "SF-JUDGE-025",
+    "SF-JUDGE-026"
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "schema_name": "attribution.v1",
+  "contract_version": 1,
+  "required_fields": [
+    "schema_version",
+    "created_at",
+    "source_id",
+    "source_version",
+    "source_sha256",
+    "status",
+    "attribution_id",
+    "defect_id",
+    "occurrence_id",
+    "detected_at",
+    "first_observed_at",
+    "origin_station",
+    "origin_role",
+    "expected_catcher_station",
+    "expected_catcher_role",
+    "cause_type",
+    "confidence_level",
+    "confidence_method",
+    "evidence_refs",
+    "producer_defect",
+    "qc_escape"
+  ],
+  "identity_fields": [
+    "attribution_id",
+    "defect_id",
+    "occurrence_id"
+  ],
+  "fields": {
+    "attribution_id": {
+      "type": "string",
+      "pattern": "^attribution_id__[0-9a-f]{64}$"
+    },
+    "cause_type": {
+      "type": "string",
+      "enum": [
+        "introduced",
+        "inherited",
+        "integration",
+        "undetermined"
+      ]
+    },
+    "confidence_level": {
+      "type": "string",
+      "enum": [
+        "high",
+        "medium",
+        "low",
+        "undetermined"
+      ]
+    },
+    "confidence_method": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
+    },
+    "defect_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "detected_at": {
+      "type": "string"
+    },
+    "evidence_refs": {
+      "type": "array"
+    },
+    "expected_catcher_role": {
+      "type": "string"
+    },
+    "expected_catcher_station": {
+      "type": "string",
+      "pattern": "^(0[1-9]|high_council|system|undetermined)$"
+    },
+    "first_observed_at": {
+      "type": "string"
+    },
+    "limitations": {
+      "type": "array",
+      "items": "string"
+    },
+    "occurrence_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "origin_role": {
+      "type": "string"
+    },
+    "origin_station": {
+      "type": "string",
+      "pattern": "^(0[1-9]|high_council|system|undetermined)$"
+    },
+    "producer_defect": {
+      "type": "boolean"
+    },
+    "qc_escape": {
+      "type": "boolean"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "attribution.v1"
+    },
+    "source_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^(unknown|[0-9a-f]{64})$"
+    },
+    "source_version": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "warnings": {
+      "type": "array",
+      "items": "string"
+    }
+  },
+  "allow_extra_fields": false,
+  "rules": [
+    "SF-JUDGE-007",
+    "SF-JUDGE-008",
+    "SF-JUDGE-009",
+    "SF-JUDGE-021"
+  ]
+}

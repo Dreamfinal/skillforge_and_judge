@@ -1,0 +1,223 @@
+{
+  "schema_version": "skillforge.judge-certification-acceptance-policy.v1",
+  "policy_id": "sf-j5-certification-acceptance.company-news.v1",
+  "policy_version": "0.1.0-proposed",
+  "task_id": "SF-J5-T00",
+  "status": "PROPOSED_NOT_APPROVED",
+  "active": false,
+  "certification_effect": "NOT_CERTIFIED",
+  "authority_rule_ids": [
+    "SF-JUDGE-019",
+    "SF-JUDGE-025",
+    "SF-JUDGE-026",
+    "SF-JUDGE-027",
+    "SF-JUDGE-028"
+  ],
+  "numeric_provenance": {
+    "origin": "AI_PROPOSED_ENGINEERING_VALUES",
+    "owner_approved": false,
+    "owner_approval_reference": null,
+    "evidence_basis": "Development-label mechanics only; no live Judge calibration or accuracy benchmark has been run.",
+    "known_fixture_coverage": {"real": 0, "synthetic": 5},
+    "usable_for_live_certification": false
+  },
+  "policy_semantics": {
+    "hard_gates_precede_aggregate_score": true,
+    "all_abstain_result": "FAIL_COVERAGE",
+    "out_of_scope_result": "OUT_OF_SCOPE_BLOCK",
+    "insufficient_evidence_result": "ABSTAIN_NO_PASS",
+    "judge_error_result": "OPERATIONAL_ERROR_NO_CANDIDATE_PENALTY",
+    "pending_or_missing_evidence_result": "FAIL_CLOSED"
+  },
+  "evaluation_contract": {
+    "missing_required_numeric_field": "POLICY_INVALID_NO_DEFAULT",
+    "unknown_profile": "OUT_OF_SCOPE_BLOCK",
+    "unknown_metric": "POLICY_INVALID_NO_DEFAULT",
+    "synthetic_mock_is_accuracy_certification": false,
+    "decision_order": [
+      "policy_identity",
+      "scope",
+      "hard_gates",
+      "label_eligibility",
+      "coverage",
+      "accuracy_and_consistency",
+      "audit_and_renewal",
+      "allowed_actions",
+      "activation_approval"
+    ],
+    "required_numeric_threshold_fields": [
+      "critical_false_pass_rate_max",
+      "false_fail_rate_max",
+      "criterion_alignment_rate_min",
+      "pairwise_alignment_rate_min",
+      "repeat_consistency_rate_min",
+      "decisive_coverage_rate_min",
+      "operational_error_rate_max",
+      "minimum_independent_story_families",
+      "minimum_cases_per_required_subgroup",
+      "minimum_real_independent_story_families",
+      "minimum_real_case_fraction",
+      "synthetic_case_fraction_max"
+    ]
+  },
+  "label_eligibility": {
+    "certification_truth_origins": ["owner_confirmed", "adjudicated", "deterministic_verified"],
+    "forbidden_as_certification_truth": ["ai_proposed", "model_majority_only", "candidate_self_label"],
+    "same_judge_generated_label_forbidden": true,
+    "deterministic_verified_must_be_criterion_scoped": true,
+    "verification_status_required": "VERIFIED",
+    "hidden_label_exposure_blocks_hidden_use": true
+  },
+  "certificate_contract": {
+    "required_scope_fields": ["family", "station_role", "genre", "locale", "modality"],
+    "required_scope_detail_fields": ["supported_criteria", "evidence_conditions", "runtime_profile"],
+    "wildcard_scope_allowed": false,
+    "title_match_action": "TITLE_MATCH_JUDGMENT",
+    "allowed_actions_by_profile": {
+      "proof_only": ["CERTIFICATION_EVIDENCE_CHECK"],
+      "editorial": ["CERTIFICATION_EVALUATION", "TITLE_MATCH_JUDGMENT"]
+    },
+    "activation_action_is_certificate_action": false,
+    "scope_mismatch": "OUT_OF_SCOPE_BLOCK"
+  },
+  "profiles": {
+    "proof_only": {
+      "capability_class": "deterministic_or_structured_criterion_scoped_proof",
+      "thresholds": {
+        "critical_false_pass_rate_max": 0.0,
+        "false_fail_rate_max": 0.02,
+        "criterion_alignment_rate_min": 0.98,
+        "pairwise_alignment_rate_min": 0.95,
+        "repeat_consistency_rate_min": 0.99,
+        "decisive_coverage_rate_min": 0.98,
+        "operational_error_rate_max": 0.01,
+        "minimum_independent_story_families": 20,
+        "minimum_cases_per_required_subgroup": 5,
+        "minimum_real_independent_story_families": 10,
+        "minimum_real_case_fraction": 0.50,
+        "synthetic_case_fraction_max": 0.50
+      },
+      "subgroup_requirements": {
+        "dimensions": ["criterion", "genre", "locale"],
+        "required_only_when_in_scope": true,
+        "missing_subgroup_result": "SCOPE_NARROW_OR_INCONCLUSIVE"
+      },
+      "audit_renewal_expiry": {
+        "minimum_random_sample_rate": 0.02,
+        "minimum_random_sample_decisions": 20,
+        "risk_queue_review_fraction": 1.0,
+        "renewal_interval_days": 90,
+        "max_decisions_between_renewal": 1000,
+        "certificate_expiry_days": 180,
+        "human_review_budget_minutes": 120,
+        "on_unmet_audit_coverage": "PENDING_BLOCK_RENEWAL_OR_SCOPE_EXPANSION",
+        "on_budget_exhausted": "PENDING_NO_CONVENIENT_REPLACEMENT"
+      },
+      "drift_thresholds": {
+        "critical_false_pass_count_pause_at": 1,
+        "random_audit_mismatch_rate_max": 0.02,
+        "decisive_coverage_drop_absolute_max": 0.05,
+        "operational_error_rate_pause_at": 0.02,
+        "source_hash_change": "OUTDATED",
+        "new_domain_or_locale": "REQUIRE_SCOPE_REVIEW"
+      },
+      "benchmark_refresh": {
+        "minimum_fresh_independent_family_fraction_per_renewal": 0.25,
+        "exposed_family_fraction_refresh_at": 0.10
+      }
+    },
+    "editorial": {
+      "capability_class": "human_judgment_or_full_editorial_quality",
+      "thresholds": {
+        "critical_false_pass_rate_max": 0.0,
+        "false_fail_rate_max": 0.08,
+        "criterion_alignment_rate_min": 0.92,
+        "pairwise_alignment_rate_min": 0.90,
+        "repeat_consistency_rate_min": 0.96,
+        "decisive_coverage_rate_min": 0.90,
+        "operational_error_rate_max": 0.02,
+        "minimum_independent_story_families": 60,
+        "minimum_cases_per_required_subgroup": 10,
+        "minimum_real_independent_story_families": 48,
+        "minimum_real_case_fraction": 0.80,
+        "synthetic_case_fraction_max": 0.20
+      },
+      "subgroup_requirements": {
+        "dimensions": ["criterion", "genre", "locale", "station_role"],
+        "required_only_when_in_scope": true,
+        "missing_subgroup_result": "SCOPE_NARROW_OR_INCONCLUSIVE"
+      },
+      "audit_renewal_expiry": {
+        "minimum_random_sample_rate": 0.05,
+        "minimum_random_sample_decisions": 50,
+        "risk_queue_review_fraction": 1.0,
+        "renewal_interval_days": 30,
+        "max_decisions_between_renewal": 500,
+        "certificate_expiry_days": 60,
+        "human_review_budget_minutes": 480,
+        "on_unmet_audit_coverage": "PENDING_BLOCK_RENEWAL_OR_SCOPE_EXPANSION",
+        "on_budget_exhausted": "PENDING_NO_CONVENIENT_REPLACEMENT"
+      },
+      "drift_thresholds": {
+        "critical_false_pass_count_pause_at": 1,
+        "random_audit_mismatch_rate_max": 0.05,
+        "decisive_coverage_drop_absolute_max": 0.05,
+        "operational_error_rate_pause_at": 0.03,
+        "source_hash_change": "OUTDATED",
+        "new_domain_or_locale": "REQUIRE_SCOPE_REVIEW"
+      },
+      "benchmark_refresh": {
+        "minimum_fresh_independent_family_fraction_per_renewal": 0.40,
+        "exposed_family_fraction_refresh_at": 0.05
+      }
+    }
+  },
+  "audit_sampling_contract": {
+    "population_frame": "All eligible in-scope decisions since the previous renewal boundary.",
+    "random_frame_must_include": ["high_confidence_pass", "high_confidence_fail", "lower_confidence_pass", "lower_confidence_fail"],
+    "risk_queue_triggers": ["critical_finding", "panel_disagreement", "new_domain", "new_locale", "missing_evidence", "clean_work_rejected"],
+    "risk_queue_is_separate_from_population_estimate": true,
+    "missing_human_response": "PENDING_NOT_APPROVED",
+    "convenient_replacement_allowed": false,
+    "inclusion_probability_and_seed_required": true
+  },
+  "benchmark_reuse_refresh": {
+    "story_family_is_independence_unit": true,
+    "synthetic_descendants_add_independent_family": false,
+    "multilocale_revision_same_story_adds_independent_family": false,
+    "max_scoring_attempts_same_frozen_release_without_adaptation": 2,
+    "max_adaptive_reuse_after_judge_or_policy_change": 0,
+    "hidden_label_exposure_requires_family_retirement": true,
+    "retired_hidden_case_becomes": "LEARNING_OR_REGRESSION_ONLY",
+    "refresh_requires_independent_families": true,
+    "contamination_uncertainty_must_be_reported": true
+  },
+  "real_synthetic_coverage": {
+    "separate_denominators_required": true,
+    "synthetic_mechanics_can_satisfy_live_accuracy": false,
+    "current_development_fixture_status": "MECHANICS_ONLY_NOT_ACCURACY_CERTIFICATION",
+    "no_current_profile_live_eligible_from_fixture_only_evidence": true
+  },
+  "activation_gate": {
+    "explicit_owner_approval_required": true,
+    "approval_reference_required": true,
+    "approved_policy_status_required": "APPROVED_FROZEN",
+    "certificate_status_required": ["PROVISIONAL_CERTIFIED", "CERTIFIED"],
+    "policy_proposal_cannot_activate": true,
+    "certificate_cannot_self_activate": true,
+    "missing_approval_reference_result": "BLOCK_ACTIVATION"
+  },
+  "workload_guardrails": {
+    "human_minutes_are_reported_evidence": true,
+    "reduced_review_requires_fresh_independent_audit": true,
+    "queue_backlog_status_required": true,
+    "missing_workload_data": "UNAVAILABLE_NOT_ZERO",
+    "workload_savings_cannot_override_quality_or_coverage": true
+  },
+  "limitations": [
+    "All numerical values in this file are proposed engineering values, not owner-approved thresholds.",
+    "Current verified fixtures contain no real certification cases; real Judge accuracy remains unmeasured.",
+    "This policy does not activate a Judge Release, issue a certificate, authorize Title Match, or modify any native rubric/business rule.",
+    "T06 audit and T03 metrics must produce independent evidence before T04 can evaluate a live certificate under an approved policy."
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "schema_name": "skillforge.judge-constitution.compiled.v1",
+  "compiler_version": "sf-j1-t02.v1",
+  "status": "structured_contract",
+  "required_top_level": [
+    "schema_version",
+    "compiler_version",
+    "family",
+    "constitution_version",
+    "source_snapshot",
+    "status",
+    "active",
+    "fitness_scope",
+    "criteria_order",
+    "scoring",
+    "genre_applicability",
+    "standards_source_map",
+    "calibration_boundary",
+    "native_s06_boundary",
+    "provenance",
+    "limitations"
+  ],
+  "required_criterion_fields": [
+    "criterion_id",
+    "semantic_name",
+    "scope",
+    "max_score",
+    "observable_checks",
+    "behavioral_anchors",
+    "applicability",
+    "examples",
+    "evidence_requirement",
+    "conflict_exception_rule",
+    "authority_status",
+    "admission_status",
+    "source_provenance"
+  ],
+  "required_source_provenance_fields": [
+    "source_id",
+    "source_version",
+    "source_sha256",
+    "source_section",
+    "source_cells"
+  ],
+  "standards_source_map_fields": [
+    "scope",
+    "source ID/version/hash",
+    "source section/cell",
+    "observable checks",
+    "worked/pass/fail/borderline examples when explicitly present",
+    "evidence requirement",
+    "conflict/exception rule",
+    "authority/admission status"
+  ],
+  "company_news_constraints": {
+    "criterion_count": 15,
+    "criterion_max_total": 100,
+    "gatekeeper_count": 7,
+    "gatekeepers_are_score_caps_not_invented_hard_fails": true,
+    "unresolved_conflicts_must_be_excluded": true,
+    "ai_proposed_is_not_authority": true,
+    "native_s06_override_allowed": false,
+    "compiler_activation_allowed": false
+  },
+  "phase_1_release_envelope": "constitution-release.v1",
+  "rules": [
+    "SF-JUDGE-003",
+    "SF-JUDGE-010",
+    "SF-JUDGE-016",
+    "SF-JUDGE-024",
+    "INV-JUDGE-001",
+    "INV-JUDGE-007"
+  ]
+}

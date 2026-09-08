@@ -1,0 +1,118 @@
+{
+  "schema_name": "audit-result.v1",
+  "contract_version": 1,
+  "required_fields": [
+    "schema_version",
+    "created_at",
+    "source_id",
+    "source_version",
+    "source_sha256",
+    "status",
+    "audit_result_id",
+    "audit_selection_id",
+    "case_id",
+    "reviewer_id",
+    "first_pass_verdict",
+    "first_pass_locked",
+    "first_pass_locked_at",
+    "ai_suggestion_seen_before_lock",
+    "final_verdict",
+    "evidence_refs",
+    "corrections",
+    "completion_status",
+    "sampling_weight"
+  ],
+  "identity_fields": [
+    "audit_result_id",
+    "audit_selection_id",
+    "case_id"
+  ],
+  "fields": {
+    "ai_suggestion_seen_before_lock": {
+      "type": "boolean",
+      "const": false
+    },
+    "audit_result_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "audit_selection_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "case_id": {
+      "type": "string",
+      "pattern": "^case_id__[0-9a-f]{64}$"
+    },
+    "completion_status": {
+      "type": "string",
+      "enum": [
+        "completed",
+        "abstained",
+        "invalid",
+        "amended"
+      ]
+    },
+    "corrections": {
+      "type": "array"
+    },
+    "created_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
+    },
+    "evidence_refs": {
+      "type": "array"
+    },
+    "final_verdict": {
+      "type": "string"
+    },
+    "first_pass_locked": {
+      "type": "boolean",
+      "const": true
+    },
+    "first_pass_locked_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
+    },
+    "first_pass_verdict": {
+      "type": "string"
+    },
+    "limitations": {
+      "type": "array",
+      "items": "string"
+    },
+    "reviewer_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "sampling_weight": {
+      "type": "number"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "audit-result.v1"
+    },
+    "source_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^(unknown|[0-9a-f]{64})$"
+    },
+    "source_version": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "warnings": {
+      "type": "array",
+      "items": "string"
+    }
+  },
+  "allow_extra_fields": false,
+  "rules": [
+    "SF-JUDGE-027"
+  ]
+}

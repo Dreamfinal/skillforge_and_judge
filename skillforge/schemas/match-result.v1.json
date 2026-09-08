@@ -1,0 +1,114 @@
+{
+  "schema_name": "match-result.v1",
+  "contract_version": 1,
+  "required_fields": [
+    "schema_version",
+    "created_at",
+    "source_id",
+    "source_version",
+    "source_sha256",
+    "status",
+    "match_result_id",
+    "season_id",
+    "match_id",
+    "candidate_a_id",
+    "candidate_b_id",
+    "judge_release_id",
+    "outcome",
+    "hard_gate_summary",
+    "evidence_refs",
+    "judge_transfers_coins",
+    "sealed"
+  ],
+  "identity_fields": [
+    "match_result_id",
+    "season_id",
+    "match_id"
+  ],
+  "fields": {
+    "candidate_a_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "candidate_b_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "created_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
+    },
+    "evidence_refs": {
+      "type": "array"
+    },
+    "hard_gate_summary": {
+      "type": "array"
+    },
+    "judge_release_id": {
+      "type": "string",
+      "pattern": "^judge_release_id__[0-9a-f]{64}$"
+    },
+    "judge_transfers_coins": {
+      "type": "boolean",
+      "const": false
+    },
+    "limitations": {
+      "type": "array",
+      "items": "string"
+    },
+    "match_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "match_result_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "A_WIN",
+        "B_WIN",
+        "TIE",
+        "BOTH_FAIL",
+        "BOTH_CRITICAL_FAIL",
+        "INCONCLUSIVE",
+        "OPERATIONAL_ERROR"
+      ]
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "match-result.v1"
+    },
+    "sealed": {
+      "type": "boolean"
+    },
+    "season_id": {
+      "type": "string",
+      "pattern": "^season_id__[0-9a-f]{64}$"
+    },
+    "source_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^(unknown|[0-9a-f]{64})$"
+    },
+    "source_version": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "warnings": {
+      "type": "array",
+      "items": "string"
+    }
+  },
+  "allow_extra_fields": false,
+  "rules": [
+    "SF-JUDGE-017",
+    "INV-ARENA-004"
+  ]
+}

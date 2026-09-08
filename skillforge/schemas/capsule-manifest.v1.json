@@ -1,0 +1,95 @@
+{
+  "schema_name": "capsule-manifest.v1",
+  "contract_version": 1,
+  "required_fields": [
+    "schema_version",
+    "created_at",
+    "source_id",
+    "source_version",
+    "source_sha256",
+    "status",
+    "capsule_id",
+    "station_id",
+    "case_ids",
+    "object_hashes",
+    "capture_session_id",
+    "sealed",
+    "immutable_after_seal",
+    "coverage_status"
+  ],
+  "identity_fields": [
+    "capsule_id",
+    "station_id"
+  ],
+  "fields": {
+    "capsule_id": {
+      "type": "string",
+      "pattern": "^capsule_id__[0-9a-f]{64}$"
+    },
+    "capture_session_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "case_ids": {
+      "type": "array"
+    },
+    "coverage_status": {
+      "type": "string",
+      "enum": [
+        "complete",
+        "partial",
+        "gap",
+        "unknown"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
+    },
+    "immutable_after_seal": {
+      "type": "boolean",
+      "const": true
+    },
+    "limitations": {
+      "type": "array",
+      "items": "string"
+    },
+    "object_hashes": {
+      "type": "array"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "capsule-manifest.v1"
+    },
+    "sealed": {
+      "type": "boolean"
+    },
+    "source_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^(unknown|[0-9a-f]{64})$"
+    },
+    "source_version": {
+      "type": "string"
+    },
+    "station_id": {
+      "type": "string",
+      "pattern": "^(0[1-9]|high_council|system|undetermined)$"
+    },
+    "status": {
+      "type": "string"
+    },
+    "warnings": {
+      "type": "array",
+      "items": "string"
+    }
+  },
+  "allow_extra_fields": false,
+  "rules": [
+    "SF-DESIGN-P20",
+    "SF-DESIGN-P21"
+  ]
+}

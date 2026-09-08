@@ -1,0 +1,101 @@
+{
+  "schema_name": "candidate.v1",
+  "contract_version": 1,
+  "required_fields": [
+    "schema_version",
+    "created_at",
+    "source_id",
+    "source_version",
+    "source_sha256",
+    "status",
+    "candidate_id",
+    "season_id",
+    "station_id",
+    "role",
+    "parent_champion_id",
+    "overlay_sha256",
+    "mutation_hypothesis",
+    "mutation_budget",
+    "permanent_skill_write_allowed",
+    "self_scoring_allowed"
+  ],
+  "identity_fields": [
+    "candidate_id",
+    "season_id",
+    "station_id"
+  ],
+  "fields": {
+    "candidate_id": {
+      "type": "string",
+      "pattern": "^candidate_id__[0-9a-f]{64}$"
+    },
+    "created_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
+    },
+    "limitations": {
+      "type": "array",
+      "items": "string"
+    },
+    "mutation_budget": {
+      "type": "integer"
+    },
+    "mutation_hypothesis": {
+      "type": "string"
+    },
+    "overlay_sha256": {
+      "type": "string",
+      "pattern": "^(unknown|[0-9a-f]{64})$"
+    },
+    "parent_champion_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "permanent_skill_write_allowed": {
+      "type": "boolean",
+      "const": false
+    },
+    "role": {
+      "type": "string"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "candidate.v1"
+    },
+    "season_id": {
+      "type": "string",
+      "pattern": "^season_id__[0-9a-f]{64}$"
+    },
+    "self_scoring_allowed": {
+      "type": "boolean",
+      "const": false
+    },
+    "source_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^(unknown|[0-9a-f]{64})$"
+    },
+    "source_version": {
+      "type": "string"
+    },
+    "station_id": {
+      "type": "string",
+      "pattern": "^(0[1-9]|high_council|system|undetermined)$"
+    },
+    "status": {
+      "type": "string"
+    },
+    "warnings": {
+      "type": "array",
+      "items": "string"
+    }
+  },
+  "allow_extra_fields": false,
+  "rules": [
+    "SF-DESIGN-P10",
+    "INV-ARENA-002"
+  ]
+}

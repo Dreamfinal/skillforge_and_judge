@@ -1,0 +1,28 @@
+{
+  "schema_version": "skillforge-judge-source-manifest.v1",
+  "judge_family": "broker-review",
+  "status": "imported_source_not_active_judge",
+  "imported_at": "2026-09-05",
+  "source_archive": {
+    "original_name": "กรรมการ ข่าว.zip",
+    "size_bytes": 1657877,
+    "sha256": "da6471243715b071b215ec0d3c83cabb1e2bdbd504c515f6dd8f729dad877e29"
+  },
+  "files": [
+    {
+      "path": "original/Broker_Review_Scorecard_AI_Ready_v1.xlsx",
+      "size_bytes": 22748,
+      "sha256": "596b6793f2d179a5c91cc770567ec6b08adb0f0c8509ded0c822efec66d6e5cc"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 1443,
+      "sha256": "9344e8e5c15ba46867fd689868ea8af27f2ac62d961486d2124ac57e690e8f68"
+    },
+    {
+      "path": "source_bundle.zip",
+      "size_bytes": 22548,
+      "sha256": "449872e980c77155623a4134ea4921b1bbaf7349748201904ec11795fc085a40"
+    }
+  ]
+}

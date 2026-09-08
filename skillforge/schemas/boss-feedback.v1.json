@@ -1,0 +1,153 @@
+{
+  "schema_name": "boss-feedback.v1",
+  "contract_version": 1,
+  "required_fields": [
+    "schema_version",
+    "created_at",
+    "source_id",
+    "source_version",
+    "source_sha256",
+    "status",
+    "boss_review_id",
+    "case_id",
+    "feedback_version",
+    "scope",
+    "verdict",
+    "actor",
+    "blind_lock_sha256",
+    "first_pass_abstained",
+    "first_pass_locked_at",
+    "ai_recommendation_revealed",
+    "criterion_refs",
+    "evidence_refs",
+    "rationale",
+    "feedback_origin",
+    "explicit_owner_confirmation",
+    "confirmation_status",
+    "feedback_text"
+  ],
+  "identity_fields": [
+    "boss_review_id",
+    "case_id",
+    "feedback_version"
+  ],
+  "fields": {
+    "actor": {
+      "type": "string"
+    },
+    "blind_lock_sha256": {
+      "type": "string",
+      "pattern": "^(unknown|[0-9a-f]{64})$"
+    },
+    "boss_review_id": {
+      "type": "string",
+      "pattern": "^boss_review_id__[0-9a-f]{64}$"
+    },
+    "case_id": {
+      "type": "string",
+      "pattern": "^case_id__[0-9a-f]{64}$"
+    },
+    "created_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
+    },
+    "ai_recommendation_revealed": {
+      "type": "boolean"
+    },
+    "ai_recommendation_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "confirmation_status": {
+      "type": "string",
+      "enum": ["pending_confirmation", "owner_confirmed"]
+    },
+    "confirmed_by": {
+      "type": "string"
+    },
+    "criterion_refs": {
+      "type": "array"
+    },
+    "evidence_refs": {
+      "type": "array"
+    },
+    "explicit_owner_confirmation": {
+      "type": "boolean"
+    },
+    "feedback_origin": {
+      "type": "string",
+      "enum": ["owner_entered", "ai_proposed"]
+    },
+    "feedback_text": {
+      "type": "string"
+    },
+    "feedback_version": {
+      "type": "integer"
+    },
+    "first_pass_abstained": {
+      "type": "boolean"
+    },
+    "first_pass_locked_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
+    },
+    "first_pass_verdict": {
+      "type": "string"
+    },
+    "limitations": {
+      "type": "array",
+      "items": "string"
+    },
+    "previous_boss_review_id": {
+      "type": "string",
+      "pattern": "^boss_review_id__[0-9a-f]{64}$"
+    },
+    "rationale": {
+      "type": "string"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "boss-feedback.v1"
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "case_specific",
+        "calibration_candidate",
+        "policy_candidate",
+        "attribution_correction"
+      ]
+    },
+    "source_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^(unknown|[0-9a-f]{64})$"
+    },
+    "source_version": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "target_attribution_id": {
+      "type": "string",
+      "pattern": "^attribution_id__[0-9a-f]{64}$"
+    },
+    "verdict": {
+      "type": "string"
+    },
+    "warnings": {
+      "type": "array",
+      "items": "string"
+    }
+  },
+  "allow_extra_fields": false,
+  "rules": [
+    "SF-JUDGE-011",
+    "SF-CTRL-006",
+    "SF-CTRL-007"
+  ]
+}

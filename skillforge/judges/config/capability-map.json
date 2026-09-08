@@ -1,0 +1,447 @@
+{
+  "schema_version": "skillforge.judge-capability-map.v1",
+  "task_id": "SF-J3-T00",
+  "family": "high-council/company-news",
+  "status": "DETERMINISTIC_COVERAGE_MAP_NOT_CERTIFICATION",
+  "active": false,
+  "certified": false,
+  "source_snapshot": "company-news-v1",
+  "sources": {
+    "source_manifest": {
+      "path": "skillforge/judges/source/company-news-v1/source_manifest.json",
+      "sha256": "f512597e5d0ff0c9682d37cf12472fef7c8a2d163d1e0d50e6e83db23ac3d412",
+      "verified_files": 11
+    },
+    "scorecard_v3": {
+      "path": "skillforge/judges/source/company-news-v1/original/News_Writing_Scorecard_AI_Ready_v3.xlsx",
+      "sha256": "6494aceff31bad51139eb6cb724980fa7e03bc27167ad190e97feb2325c8d005",
+      "authority": "company_news_article_rubric_and_score_caps_only"
+    },
+    "calibration_notes": {
+      "path": "skillforge/judges/source/company-news-v1/calibration_notes.md",
+      "sha256": "d510ec5a058e178b67f875be080fce2d4fbd61e1bf10b0afac24feb96ff06af0",
+      "authority": "calibration_evidence_with_pending_items_not_automatic_policy"
+    },
+    "scoring_workflow": {
+      "path": "skillforge/judges/source/company-news-v1/scoring_workflow.md",
+      "sha256": "bf606f1accb426faca98062e09e86cdb25e1bea806ace9e0b19f4b2170958250",
+      "authority": "historical_workflow_evidence_not_automatic_policy"
+    },
+    "source_map": {
+      "path": "skillforge/judges/mappings/company-news-v1/source_map.json",
+      "sha256": "0bef887791d8086b95ca2f18dee49ab5a15bc606c34105746fe291ea87f9db75",
+      "status": "proposal_pending_owner_approval"
+    },
+    "label_provenance": {
+      "path": "skillforge/judges/mappings/company-news-v1/label_provenance.json",
+      "sha256": "5325439bad9ab818eaf63d1ae30f85752af98056897f74f846bb51d97c1555bb",
+      "status": "proposal_pending_owner_approval"
+    },
+    "compiled_constitution": {
+      "path": "skillforge/judges/constitutions/company-news-v1/compiled.json",
+      "sha256": "253d520ca1b2411afc74bf056542ecca4ddb0f39d921b10844876e3e124c9fca",
+      "status": "COMPILED_PROPOSAL_NOT_ACTIVE"
+    },
+    "native_s06": {
+      "path": "06-translator/docs/agent-tool/03 Editor QC/มาตราฐานการตรวจงานแปล.md",
+      "sha256": "b1156af8e406064fb08f60e11c6a2bff690159185900f73515b8a9e3f691eae3",
+      "authority": "local/station-06_fitness_for_handoff_only"
+    }
+  },
+  "coverage_status_semantics": {
+    "SOURCE_BACKED": "Authoritative source text exists for this capability; this is source coverage, not a PASS verdict or certification.",
+    "SOURCE_BACKED_GENRE_CONDITIONED": "Source coverage exists but interpretation depends on the source-declared genre context; not a universal rule.",
+    "SOURCE_BACKED_LOCAL_ONLY": "Source coverage exists only for the named Local Chamber boundary and cannot be used as Company High Council scoring authority.",
+    "PENDING": "Required capability lacks an approved authoritative rule or an owner decision; it cannot be treated as supported.",
+    "OUT_OF_SCOPE": "This capability is outside the currently supported Company News article rubric scope; out-of-scope is never PASS.",
+    "UNSUPPORTED": "No admissible authoritative source is available for this capability in the current snapshot; unsupported is never PASS."
+  },
+  "coverage_domains": {
+    "article_rubric": {
+      "coverage_status": "SOURCE_BACKED",
+      "source": "scorecard_v3",
+      "claim": "Company News article criteria, Story Profile, source score caps, grade scale, and X-Factor semantics are source-backed only within article modality."
+    },
+    "image_visual": {
+      "coverage_status": "OUT_OF_SCOPE",
+      "source": null,
+      "claim": "No approved Company News image scoring source or visual compatibility weight is present in this source snapshot."
+    },
+    "cross_modal_package": {
+      "coverage_status": "PENDING",
+      "source": null,
+      "claim": "High Council article-image-alt-caption/package integration requires an approved source rule before decisive scoring."
+    },
+    "locale_certification": {
+      "coverage_status": "PENDING",
+      "source": null,
+      "claim": "The scorecard does not declare certified locales; absence of observed failure does not create locale support."
+    },
+    "accuracy_certification": {
+      "coverage_status": "PENDING",
+      "source": null,
+      "claim": "Deterministic mapping mechanics do not constitute real Judge accuracy certification."
+    }
+  },
+  "story_profile": {
+    "capability_id": "HC-ARTICLE-STORY-PROFILE",
+    "required_capability": "Story Profile, Core Claim, Evidence Burden, Source Map, Right of Reply, Quantitative Risk, Time/Forecast status, and evaluator limitations",
+    "authority": {
+      "source_id": "scorecard_v3",
+      "source_cells": "Story Profile!A2:B9"
+    },
+    "modality": "article_text",
+    "genre_applicability": {
+      "coverage_status": "SOURCE_BACKED",
+      "story_types": ["Straight News", "Analysis", "Investigative", "Fact-check", "Opinion", "Market-Service", "Feature"]
+    },
+    "locale_applicability": {
+      "coverage_status": "PENDING",
+      "supported_locales": [],
+      "note": "No locale certification is declared by Story Profile."
+    },
+    "coverage_status": "SOURCE_BACKED",
+    "pilot_use": "Required setup for Station 06 relative article publication regression.",
+    "limitations": "Story Profile establishes article context only; it does not certify image/package modalities or locale accuracy."
+  },
+  "article_capabilities": [
+    {
+      "capability_id": "HC-ARTICLE-A1",
+      "required_capability": "Added Value & Verification",
+      "authority": {"source_id": "scorecard_v3", "criterion_id": "A1", "source_cells": "Scoring Spec!B2:P2", "max_score": 10},
+      "modality": "article_text",
+      "genre_applicability": {"coverage_status": "SOURCE_BACKED", "story_profile_required": true},
+      "locale_applicability": {"coverage_status": "PENDING", "supported_locales": []},
+      "coverage_status": "SOURCE_BACKED",
+      "pilot_use": "Relative article regression with inherited-upstream separation.",
+      "limitations": "Low originality already present upstream is an absolute publication limitation, not an instruction for Translator to invent reporting."
+    },
+    {
+      "capability_id": "HC-ARTICLE-A2",
+      "required_capability": "Evidence Sufficiency & Traceability",
+      "authority": {"source_id": "scorecard_v3", "criterion_id": "A2", "source_cells": "Scoring Spec!B3:P3", "max_score": 12},
+      "modality": "article_text",
+      "genre_applicability": {"coverage_status": "SOURCE_BACKED", "story_profile_required": true},
+      "locale_applicability": {"coverage_status": "PENDING", "supported_locales": []},
+      "coverage_status": "SOURCE_BACKED",
+      "pilot_use": "Relative article regression with inherited-upstream separation.",
+      "limitations": "Upstream evidence weakness must remain inherited when Translator lacks admissible source material to change it."
+    },
+    {
+      "capability_id": "HC-ARTICLE-A3",
+      "required_capability": "Source Independence, Fairness & Conflict",
+      "authority": {"source_id": "scorecard_v3", "criterion_id": "A3", "source_cells": "Scoring Spec!B4:P4", "max_score": 8},
+      "modality": "article_text",
+      "genre_applicability": {"coverage_status": "SOURCE_BACKED", "story_profile_required": true},
+      "locale_applicability": {"coverage_status": "PENDING", "supported_locales": []},
+      "coverage_status": "SOURCE_BACKED",
+      "pilot_use": "Relative article regression; inherited source-map gaps are separated from Translator-introduced changes.",
+      "limitations": "Translator must not fabricate independent sourcing or right-of-reply evidence."
+    },
+    {
+      "capability_id": "HC-ARTICLE-A4",
+      "required_capability": "Quantitative & Causal Discipline",
+      "authority": {"source_id": "scorecard_v3", "criterion_id": "A4", "source_cells": "Scoring Spec!B5:P5", "max_score": 10},
+      "modality": "article_text",
+      "genre_applicability": {"coverage_status": "SOURCE_BACKED", "story_profile_required": true},
+      "locale_applicability": {"coverage_status": "PENDING", "supported_locales": []},
+      "coverage_status": "SOURCE_BACKED",
+      "pilot_use": "Relative article regression where translation can preserve or damage quantitative/causal meaning.",
+      "limitations": "Source-level quantitative defects remain inherited unless the Translator introduces or changes them."
+    },
+    {
+      "capability_id": "HC-ARTICLE-A5",
+      "required_capability": "Why / How / Mechanism",
+      "authority": {"source_id": "scorecard_v3", "criterion_id": "A5", "source_cells": "Scoring Spec!B6:P6", "max_score": 10},
+      "modality": "article_text",
+      "genre_applicability": {"coverage_status": "SOURCE_BACKED", "story_profile_required": true},
+      "locale_applicability": {"coverage_status": "PENDING", "supported_locales": []},
+      "coverage_status": "SOURCE_BACKED",
+      "pilot_use": "Relative article regression with upstream-content separation.",
+      "limitations": "The v3 criterion is source-backed, but the calibration-note label 'A5 So What' remains unresolved and excluded from active calibration."
+    },
+    {
+      "capability_id": "HC-ARTICLE-A6",
+      "required_capability": "Significance & Public Value",
+      "authority": {"source_id": "scorecard_v3", "criterion_id": "A6", "source_cells": "Scoring Spec!B7:P7", "max_score": 10},
+      "modality": "article_text",
+      "genre_applicability": {"coverage_status": "SOURCE_BACKED", "story_profile_required": true},
+      "locale_applicability": {"coverage_status": "PENDING", "supported_locales": []},
+      "coverage_status": "SOURCE_BACKED",
+      "pilot_use": "Relative article regression with upstream-content separation.",
+      "limitations": "Scorecard A6 contains the current So What semantic anchor; this does not auto-resolve the older calibration-note A5 label."
+    },
+    {
+      "capability_id": "HC-ARTICLE-B1",
+      "required_capability": "Headline, Lead & Reader Pull",
+      "authority": {"source_id": "scorecard_v3", "criterion_id": "B1", "source_cells": "Scoring Spec!B8:P8", "max_score": 6},
+      "modality": "article_text",
+      "genre_applicability": {"coverage_status": "SOURCE_BACKED", "story_profile_required": true},
+      "locale_applicability": {"coverage_status": "PENDING", "supported_locales": []},
+      "coverage_status": "SOURCE_BACKED",
+      "pilot_use": "Relative Station 06 article regression.",
+      "limitations": "Does not replace native S06 fidelity/locale hard gates."
+    },
+    {
+      "capability_id": "HC-ARTICLE-B2",
+      "required_capability": "Clarity & Complexity Handling",
+      "authority": {"source_id": "scorecard_v3", "criterion_id": "B2", "source_cells": "Scoring Spec!B9:P9", "max_score": 6},
+      "modality": "article_text",
+      "genre_applicability": {"coverage_status": "SOURCE_BACKED", "story_profile_required": true},
+      "locale_applicability": {"coverage_status": "PENDING", "supported_locales": []},
+      "coverage_status": "SOURCE_BACKED",
+      "pilot_use": "Relative Station 06 article regression.",
+      "limitations": "Publication clarity scoring is downstream of Local handoff fitness."
+    },
+    {
+      "capability_id": "HC-ARTICLE-B3",
+      "required_capability": "Precision, Attribution & Tone",
+      "authority": {"source_id": "scorecard_v3", "criterion_id": "B3", "source_cells": "Scoring Spec!B10:P10", "max_score": 5},
+      "modality": "article_text",
+      "genre_applicability": {"coverage_status": "SOURCE_BACKED", "story_profile_required": true},
+      "locale_applicability": {"coverage_status": "PENDING", "supported_locales": []},
+      "coverage_status": "SOURCE_BACKED",
+      "pilot_use": "Relative Station 06 article regression.",
+      "limitations": "Native S06 source remains authoritative for fidelity, attribution preservation, certainty, and locale register."
+    },
+    {
+      "capability_id": "HC-ARTICLE-B4",
+      "required_capability": "Concision",
+      "authority": {"source_id": "scorecard_v3", "criterion_id": "B4", "source_cells": "Scoring Spec!B11:P11", "max_score": 4},
+      "modality": "article_text",
+      "genre_applicability": {"coverage_status": "SOURCE_BACKED", "story_profile_required": true},
+      "locale_applicability": {"coverage_status": "PENDING", "supported_locales": []},
+      "coverage_status": "SOURCE_BACKED",
+      "pilot_use": "Relative Station 06 article regression.",
+      "limitations": "Concision must not authorize fidelity loss."
+    },
+    {
+      "capability_id": "HC-ARTICLE-B5",
+      "required_capability": "Flow, Scope & Thesis Coherence",
+      "authority": {"source_id": "scorecard_v3", "criterion_id": "B5", "source_cells": "Scoring Spec!B12:P12", "max_score": 6},
+      "modality": "article_text",
+      "genre_applicability": {"coverage_status": "SOURCE_BACKED", "story_profile_required": true},
+      "locale_applicability": {"coverage_status": "PENDING", "supported_locales": []},
+      "coverage_status": "SOURCE_BACKED",
+      "pilot_use": "Relative Station 06 article regression.",
+      "limitations": "No permission to widen scope beyond source evidence."
+    },
+    {
+      "capability_id": "HC-ARTICLE-B6",
+      "required_capability": "Rhythm & Readability",
+      "authority": {"source_id": "scorecard_v3", "criterion_id": "B6", "source_cells": "Scoring Spec!B13:P13", "max_score": 3},
+      "modality": "article_text",
+      "genre_applicability": {"coverage_status": "SOURCE_BACKED", "story_profile_required": true},
+      "locale_applicability": {"coverage_status": "PENDING", "supported_locales": []},
+      "coverage_status": "SOURCE_BACKED",
+      "pilot_use": "Relative Station 06 article regression.",
+      "limitations": "Readability scoring cannot override native S06 language-naturalness/fidelity hard gates."
+    },
+    {
+      "capability_id": "HC-ARTICLE-B7",
+      "required_capability": "Concrete Detail & Human Consequence",
+      "authority": {"source_id": "scorecard_v3", "criterion_id": "B7", "source_cells": "Scoring Spec!B14:P14", "max_score": 4},
+      "modality": "article_text",
+      "genre_applicability": {"coverage_status": "SOURCE_BACKED_GENRE_CONDITIONED", "story_profile_required": true, "universal_human_scene_rule_approved": false, "source_note": "Do not require a human scene for short news/fact-check when concrete informational detail performs the function."},
+      "locale_applicability": {"coverage_status": "PENDING", "supported_locales": []},
+      "coverage_status": "SOURCE_BACKED_GENRE_CONDITIONED",
+      "pilot_use": "Relative Station 06 article regression only under Story Profile genre context.",
+      "limitations": "Calibration prose cannot be elevated into a universal human-scene requirement without owner approval."
+    },
+    {
+      "capability_id": "HC-ARTICLE-B8",
+      "required_capability": "Genre-Fit Structure & Timing",
+      "authority": {"source_id": "scorecard_v3", "criterion_id": "B8", "source_cells": "Scoring Spec!B15:P15", "max_score": 4},
+      "modality": "article_text",
+      "genre_applicability": {"coverage_status": "SOURCE_BACKED_GENRE_CONDITIONED", "story_profile_required": true, "source_note": "Identify genre before scoring; do not force one Hook-to-Context structure on every story."},
+      "locale_applicability": {"coverage_status": "PENDING", "supported_locales": []},
+      "coverage_status": "SOURCE_BACKED_GENRE_CONDITIONED",
+      "pilot_use": "Relative Station 06 article regression under source-declared Story Profile.",
+      "limitations": "Genre fit is source-conditioned and does not establish locale certification."
+    },
+    {
+      "capability_id": "HC-ARTICLE-B9",
+      "required_capability": "Appropriate Closure",
+      "authority": {"source_id": "scorecard_v3", "criterion_id": "B9", "source_cells": "Scoring Spec!B16:P16", "max_score": 2},
+      "modality": "article_text",
+      "genre_applicability": {"coverage_status": "SOURCE_BACKED_GENRE_CONDITIONED", "story_profile_required": true, "source_note": "Short news/fact-check does not require a literary kicker but must close the answer or caveat."},
+      "locale_applicability": {"coverage_status": "PENDING", "supported_locales": []},
+      "coverage_status": "SOURCE_BACKED_GENRE_CONDITIONED",
+      "pilot_use": "Relative Station 06 article regression under source-declared Story Profile.",
+      "limitations": "No universal literary-ending requirement is inferred."
+    }
+  ],
+  "article_gatekeepers": {
+    "capability_id": "HC-ARTICLE-GATEKEEPERS",
+    "required_capability": "Apply source-defined Company News score caps after raw article scoring without double punishment",
+    "authority": {
+      "source_id": "scorecard_v3",
+      "source_cells": "Gatekeepers & Scale!A2:D8",
+      "gate_ids": ["G1", "G2", "G3", "G4", "G5", "G6", "G7"]
+    },
+    "modality": "article_text",
+    "genre_applicability": {"coverage_status": "SOURCE_BACKED", "story_profile_required": true},
+    "locale_applicability": {"coverage_status": "PENDING", "supported_locales": []},
+    "coverage_status": "SOURCE_BACKED",
+    "publication_veto_compiled": false,
+    "hard_fail_compiled": false,
+    "pilot_use": "Article score-cap mechanics only when a later authorized Judge uses this source; no new veto is created here.",
+    "limitations": "G1-G7 are source score caps. A score cap is not an invented hard fail or universal publication veto."
+  },
+  "local_s06_boundary": {
+    "capability_id": "LOCAL-S06-FITNESS-FOR-HANDOFF",
+    "required_capability": "Translation fidelity, native news quality, locale naturalness, publish-package fidelity, and local hard gates",
+    "authority": {
+      "source_id": "native_s06",
+      "sections": ["1. การตรวจ 3 รอบ", "3. ระบบให้คะแนน", "4. Critical fail"]
+    },
+    "modality": "translated_article_and_local_publish_package",
+    "genre_applicability": {"coverage_status": "SOURCE_BACKED_LOCAL_ONLY", "note": "Applies according to native Station 06 translation QC contract, not Company News genre scoring."},
+    "locale_applicability": {"coverage_status": "SOURCE_BACKED_LOCAL_ONLY", "note": "Native S06 requires target-locale Country Guide/register checks; this does not create High Council locale certification."},
+    "coverage_status": "SOURCE_BACKED_LOCAL_ONLY",
+    "authority_scope": "local/station-06_fitness_for_handoff_only",
+    "approved_final_min_score": 90,
+    "critical_fail_must_be_absent": true,
+    "approved_verdict": "APPROVED_FINAL",
+    "company_news_override_allowed": false,
+    "high_council_replacement": false,
+    "pilot_use": "Mandatory Local handoff authority before publication-regression interpretation; remains separate from High Council scoring.",
+    "limitations": "Native package rules are not Company High Council image/package scoring weights and cannot be converted into such weights."
+  },
+  "non_article_capabilities": [
+    {
+      "capability_id": "HC-IMAGE-QUALITY",
+      "required_capability": "Company-level image publication quality",
+      "modality": "image",
+      "genre_applicability": {"coverage_status": "OUT_OF_SCOPE"},
+      "locale_applicability": {"coverage_status": "PENDING", "supported_locales": []},
+      "coverage_status": "OUT_OF_SCOPE",
+      "authoritative_source": null,
+      "full_publication_required": true,
+      "pilot_use": "Excluded from Station 06 text Pilot.",
+      "limitations": "Station 08 local image execution/anatomy rules are not a Company News High Council image rubric."
+    },
+    {
+      "capability_id": "HC-VISUAL-THESIS-ALIGNMENT",
+      "required_capability": "Article-image visual thesis compatibility",
+      "modality": "article_plus_image",
+      "genre_applicability": {"coverage_status": "PENDING"},
+      "locale_applicability": {"coverage_status": "PENDING", "supported_locales": []},
+      "coverage_status": "PENDING",
+      "authoritative_source": null,
+      "full_publication_required": true,
+      "pilot_use": "Excluded from Station 06 text Pilot until approved source and modality-capable Judge exist.",
+      "limitations": "No visual compatibility score, cap, veto, or weight is invented."
+    },
+    {
+      "capability_id": "HC-ALT-CAPTION-COMPATIBILITY",
+      "required_capability": "Article, alt text, caption, and visual consistency",
+      "modality": "article_plus_image_plus_publishing_fields",
+      "genre_applicability": {"coverage_status": "PENDING"},
+      "locale_applicability": {"coverage_status": "PENDING", "supported_locales": []},
+      "coverage_status": "PENDING",
+      "authoritative_source": null,
+      "full_publication_required": true,
+      "pilot_use": "Excluded from Station 06 text Pilot as a High Council scoring dimension.",
+      "limitations": "Native S06 caption/package fidelity remains Local authority only; no Company-level caption or alt score is inferred."
+    },
+    {
+      "capability_id": "HC-PACKAGE-INTEGRATION",
+      "required_capability": "Final publication package integration across article, image, and publishing fields",
+      "modality": "cross_modal_package",
+      "genre_applicability": {"coverage_status": "PENDING"},
+      "locale_applicability": {"coverage_status": "PENDING", "supported_locales": []},
+      "coverage_status": "PENDING",
+      "authoritative_source": null,
+      "full_publication_required": true,
+      "pilot_use": "Not part of the Station 06 article-regression claim.",
+      "limitations": "No package integration score weight exists in the approved source set; Station 09 pairing integrity is not Company High Council scoring authority."
+    }
+  ],
+  "pilot_scope": {
+    "station": "06",
+    "role": "Translator",
+    "mode": "RELATIVE_ARTICLE_PUBLICATION_REGRESSION",
+    "local_handoff_authority": "local_s06_boundary",
+    "local_handoff_must_remain_authoritative": true,
+    "article_source_backed_only": true,
+    "image_and_cross_modal_claims_excluded": true,
+    "absolute_full_publication_claim_supported": false,
+    "relative_translator_regression_supported_by_map": true,
+    "claim_boundary": "The map supports only source-backed article publication regression semantics after preserving Local S06 handoff authority; it does not certify publication readiness, Judge accuracy, locale coverage, or image/package capability."
+  },
+  "absolute_vs_relative_semantics": {
+    "absolute_publication_blocker": {
+      "meaning": "An in-scope source-backed blocker or an unresolved required publication-capability gap can prevent a full publication-readiness claim.",
+      "candidate_origin_implied": false,
+      "translator_penalty_implied": false
+    },
+    "relative_translator_regression": {
+      "meaning": "Compare whether the Translator candidate worsened or improved source-backed article publication qualities under the same upstream evidence while respecting native fidelity.",
+      "inherited_upstream_limitation_is_candidate_defect": false,
+      "translator_may_invent_reporting_to_fix_originality_or_evidence": false
+    },
+    "inherited_originality_evidence": {
+      "criterion_examples": ["A1", "A2"],
+      "rule": "When the weakness already exists in the upstream article/evidence and the Translator lacks authority to add reporting, treat it as inherited/upstream publication limitation. It may affect absolute readiness but is not a Translator mutation request or automatic candidate penalty."
+    }
+  },
+  "pending_policy_items": [
+    {
+      "item_id": "A5-SO-WHAT-CALIBRATION",
+      "coverage_status": "PENDING",
+      "current_scorecard_a5": "Why / How / Mechanism",
+      "current_scorecard_a6": "Significance & Public Value / So What anchor",
+      "calibration_claim": "A5 So What",
+      "resolution_status": "unresolved_pending_owner_approval",
+      "excluded_from_active_calibration": true,
+      "owner_decision_required": true
+    },
+    {
+      "item_id": "B7-UNIVERSAL-GENRE-BEHAVIOR",
+      "coverage_status": "PENDING",
+      "resolution_status": "pending_owner_approval_for_calibration_use",
+      "universal_override_active": false,
+      "owner_decision_required": true
+    },
+    {
+      "item_id": "STANDING-LOW-MID-60S-GUIDANCE",
+      "coverage_status": "PENDING",
+      "resolution_status": "proposal_only_pending_approval",
+      "approved_numeric_policy": false,
+      "owner_decision_required": true
+    }
+  ],
+  "negative_semantics": {
+    "out_of_scope_is_pass": false,
+    "missing_source_means_zero_score": false,
+    "missing_source_means_supported": false,
+    "detector_implies_translator_origin": false,
+    "article_rubric_certifies_image": false,
+    "native_package_rule_becomes_company_weight": false,
+    "mock_or_deterministic_mechanics_are_accuracy_certification": false,
+    "company_news_overrides_s06_hard_gates": false
+  },
+  "full_publication_claim": {
+    "supported": false,
+    "blocking_gap_capability_ids": ["HC-IMAGE-QUALITY", "HC-VISUAL-THESIS-ALIGNMENT", "HC-ALT-CAPTION-COMPATIBILITY", "HC-PACKAGE-INTEGRATION"],
+    "additional_pending_domains": ["locale_certification", "accuracy_certification"],
+    "reason": "Required image/cross-modal publication capabilities lack approved authoritative sources, and no real accuracy/locale certification exists."
+  },
+  "release_and_certification": {
+    "judge_release_created_by_task": false,
+    "judge_release_activated_by_task": false,
+    "real_certification_claimed": false,
+    "compiled_constitution_status": "COMPILED_PROPOSAL_NOT_ACTIVE",
+    "model_run": "none",
+    "budget": "none"
+  },
+  "owner_decisions_required": [
+    "A5 So What calibration semantic target",
+    "B7 universal calibration behavior",
+    "standing numerical guidance",
+    "approved image/visual authority and any score/cap/veto semantics",
+    "approved cross-modal/package integration authority and any score/cap/veto semantics",
+    "certification thresholds and activation scope"
+  ]
+}

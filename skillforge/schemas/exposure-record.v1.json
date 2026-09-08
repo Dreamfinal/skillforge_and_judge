@@ -1,0 +1,113 @@
+{
+  "schema_name": "exposure-record.v1",
+  "contract_version": 1,
+  "required_fields": [
+    "schema_version",
+    "created_at",
+    "source_id",
+    "source_version",
+    "source_sha256",
+    "status",
+    "exposure_id",
+    "story_family",
+    "subject_id",
+    "subject_type",
+    "exposed_to",
+    "event_type",
+    "visibility_after",
+    "release_or_generator_id",
+    "session_id",
+    "event_sha256"
+  ],
+  "identity_fields": [
+    "exposure_id",
+    "story_family",
+    "subject_id"
+  ],
+  "fields": {
+    "created_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
+    },
+    "event_sha256": {
+      "type": "string",
+      "pattern": "^(unknown|[0-9a-f]{64})$"
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "exposed",
+        "retired"
+      ]
+    },
+    "exposed_to": {
+      "type": "string"
+    },
+    "exposure_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "limitations": {
+      "type": "array",
+      "items": "string"
+    },
+    "release_or_generator_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "exposure-record.v1"
+    },
+    "session_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "source_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^(unknown|[0-9a-f]{64})$"
+    },
+    "source_version": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "story_family": {
+      "type": "string"
+    },
+    "subject_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "subject_type": {
+      "type": "string",
+      "enum": [
+        "input",
+        "label",
+        "aggregate_feedback"
+      ]
+    },
+    "visibility_after": {
+      "type": "string",
+      "enum": [
+        "development",
+        "exposed_regression",
+        "retired",
+        "hidden_certification"
+      ]
+    },
+    "warnings": {
+      "type": "array",
+      "items": "string"
+    }
+  },
+  "allow_extra_fields": false,
+  "rules": [
+    "SF-JUDGE-026"
+  ]
+}
