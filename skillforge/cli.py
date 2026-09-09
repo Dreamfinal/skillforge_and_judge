@@ -15,8 +15,22 @@ from skillforge.judges.audit import (
     build_audit_plan,
     load_frozen_audit_policy,
 )
+from skillforge.control_center.query_api import (
+    ControlQueryError,
+    all_control_query_targets,
+    query_control_center,
+)
+from skillforge.control_center.read_models import ReadModelError
 from skillforge.judges.metrics import summarize_audit_evidence
 
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+
+def _control_query(args: argparse.Namespace) -> int:
+    payload = query_control_center(args.project_root, args.query)
+    _write_json(payload, None)
+    return 0
 
 def _load_json(path: str) -> Any:
     return json.loads(Path(path).read_text(encoding="utf-8"))
@@ -26,8 +40,13 @@ def _write_json(payload: Mapping[str, Any], output: str | None) -> None:
     text = json.dumps(payload, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
     if output:
         Path(output).write_text(text, encoding="utf-8")
-    else:
+        return
+    byte_stream = getattr(sys.stdout, "buffer", None)
+    if byte_stream is None:
         sys.stdout.write(text)
+        return
+    byte_stream.write(text.encode("utf-8"))
+    byte_stream.flush()
 
 
 def _decisions_payload(payload: Any) -> list[Mapping[str, Any]]:
@@ -94,6 +113,23 @@ def build_parser() -> argparse.ArgumentParser:
         description="Offline Skillforge development and operations CLI.",
     )
     command = parser.add_subparsers(dest="command")
+    control = command.add_parser("control", help="Control Center read-only queries.")
+    control_command = control.add_subparsers(dest="control_command")
+    query = control_command.add_parser(
+        "query",
+        help="Read a deterministic Control Center view from canonical sources.",
+    )
+    query.add_argument(
+        "query",
+        help="Read-only target: " + ", ".join(all_control_query_targets()),
+    )
+    query.add_argument(
+        "--project-root",
+        default=str(PROJECT_ROOT),
+        help=argparse.SUPPRESS,
+    )
+    query.set_defaults(handler=_control_query)
+
     judge = command.add_parser("judge", help="Judge Council deterministic operations.")
     judge_command = judge.add_subparsers(dest="judge_command")
     audit = judge_command.add_parser("audit", help="Human-audit queue and evidence mechanics.")
@@ -141,6 +177,6 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 0
     try:
         return int(handler(args))
-    except (AuditMechanicsError, OSError, json.JSONDecodeError) as exc:
+    except (AuditMechanicsError, ControlQueryError, ReadModelError, OSError, json.JSONDecodeError) as exc:
         print(f"skillforge: error: {exc}", file=sys.stderr)
         return 2

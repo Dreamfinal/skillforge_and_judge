@@ -1,10 +1,10 @@
 # Skill Forge — คู่มือสำหรับมนุษย์
 
-**Depends on:** `SF-DESIGN@0.5.0`, `SF-JUDGE-DESIGN@0.4.0`, `SF-CONTROL-CENTER-DESIGN@0.2.1`, `SF-PLAN@0.5.2`, `SF-CURRENT-STATE@0.5.7`  
+**Depends on:** `SF-DESIGN@0.5.0`, `SF-JUDGE-DESIGN@0.4.0`, `SF-CONTROL-CENTER-DESIGN@0.2.1`, `SF-PLAN@0.5.2`, `SF-CURRENT-STATE@0.5.20`  
 **Document ID:** `SF-HUMAN-GUIDE`  
-**Version:** `0.3.4`  
+**Version:** `0.3.12`  
 **Status:** Entry point — current state อยู่ที่ `current_state.md`  
-**Updated:** 2026-09-08  
+**Updated:** 2026-09-10  
 
 `Skill Forge` คือระบบพัฒนา Skill ของสถานี 01–09 จากประสบการณ์งานจริงแบบย้อนหลัง โดยไม่แก้ Skill ทุกครั้งที่มีคำวิจารณ์ และไม่เรียนรู้แบบ real-time
 
@@ -17,7 +17,7 @@
 การสั่ง worker ให้โหลดสถานะและทำ Next Task ใช้ [AGENTS](AGENTS.md) → [current_state](current_state.md) → [Worker resume ใน plan](plan.md#worker-resume) ได้โดยไม่ต้องแนบรายงานแยก; Judge ใช้ state/plan เดียวกัน
 
 Core Phase 1 และ provider-independent P3 CAS/artifact-safety เสร็จแล้ว; Core หยุดที่ **SF-P2-T00 = WAITING_PROVIDER** จน successor Runner/Teremetry contract + provider-owned golden fixtures ผ่าน gate
-Judge J1 deterministic mechanics, J3 capability map และ **SF-J5-T01 Boss feedback schema/inbox** เสร็จแล้ว; Next Judge Task คือ **SF-J5-T05** ตาม current_state
+Judge deterministic groundwork มี implementation หลายส่วนแล้ว แต่สถานะ readiness/blocked lane และ Next Judge Task ให้ยึด `current_state.md` เท่านั้น; ยังไม่มี active/certified real Judge Release
 มี Skillforge deterministic runtime/CLI บางส่วนแล้ว แต่ยังไม่มี active/certified real Judge Release, calibration/certification, Arena/Champion activation หรือ Production integration และไม่มีเกณฑ์คะแนนใหม่ถูกเปิดใช้
 
 ## 1. Skill Forge ทำอะไร

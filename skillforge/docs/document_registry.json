@@ -1,6 +1,6 @@
 {
   "schema_version": "skillforge-document-registry.v1",
-  "updated": "2026-09-08",
+  "updated": "2026-09-09",
   "documents": [
     {
       "document_id": "SF-DESIGN",
@@ -102,7 +102,7 @@
     {
       "document_id": "SF-CURRENT-STATE",
       "path": "skillforge/current_state.md",
-      "version": "0.5.7",
+      "version": "0.5.20",
       "type": "canonical",
       "owns": [
         "implementation.current_snapshot",
@@ -111,12 +111,12 @@
       "depends_on": [
         "SF-PLAN@0.5.2"
       ],
-      "reviewed_at": "2026-09-08"
+      "reviewed_at": "2026-09-10"
     },
     {
       "document_id": "SF-HUMAN-GUIDE",
       "path": "skillforge/README.md",
-      "version": "0.3.4",
+      "version": "0.3.12",
       "type": "entry_point",
       "owns": [
         "human.quickstart"
@@ -126,23 +126,23 @@
         "SF-JUDGE-DESIGN@0.4.0",
         "SF-CONTROL-CENTER-DESIGN@0.2.1",
         "SF-PLAN@0.5.2",
-        "SF-CURRENT-STATE@0.5.7"
+        "SF-CURRENT-STATE@0.5.20"
       ],
-      "reviewed_at": "2026-09-08"
+      "reviewed_at": "2026-09-10"
     },
     {
       "document_id": "SF-JUDGE-HUMAN-GUIDE",
       "path": "skillforge/judges/README.md",
-      "version": "0.3.4",
+      "version": "0.3.12",
       "type": "entry_point",
       "owns": [
         "judge.human_quickstart"
       ],
       "depends_on": [
         "SF-JUDGE-DESIGN@0.4.0",
-        "SF-CURRENT-STATE@0.5.7"
+        "SF-CURRENT-STATE@0.5.20"
       ],
-      "reviewed_at": "2026-09-08"
+      "reviewed_at": "2026-09-10"
     },
     {
       "document_id": "TM-SF-EXPORT-CONTRACT",

@@ -1,10 +1,10 @@
 # WCB Judge Council — คู่มือสำหรับมนุษย์
 
-**Depends on:** `SF-JUDGE-DESIGN@0.4.0`, `SF-CURRENT-STATE@0.5.7`  
+**Depends on:** `SF-JUDGE-DESIGN@0.4.0`, `SF-CURRENT-STATE@0.5.20`  
 **Document ID:** `SF-JUDGE-HUMAN-GUIDE`  
-**Version:** `0.3.4`  
+**Version:** `0.3.12`  
 **Status:** Entry point — architecture อยู่ที่ `design_spec.md`  
-**Updated:** 2026-09-08  
+**Updated:** 2026-09-10  
 
 เอกสารนี้ตอบคำถามสั้น ๆ ว่า “ใครเป็นกรรมการ เกณฑ์มาจากไหน และคะแนนต่ำแล้วรู้ได้อย่างไรว่าเป็นปัญหาของสถานีใด”
 
@@ -154,7 +154,7 @@ Judge ล่ม/หลักฐานไม่พอไม่ใช่ Candidate
 - สถาปัตยกรรม Judge Council: v0.4.0; Judge-owned Evidence Vault อยู่ใน design และงาน implementation คือ `SF-J5-T07`
 - J1 Constitution/release/source-drift deterministic mechanics และ J3 publication capability map เสร็จแล้ว; Company News มี compiled proposal แต่ยังไม่ active/certified
 - `SF-J5-T01` Boss feedback schema/inbox เสร็จแล้ว: default case-specific, blind first-pass lock, AI proposal provenance, explicit confirmation และ append-only amendment mechanics
-- Next Judge Task: `SF-J5-T05` evidence-backed label verifier/perturbation fixtures; จุด resume กลางอยู่ ../current_state.md
+- Next Judge Task, blocked lane และ readiness ให้ยึด `../current_state.md`; README นี้ไม่เป็น runtime checkpoint
 - Calibration mapping และ numerical certification/Match policies ยังต้องเสนอและอนุมัติก่อน live use
 - Active/certified real Judge Release: ยังไม่มี
 - Local/High Council live evaluation, Attribution Tribunal runtime และ Judge Arena: ยังไม่เปิด
